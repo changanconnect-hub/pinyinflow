@@ -552,7 +552,7 @@ const RAW=[
   ["boss","明天。你在巴库吗？","mingtian . ni zai baku ma","Tomorrow. Are you in Baku?"],["ali","对，我在巴库等。","dui , wo zai baku deng","Yes, I'll wait in Baku."],
   ["boss","好的！我明天给你发微信。","hao de . wo mingtian gei ni fa weixin","OK! I'll send you a WeChat message tomorrow."],["ali","谢谢老板！再见！","xiexie laoban . zaijian","Thank you, boss! Goodbye!"]]}
 ];
-const WHO={lin:"Lin",ali:"Ali",boss:"Seller",cat:"Cat 🐱"};
+const WHO={lin:"Lin",ali:"Ali",boss:"Boss",cat:"Cat 🐱",teacher:"Teacher",gege:"Lin's brother"};
 const PART=[{n:"New words",i:"🆕"},{n:"Grammar & sentences",i:"📘"},{n:"Conversation",i:"💬"}];
 
 /* ================== COMPILE COURSE ================== */
@@ -615,7 +615,97 @@ const STORY_RAW=[
  {pic:"🎉",lines:[["","样品来了！","yangpin lai le","The sample has arrived!"],["ali","太好了！这个样品最好！","tai hao le . zhege yangpin zui hao","Great! This sample is the best!"],["ali","我要十个！","wo yao shi2 ge","I want ten!"]]}],
  q:[["Who does Ali message first?",["Lin","The boss","His sister"]],["How much is the sample?",["50 yuan","5 yuan","80 yuan"]],["Where does Ali wait?",["In Baku","In China","At the factory"]]]}
 ];
-const STORIES=STORY_RAW.map(x=>Object.assign({},x,{pages:x.pages.map(pg=>({pic:pg.pic,lines:pg.lines.map(l=>({who:l[0],s:mk([l[1],l[2],l[3]])}))}))}));
+
+/* =====================================================================
+   SERIAL STORY — "Ali's China Adventure": one chapter per lesson day.
+   Each chapter only uses words learned up to that day.
+   ===================================================================== */
+const CHAPTER_RAW=[
+{title:"First hello",cover:"👋",pages:[
+ {pic:"🌅",lines:[["ali","你好！","ni hao","Hello!"],["lin","你好！","ni hao","Hello!"],["ali","你好吗？","ni hao ma","How are you?"]]},
+ {pic:"😊",lines:[["lin","我很好。你好吗？","wo hen hao . ni hao ma","I'm fine. How are you?"],["ali","我很好，谢谢！","wo hen hao , xiexie","I'm fine, thanks!"],["lin","不客气！","buke","You're welcome!"]]},
+ {pic:"👋",lines:[["ali","林，你很好！","lin , ni hen hao","Lin, you're very nice!"],["lin","谢谢！再见！","xiexie . zaijian","Thanks! Goodbye!"],["ali","再见，林！","zaijian , lin","Goodbye, Lin!"]]}],
+ q:[["How is Lin?",["She's fine","She's not well"]],["Who says 'You're welcome'?",["Lin","Ali"]]]},
+{title:"Who are you?",cover:"🎒",pages:[
+ {pic:"🎒",lines:[["","我是林。","wo shi lin","I'm Lin."],["","我是中国人。","wo shi zhongguo ren","I'm Chinese."],["","我是学生。","wo shi xuesheng","I'm a student."],["","我不是老师。","wo bu2 shi laoshi","I'm not a teacher."]]},
+ {pic:"🙋‍♂️",lines:[["","他是阿里。","ta shi ali","He is Ali."],["","他不是中国人。","ta bu2 shi zhongguo ren","He isn't Chinese."],["","他是阿塞拜疆人。","ta shi asbj ren","He is Azerbaijani."]]},
+ {pic:"🤝",lines:[["ali","林，你是老师吗？","lin , ni shi laoshi ma","Lin, are you a teacher?"],["lin","不是。我是学生。","bu2 shi . wo shi xuesheng","No. I'm a student."],["ali","我是学生！","wo shi xuesheng","I'm a student!"],["lin","我们是学生！","women shi xuesheng","We're students!"]]},
+ {pic:"👩‍🏫",lines:[["","她是老师。","ta2 shi laoshi","She is a teacher."],["","她是中国人。","ta2 shi zhongguo ren","She is Chinese."],["ali","你好，老师！","ni hao , laoshi","Hello, teacher!"],["","老师很好。","laoshi hen hao","The teacher is very nice."]]}],
+ q:[["Is Lin a teacher?",["No, a student","Yes"]],["Where is Ali from?",["Azerbaijan","China"]]]},
+{title:"What's your name?",cover:"🏷️",pages:[
+ {pic:"🏫",lines:[["teacher","你好！你叫什么名字？","ni hao , ni jiao shenme mingzi","Hello! What's your name?"],["ali","我叫阿里。","wo jiao ali","My name is Ali."],["teacher","阿里，你是中国人吗？","ali , ni shi zhongguo ren ma","Ali, are you Chinese?"],["ali","不是。我是阿塞拜疆人。","bu2 shi . wo shi asbj ren","No. I'm Azerbaijani."]]},
+ {pic:"🙋‍♀️",lines:[["teacher","她叫什么名字？","ta2 jiao shenme mingzi","What's her name?"],["ali","她叫林。","ta2 jiao lin","Her name is Lin."],["teacher","林也是学生吗？","lin ye shi xuesheng ma","Is Lin a student too?"],["ali","对，林也是学生。","dui , lin ye shi xuesheng","Yes, Lin is a student too."]]},
+ {pic:"😊",lines:[["lin","老师，你好吗？","laoshi , ni hao ma","Teacher, how are you?"],["teacher","我很好。你呢？","wo hen hao . ni ne","I'm fine. And you?"],["lin","我也很好！","wo ye hen hao","I'm fine too!"],["teacher","阿里，你呢？","ali , ni ne","Ali, what about you?"],["ali","我也很好，谢谢老师！","wo ye hen hao , xiexie laoshi","I'm fine too, thank you, teacher!"]]}],
+ q:[["Is Ali Chinese?",["No, Azerbaijani","Yes"]],["Is Lin a student?",["Yes","No, a teacher"]]]},
+{title:"Lin's family photo",cover:"📷",pages:[
+ {pic:"📷",lines:[["lin","阿里，这是我妈妈。","ali , zhe shi wo mama","Ali, this is my mom."],["ali","你妈妈是老师吗？","ni mama shi laoshi ma","Is your mom a teacher?"],["lin","对！她是老师。","dui . ta2 shi laoshi","Yes! She's a teacher."]]},
+ {pic:"👨",lines:[["lin","这是我爸爸。","zhe shi wo baba","This is my dad."],["lin","那是我哥哥。","na shi wo gege","That's my older brother."],["ali","你哥哥也是学生吗？","ni gege ye shi xuesheng ma","Is your brother a student too?"],["lin","不是，他是老师。","bu2 shi , ta shi laoshi","No, he's a teacher."]]},
+ {pic:"👩",lines:[["ali","这是我姐姐。","zhe shi wo jiejie","This is my older sister."],["lin","她是学生吗？","ta2 shi xuesheng ma","Is she a student?"],["ali","对。她是我的好朋友！","dui . ta2 shi wo de hao pengyou","Yes. She's my good friend!"]]},
+ {pic:"🎁",lines:[["lin","这是你的吗？","zhe shi ni de ma","Is this yours?"],["ali","不是，那是我姐姐的。","bu2 shi , na shi wo jiejie de","No, that's my sister's."],["lin","你姐姐很好！","ni jiejie hen hao","Your sister is great!"]]}],
+ q:[["What is Lin's mom's job?",["Teacher","Student"]],["Is Lin's older brother a student?",["No, a teacher","Yes"]]]},
+{title:"How many?",cover:"🔢",pages:[
+ {pic:"👨‍👩‍👦‍👦",lines:[["ali","林，你有几个哥哥？","lin , ni you ji ge gege","Lin, how many older brothers do you have?"],["lin","我有两个哥哥。","wo you liang ge gege","I have two older brothers."],["lin","我没有姐姐。你呢？","wo meiyou jiejie . ni ne","I don't have an older sister. And you?"],["ali","我有一个姐姐，没有哥哥。","wo you yi2 ge jiejie , meiyou gege","I have one older sister, no older brother."]]},
+ {pic:"🧑‍🤝‍🧑",lines:[["lin","你有中国朋友吗？","ni you zhongguo pengyou ma","Do you have Chinese friends?"],["ali","有！我有一个中国朋友。","you . wo you yi2 ge zhongguo pengyou","Yes! I have one Chinese friend."],["lin","一个？她叫什么名字？","yi2 ge ? ta2 jiao shenme mingzi","Just one? What's her name?"],["ali","她叫林！","ta2 jiao lin","Her name is Lin!"]]},
+ {pic:"😄",lines:[["lin","我也有一个阿塞拜疆朋友。","wo ye you yi2 ge asbj pengyou","I have one Azerbaijani friend too."],["ali","他叫什么名字？","ta jiao shenme mingzi","What's his name?"],["lin","他叫阿里！","ta jiao ali","His name is Ali!"]]},
+ {pic:"🔢",lines:[["","阿里有一个姐姐。","ali you yi2 ge jiejie","Ali has one older sister."],["","林有两个哥哥。","lin you liang ge gege","Lin has two older brothers."],["","林是阿里的好朋友。","lin shi ali de hao pengyou","Lin is Ali's good friend."]]}],
+ q:[["How many older brothers does Lin have?",["Two","One","None"]],["Who is Ali's Chinese friend?",["Lin","Lin's brother"]]]},
+{title:"The tea shop",cover:"🍵",pages:[
+ {pic:"🏪",lines:[["","阿里想买茶。","ali xiang mai cha","Ali wants to buy tea."],["ali","你好！你有茶吗？","ni hao . ni you cha ma","Hello! Do you have tea?"],["boss","有！你要几个？","you . ni yao ji ge","Yes! How many do you want?"],["ali","我想买两个。","wo xiang mai liang ge","I'd like to buy two."]]},
+ {pic:"💰",lines:[["ali","这个多少钱？","zhege duoshao qian","How much is this one?"],["boss","这个十块。","zhege shi2 kuai","This one is ten yuan."],["ali","太贵了！","tai gui le","Too expensive!"],["ali","那个呢？","nage ne","And that one?"]]},
+ {pic:"🍵",lines:[["boss","那个很便宜，五块。","nage hen pianyi , wu kuai","That one is cheap — five yuan."],["ali","好，我要那个。","hao , wo yao nage","OK, I want that one."],["boss","你要水吗？","ni yao shui ma","Do you want water?"],["ali","不要，谢谢。","bu2 yao , xiexie","No, thanks."]]},
+ {pic:"🙂",lines:[["boss","两个，十块。","liang ge , shi2 kuai","Two — ten yuan."],["ali","谢谢！","xiexie","Thanks!"],["boss","不客气！","buke","You're welcome!"],["","阿里的茶很好，也很便宜！","ali de cha hen hao , ye hen pianyi","Ali's tea is good, and cheap too!"]]}],
+ q:[["How much was the first tea?",["10 yuan","5 yuan","2 yuan"]],["How much does Ali pay for two?",["10 yuan","5 yuan","20 yuan"]]]},
+{title:"A good price",cover:"🤝",pages:[
+ {pic:"🏪",lines:[["ali","老板，你好！","laoban , ni hao","Hello, boss!"],["boss","你好！你要什么？","ni hao . ni yao shenme","Hello! What do you want?"],["ali","这个茶很好。我要十个。","zhege cha hen hao . wo yao shi2 ge","This tea is very good. I want ten."]]},
+ {pic:"💰",lines:[["boss","一个八块。","yi2 ge ba kuai","Eight yuan each."],["ali","太贵了！便宜一点，可以吗？","tai gui le . pianyi yidian , keyi ma","Too expensive! A little cheaper, OK?"],["boss","一个七块，可以吗？","yi2 ge qi kuai , keyi ma","Seven each, OK?"]]},
+ {pic:"🤔",lines:[["ali","六块，可以吗？","liu kuai , keyi ma","Six, OK?"],["boss","你是中国人吗？","ni shi zhongguo ren ma","Are you Chinese?"],["ali","不是，我是阿塞拜疆人。","bu2 shi , wo shi asbj ren","No, I'm Azerbaijani."]]},
+ {pic:"😲",lines:[["boss","阿塞拜疆人？我有阿塞拜疆朋友！","asbj ren ? wo you asbj pengyou","Azerbaijani? I have Azerbaijani friends!"],["boss","可以，六块！","keyi , liu kuai","OK — six yuan!"],["ali","太好了！谢谢老板！","tai hao le . xiexie laoban","Great! Thank you, boss!"],["boss","再见，我的朋友！","zaijian , wo de pengyou","Goodbye, my friend!"]]}],
+ q:[["What price did the boss ask first?",["8 yuan each","6 yuan each"]],["Why does the boss give a better price?",["He has Azerbaijani friends","Ali is Chinese"]]]},
+{title:"A call from China",cover:"📱",pages:[
+ {pic:"🏠",lines:[["","阿里在家。","ali zai jia","Ali is at home."],["","他的家在巴库。","ta de jia zai baku","His home is in Baku."],["","林在中国。","lin zai zhongguo","Lin is in China."]]},
+ {pic:"📱",lines:[["lin","阿里，你好！你在哪儿？","ali , ni hao . ni zai nar","Ali, hi! Where are you?"],["ali","我在家。你在哪儿？","wo zai jia . ni zai nar","I'm at home. Where are you?"],["lin","我在我爸爸的公司。","wo zai wo baba de gongsi","I'm at my dad's company."]]},
+ {pic:"🏢",lines:[["ali","你爸爸的公司在哪儿？","ni baba de gongsi zai nar","Where is your dad's company?"],["lin","在中国。公司很好！","zai zhongguo . gongsi hen hao","In China. The company is great!"],["lin","阿里，你来中国吗？","ali , ni lai zhongguo ma","Ali, are you coming to China?"]]},
+ {pic:"✈️",lines:[["ali","我想去中国！","wo xiang qu zhongguo","I'd like to go to China!"],["lin","太好了！你来我爸爸的公司，可以吗？","tai hao le . ni lai wo baba de gongsi , keyi ma","Great! Come to my dad's company, OK?"],["ali","可以！我去！","keyi . wo qu","OK! I'm going!"]]}],
+ q:[["Where is Ali?",["At home in Baku","In China"]],["Where is Lin?",["At her dad's company","At home"]]]},
+{title:"Tomorrow at 8:30",cover:"⏰",pages:[
+ {pic:"⏰",lines:[["","现在八点。","xianzai ba dian","It's eight o'clock now."],["","阿里今天在家。","ali jintian zai jia","Today Ali is at home."],["","他明天去中国！","ta mingtian qu zhongguo","Tomorrow he's going to China!"]]},
+ {pic:"📱",lines:[["lin","阿里，你明天几点来？","ali , ni mingtian ji dian lai","Ali, what time are you coming tomorrow?"],["ali","明天八点半。","mingtian ba dian ban","Tomorrow at half past eight."],["lin","八点半？太好了！","ba dian ban ? tai hao le","Half past eight? Great!"]]},
+ {pic:"🏢",lines:[["lin","明天我不在公司。","mingtian wo bu2 zai gongsi","Tomorrow I'm not at the company."],["lin","我九点去公司。","wo jiu dian qu gongsi","I go to the company at nine."],["ali","我们九点半去公司，可以吗？","women jiu dian ban qu gongsi , keyi ma","Let's go to the company at 9:30, OK?"],["lin","可以！","keyi","OK!"]]},
+ {pic:"🧳",lines:[["","昨天阿里在公司。","zuotian ali zai gongsi","Yesterday Ali was at his company."],["","今天他在家。","jintian ta zai jia","Today he's at home."],["","明天他在中国！","mingtian ta zai zhongguo","Tomorrow he'll be in China!"]]}],
+ q:[["What time does Ali arrive tomorrow?",["8:30","9:00","2:30"]],["Where was Ali yesterday?",["At his company","In China","At home"]]]},
+{title:"Dinner with Lin",cover:"🍜",pages:[
+ {pic:"🇨🇳",lines:[["","阿里在中国！","ali zai zhongguo","Ali is in China!"],["lin","阿里，你好！你吃饭了吗？","ali , ni hao . ni chi fan le ma","Ali, hello! Have you eaten?"],["ali","没有。","meiyou","Not yet."],["lin","我们去吃饭！","women qu chi fan","Let's go eat!"]]},
+ {pic:"🍵",lines:[["lin","你喝什么？","ni he shenme","What will you drink?"],["ali","我喝茶。你呢？","wo he cha . ni ne","Tea. And you?"],["lin","我也喝茶。","wo ye he cha","Tea for me too."],["ali","中国的茶很好！","zhongguo de cha hen hao","Chinese tea is great!"]]},
+ {pic:"🍜",lines:[["boss","你要什么？","ni yao shenme","What would you like?"],["ali","我要这个饭。","wo yao zhege fan","I want this dish."],["boss","你说中文，很好！","ni shuo zhongwen , hen hao","You speak Chinese — very good!"],["ali","谢谢！我说一点中文。","xiexie . wo shuo yidian zhongwen","Thanks! I speak a little Chinese."]]},
+ {pic:"👀",lines:[["lin","你看！那是我哥哥。","ni kan . na shi wo gege","Look! That's my older brother."],["ali","你哥哥也来吃饭吗？","ni gege ye lai chi fan ma","Is your brother coming to eat too?"],["lin","对！他也想看你。","dui . ta ye xiang kan ni","Yes! He wants to see you too."]]}],
+ q:[["What does Ali drink?",["Tea","Water","Nothing"]],["Who says Ali's Chinese is good?",["The restaurant boss","Lin's mom"]]]},
+{title:"A cat at the restaurant",cover:"🐱",pages:[
+ {pic:"🐈",lines:[["cat","喵！","miao","Meow!"],["ali","你看！猫！","ni kan . mao","Look! A cat!"],["","阿里很喜欢猫。","ali hen xihuan mao","Ali really likes cats."]]},
+ {pic:"🐶",lines:[["gege","阿里，你好！你喜欢猫吗？","ali , ni hao . ni xihuan mao ma","Hi Ali! Do you like cats?"],["ali","我很喜欢猫！你呢？","wo hen xihuan mao . ni ne","I really like cats! And you?"],["gege","我不喜欢猫。我喜欢狗。","wo bu xihuan mao . wo xihuan gou","I don't like cats. I like dogs."]]},
+ {pic:"💼",lines:[["gege","阿里，你做什么工作？","ali , ni zuo shenme gongzuo","Ali, what's your job?"],["ali","我是老板。我在中国买，在巴库卖。","wo shi laoban . wo zai zhongguo mai , zai baku maii","I'm a business owner. I buy in China and sell in Baku."],["gege","你卖什么？","ni maii shenme","What do you sell?"],["ali","我卖茶！","wo maii cha","I sell tea!"]]},
+ {pic:"😺",lines:[["gege","你会说中文，很好！","ni hui shuo zhongwen , hen hao","You can speak Chinese — great!"],["ali","我会说一点。猫会说喵！","wo hui shuo yidian . mao hui shuo miao","I can speak a little. The cat can say meow!"],["cat","喵！","miao","Meow!"]]}],
+ q:[["What does Lin's brother like?",["Dogs","Cats"]],["What does Ali sell?",["Tea","Cats","Water"]]]},
+{title:"The factory boss",cover:"🏭",pages:[
+ {pic:"📱",lines:[["gege","我的朋友是工厂老板。","wo de pengyou shi gongchang laoban","My friend is a factory boss."],["gege","他的工厂卖茶！","ta de gongchang maii cha","His factory sells tea!"],["ali","太好了！他有微信吗？","tai hao le . ta you weixin ma","Great! Does he have WeChat?"],["gege","有。我给你发他的微信。","you . wo gei ni fa ta de weixin","Yes. I'll send you his WeChat."]]},
+ {pic:"💬",lines:[["ali","老板，你好！我是阿里。","laoban , ni hao . wo shi ali","Hello, boss! I'm Ali."],["boss","你好，阿里！你要什么？","ni hao , ali . ni yao shenme","Hello, Ali! What do you need?"],["ali","我想买茶。请给我发样品。","wo xiang mai cha . qing gei wo fa yangpin","I'd like to buy tea. Please send me a sample."]]},
+ {pic:"💰",lines:[["boss","可以。样品五十块。","keyi . yangpin wu shi2 kuai","OK. The sample is 50 yuan."],["ali","好。你的工厂在哪儿？","hao . ni de gongchang zai nar","OK. Where is your factory?"],["boss","在中国。你想来看吗？","zai zhongguo . ni xiang lai kan ma","In China. Would you like to come and see?"]]},
+ {pic:"🏭",lines:[["ali","我想去你的工厂！","wo xiang qu ni de gongchang","I'd like to go to your factory!"],["boss","好！明天十点，可以吗？","hao . mingtian shi2 dian , keyi ma","Good! Tomorrow at ten, OK?"],["ali","可以！谢谢老板！","keyi . xiexie laoban","OK! Thank you, boss!"]]}],
+ q:[["What does the factory sell?",["Tea","Cats","Water"]],["When does Ali visit the factory?",["Tomorrow at 10","Today at 10","Tomorrow at 8:30"]]]},
+{title:"Big or small?",cover:"⚖️",pages:[
+ {pic:"🏭",lines:[["","阿里在工厂。","ali zai gongchang","Ali is at the factory."],["","工厂很大！","gongchang hen da","The factory is big!"],["boss","你看，这是我们的茶。","ni kan , zhe shi women de cha","Look, this is our tea."]]},
+ {pic:"⚖️",lines:[["boss","这个大，那个小。","zhege da , nage xiao","This one is big, that one is small."],["ali","大的多少钱？","da de duoshao qian","How much is the big one?"],["boss","大的八十块。小的五十块。","da de ba shi2 kuai . xiao de wu shi2 kuai","The big one is 80. The small one is 50."]]},
+ {pic:"🤔",lines:[["ali","大的比小的贵。","da de bi xiao de gui","The big one is more expensive than the small one."],["boss","大的最好，也很好看！","da de zui hao , ye hen haokan","The big one is the best — and it looks great!"],["ali","这个是新的吗？","zhege shi xin de ma","Is this one new?"],["boss","对，是新的！","dui , shi xin de","Yes, it's new!"]]},
+ {pic:"🎁",lines:[["ali","我要大的。我妈妈很喜欢茶！","wo yao da de . wo mama hen xihuan cha","I'll take the big one. My mom really likes tea!"],["boss","好！请给我你的微信。","hao . qing gei wo ni de weixin","Good! Please give me your WeChat."],["ali","可以！","keyi","Sure!"]]}],
+ q:[["Which tea is more expensive?",["The big one","The small one"]],["Who is the big tea for?",["Ali's mom","Lin","The boss"]]]},
+{title:"Waiting for the sample",cover:"⏳",pages:[
+ {pic:"🏠",lines:[["","阿里在巴库。","ali zai baku","Ali is back in Baku."],["","他等样品。","ta deng yangpin","He's waiting for the sample."],["ali","样品什么时候来？我不知道。","yangpin shenme shihou lai . wo bu zhidao","When will the sample come? I don't know."]]},
+ {pic:"📱",lines:[["ali","老板，样品什么时候来？","laoban , yangpin shenme shihou lai","Boss, when will the sample come?"],["boss","我昨天给你发了。","wo zuotian gei ni fa le","I sent it to you yesterday."],["boss","明天来！","mingtian lai","It arrives tomorrow!"]]},
+ {pic:"📦",lines:[["","现在十点。","xianzai shi2 dian","It's ten o'clock."],["","样品来了！","yangpin lai le","The sample has arrived!"],["ali","太好了！这个茶最好！","tai hao le . zhege cha zui hao","Great! This tea is the best!"]]},
+ {pic:"📱",lines:[["lin","阿里，你的样品来了吗？","ali , ni de yangpin lai le ma","Ali, has your sample arrived?"],["ali","来了！我妈妈很喜欢！","lai le . wo mama hen xihuan","Yes! My mom loves it!"],["lin","太好了！你什么时候来中国？","tai hao le . ni shenme shihou lai zhongguo","Great! When are you coming to China?"]]},
+ {pic:"🌙",lines:[["ali","我不知道……","wo bu zhidao","I don't know…"],["ali","等我，林！","deng wo , lin","Wait for me, Lin!"],["lin","好！我等你。再见！","hao . wo deng ni . zaijian","OK! I'll wait for you. Bye!"]]}],
+ q:[["When did the boss send the sample?",["Yesterday","Today","Tomorrow"]],["Who likes the tea?",["Ali's mom","Lin's brother"]]]}
+];
+const STORIES=CHAPTER_RAW.map((x,i)=>Object.assign({},x,{id:"c"+(i+1),ch:i+1,after:i})).concat(STORY_RAW).map(x=>Object.assign({},x,{pages:x.pages.map(pg=>({pic:pg.pic,lines:pg.lines.map(l=>({who:l[0],s:mk([l[1],l[2],l[3]])}))}))}));
 
 
 /* ================== STORAGE ================== */
@@ -769,10 +859,13 @@ function schedule(c,g){
 }
 function strength(c){if(!c||!c.reps)return 0;const i=c.ivl;return i>=14?5:i>=5?4:i>=3?3:i>=2?2:1;}
 function bars(n){let h='<span class="sbars" title="memory strength">';for(let i=1;i<=5;i++)h+='<i class="'+(i<=n?"on s"+n:"")+'"></i>';return h+'</span>';}
-function weakKeys(n){return Object.keys(S.cards).filter(k=>itemFromKey(k)).sort((a,b)=>{const A=S.cards[a],B=S.cards[b];return strength(A)-strength(B)||(B.lapses||0)-(A.lapses||0)||A.due-B.due;}).slice(0,n);}
+function weakKeys(n){return Object.keys(S.cards).filter(k=>k.startsWith("w:")&&itemFromKey(k)).sort((a,b)=>{const A=S.cards[a],B=S.cards[b];return strength(A)-strength(B)||(B.lapses||0)-(A.lapses||0)||A.due-B.due;}).slice(0,n);}
 function itemFromKey(k){if(k.startsWith("w:")){const w=L[k.slice(2)];return w?{hz:w[0],py:w[1],en:w[2],k:k.slice(2)}:null;}const s=SENTS[k.slice(2)];return s?{hz:s.hz,py:s.py,en:s.en,s}:null;}
 function itemKey(st){return st.k?"w:"+st.k:"s:"+st.s.id;}
 function dueKeys(){const e=sod(Date.now())+DAY-1;return Object.keys(S.cards).filter(k=>S.cards[k].due<=e);}
+const REVIEW_CAP=15;
+function wordDue(){const e=sod(Date.now())+DAY-1;return Object.keys(S.cards).filter(k=>k.startsWith("w:")&&L[k.slice(2)]&&S.cards[k].due<=e);}
+function reviewKeys(){return wordDue().sort((a,b)=>{const A=S.cards[a],B=S.cards[b];return (A.reps?1:0)-(B.reps?1:0)||strength(A)-strength(B)||A.due-B.due;}).slice(0,REVIEW_CAP);}
 function addCard(key){if(!S.cards[key]){S.cards[key]=schedule(newCard(),2);}}
 
 /* ================== PROGRESS ================== */
@@ -787,7 +880,7 @@ function maxDay(){let m=0;for(let d=0;d<DAYS.length;d++)if(avail(d,0))m=d;return
 function streak(){let n=0,d=new Date();d.setHours(12,0,0,0);if(!(S.log[dkey(d)]>0))d=new Date(d.getTime()-DAY);
   for(let i=0;i<2000;i++){const k=dkey(d);if(S.log[k]>0)n++;else if(d.getDay()!==S.settings.restDay)break;d=new Date(d.getTime()-DAY);}return n;}
 const totalXp=()=>Object.values(S.xp).reduce((a,b)=>a+b,0);
-function T(){if(!S.today||S.today.d!==today())S.today={d:today(),rev:0,parts:0,story:0,listen:0,skip:0};return S.today;}
+function T(){if(!S.today||S.today.d!==today())S.today={d:today(),rev:0,parts:0,story:0,listen:0,skip:0,warm:0};return S.today;}
 const weekOf=d=>Math.floor(d/7)+1;
 
 /* ================== OPTION POOLS ================== */
@@ -812,7 +905,6 @@ function reviewSteps(n,d){
 function buildPart(d,p){
   const D=DAYS[d],st=[];
   if(p===0){
-    if(d>0)st.push({t:"info",title:"Warm-up 🔥",text:"First, a quick review of earlier words and sentences."},...reviewSteps(d%7===6?10:8,d));
     if(d>0||st.length)st.push({t:"info",title:"Day "+(d+1)+": "+D.title,text:D.goal});
     else st.push({t:"info",title:"Day 1: "+D.title,text:D.goal+" Listen to every word and say it out loud."});
     const W=D.W;
@@ -825,7 +917,6 @@ function buildPart(d,p){
     }
     const mw=shuffle(W.filter(goodWord));
     for(let i=0;i<mw.length;i+=5){const g=mw.slice(i,i+5);if(g.length>=3)st.push({t:"match",ks:g});else if(i>0)st.push({t:"match",ks:mw.slice(Math.max(0,i-3),i).concat(g)});}
-    shuffle(W.filter(goodWord)).slice(0,4).forEach(k=>st.push({t:pick(["lc","ep"]),k}));
   }
   if(p===1){
     D.G.forEach((g,gi)=>{
@@ -834,9 +925,9 @@ function buildPart(d,p){
     });
     D.S.filter(s=>s.g===-1).forEach(s=>{st.push({t:"sent",s});if(tiles(s).length>=2)st.push({t:"build",s,mode:"en"});});
     const multi=D.S.filter(s=>tiles(s).length>=2);
-    shuffle(multi).slice(0,3).forEach(s=>st.push({t:"fill",s}));
-    shuffle(multi).slice(0,3).forEach(s=>st.push({t:"build",s,mode:"audio"}));
-    shuffle(D.S).slice(0,3).forEach(s=>st.push({t:"lc",s}));
+    shuffle(multi).slice(0,2).forEach(s=>st.push({t:"fill",s}));
+    shuffle(multi).slice(0,2).forEach(s=>st.push({t:"build",s,mode:"audio"}));
+    shuffle(D.S).slice(0,2).forEach(s=>st.push({t:"lc",s}));
     if(d>0){const old=shuffle(DAYS.slice(0,d).flatMap(x=>x.S).filter(s=>tiles(s).length>=3)).slice(0,2);
       if(old.length)st.push({t:"info",title:"Remember these? 🧠",text:"Two sentences from earlier days."});old.forEach(s=>st.push({t:"build",s,mode:pick(["en","audio"])}));}
   }
@@ -847,7 +938,7 @@ function buildPart(d,p){
     shuffle(uniq).slice(0,3).forEach(s=>st.push({t:"lc",s}));
     shuffle(uniq).slice(0,2).forEach(s=>st.push({t:"build",s,mode:"audio"}));
     st.push({t:"role",d});
-    shuffle(D.S.filter(s=>tiles(s).length>=2)).slice(0,4).forEach(s=>st.push({t:"speak",s}));
+    shuffle(D.S.filter(s=>tiles(s).length>=2)).slice(0,3).forEach(s=>st.push({t:"speak",s}));
   }
   return st.filter(Boolean);
 }
@@ -856,8 +947,10 @@ function buildPart(d,p){
 let SS=null;
 function openSess(o){SS=Object.assign({i:0,xp:0,right:0,wrong:0,combo:0,t0:Date.now()},o);$("session").classList.remove("hidden");document.body.style.overflow="hidden";renderStep();}
 function startPart(d,p){if(!avail(d,p)){toast("Finish the earlier lessons first 🔒");return;}openSess({kind:"part",d,p,steps:buildPart(d,p)});}
-function startReview(){if(!Object.keys(S.cards).length){toast("Finish your first lesson part first");return;}const d=maxDay();const n=dueKeys().length;
-  openSess({kind:"review",d,steps:[{t:"info",title:n?"Review 🔁":"Extra review 🔁",text:n?n+" words & sentences are waiting. Coming back to them right on time is how memory gets strong.":"Nothing is due — here's a mix of your weakest items."}].concat(n?reviewSteps(Math.min(30,n),d):weakKeys(10).map(k=>stepFor(k,d)).filter(Boolean))});}
+function startReview(){if(!Object.keys(S.cards).length){toast("Finish your first lesson part first");return;}
+  let keys=reviewKeys(),extra=false;if(!keys.length){keys=weakKeys(10);extra=true;}
+  const all=wordDue().length;
+  openSess({kind:"review",d:maxDay(),steps:[{t:"info",title:extra?"Extra review 🔁":"Quick review ⚡",text:extra?"Nothing is due — here are your 10 weakest words.":"Look → think → show → be honest. "+keys.length+" words"+(all>keys.length?" (the rest wait for tomorrow)":"")+". About "+Math.max(2,Math.round(keys.length*0.25))+" minutes."}].concat(shuffle(keys).map(k=>({t:"qf",k:k.slice(2),mode:pick(["listen","speak"])})))});}
 function startWeak(){if(Object.keys(S.cards).length<3){toast("Learn a few words first");return;}const d=maxDay();const st=[{t:"info",title:"Fix my weak words 💪",text:"Your "+Math.min(8,Object.keys(S.cards).length)+" weakest items. First you see each one again, then you practise it twice."}];
   weakKeys(8).forEach(k=>{const it=itemFromKey(k);if(it.k)st.push({t:"word",k:it.k,again:true});else st.push({t:"sent",s:it.s,again:true});});
   shuffle(weakKeys(8)).forEach(k=>{const a=stepFor(k,d);if(a)st.push(a);});shuffle(weakKeys(8)).forEach(k=>{const a=stepFor(k,d);if(a)st.push(a);});
@@ -892,8 +985,17 @@ function answer(ok,st,extra){
 function renderStep(){
   stopMic();R=[];SS.answered=false;hideSheet();bar();
   const st=SS.steps[SS.i],b=$("sessBody");b.scrollTop=0;
-  ({info:rInfo,word:rWord,gram:rGram,sent:rSent,lc:rLc,ep:rEp,tone:rTone,build:rBuild,fill:rFill,match:rMatch,speak:rSpeak,dlg:rDlg,role:rRole,player:rPlayer,story:rStory})[st.t](st,b);
+  ({info:rInfo,word:rWord,gram:rGram,sent:rSent,lc:rLc,ep:rEp,tone:rTone,build:rBuild,fill:rFill,match:rMatch,speak:rSpeak,dlg:rDlg,role:rRole,player:rPlayer,story:rStory,qf:rQf})[st.t](st,b);
 }
+function rQf(st,b){const w=L[st.k],c=S.cards["w:"+st.k];SS.qfShown=false;
+  b.innerHTML='<div class="flash">'+(st.mode==="listen"?'<span class="tag green">What does it mean?</span><button class="round huge" onclick="say('+r(w[0])+')">🔊</button><div class="py">'+cpy(w[1])+'</div>':'<span class="tag">Say it in Chinese</span><div class="py md">"'+w[2]+'"</div>')+'<div id="qfa"></div></div><div class="bottom" id="qfb"><button class="btn primary big" onclick="qfShow()">Show answer</button></div>';
+  if(st.mode==="listen")auto(w[0]);}
+function qfShow(){const st=SS.steps[SS.i],w=L[st.k],c=S.cards["w:"+st.k];
+  $("qfa").innerHTML=(st.mode==="listen"?'':'<div class="py md">'+cpy(w[1])+'</div>')+'<div class="hz">'+w[0]+'</div><div class="en">'+w[2]+' '+bars(strength(c))+'</div>'+(HOOK[st.k]?'<div class="hook">🪝 '+HOOK[st.k]+'</div>':"");
+  $("qfb").innerHTML='<div class="grid2"><button class="btn big" style="color:var(--red)" onclick="qfAns(0)">❌ Forgot</button><button class="btn big primary" onclick="qfAns(1)">✅ Knew it</button></div>';say(w[0]);}
+function qfAns(ok){const st=SS.steps[SS.i],c=S.cards["w:"+st.k];beep(!!ok);if(c)schedule(c,ok?2:0);
+  if(ok){SS.right++;SS.xp+=5;addXp(5);}else{SS.wrong++;if(!st.retry)SS.steps.push(Object.assign({},st,{retry:1,mode:st.mode==="listen"?"speak":"listen"}));}
+  logAct();save();next();}
 function rInfo(st,b){b.innerHTML='<div class="flash"><div style="font-size:54px">'+(st.title.includes("Warm")?"🔥":"🎯")+'</div><div class="py md">'+st.title+'</div><div class="en">'+st.text+'</div></div>'+cont("Let's go");}
 function rWord(st,b){const w=L[st.k];SS.xp+=2;addXp(2);const c=S.cards["w:"+st.k];
   b.innerHTML='<div class="flash"><span class="tag">'+(st.again?"Look again "+bars(strength(c)):"New word")+'</span><div class="py">'+cpy(w[1])+'</div>'+hzl(w[0])+'<div class="en">'+w[2]+'</div>'+(HOOK[st.k]?'<div class="hook">🪝 <b>Memory hook:</b> '+HOOK[st.k]+'</div>':"")+(TIP[st.k]?'<div class="note">💡 '+TIP[st.k]+'</div>':"")+audioRow(w[0],w[1])+'<div class="small mute">Listen, then say it out loud 2–3 times</div></div>'+cont();
@@ -990,45 +1092,57 @@ function finish(){
   if(sp.kind==="part"){
     S.done[sp.d+"-"+sp.p]=true;const D=DAYS[sp.d];
     if(sp.p===0)D.W.filter(goodWord).forEach(k=>addCard("w:"+k));
-    if(sp.p===1)D.S.forEach(s=>addCard("s:"+s.id));
-    if(sp.p===2)D.DL.filter(l=>l.who==="ali"&&tiles(l.s).length>=2).forEach(l=>addCard("s:"+l.s.id));
     T().parts++;
     title=dayDone(sp.d)?"Day "+(sp.d+1)+" complete! 🏆":PART[sp.p].n+" done!";
     sub=dayDone(sp.d)?(sp.d===DAYS.length-1?"You finished every lesson so far! Week "+(weekOf(sp.d)+1)+" is coming.":sp.d%7===6?"Week "+weekOf(sp.d)+" complete! Next: Week "+(weekOf(sp.d)+1)+".":"Tomorrow: Day "+(sp.d+2)+" — "+DAYS[sp.d+1].title):"";
-    if(dayDone(sp.d))sub+='<br><br>🎧 Listen to today\'s recap once — it locks the words in.';
+    if(dayDone(sp.d))sub+='<br><br>📺 Chapter '+(sp.d+1)+' of the story is now unlocked!';
   }
   if(sp.kind==="review"||sp.kind==="weak")T().rev++;
   logAct();save();
   const acc=sp.right+sp.wrong?Math.round(sp.right/(sp.right+sp.wrong)*100):100;const mins=Math.max(1,Math.round((Date.now()-sp.t0)/60000));
   const np=nextPart();const sameDay=np&&sp.kind==="part"&&np[0]===sp.d;
   $("sessBar").style.width="100%";
-  $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">🎉</div><div class="py md">'+title+'</div><div class="stats" style="width:100%"><div class="stat"><b>⭐ '+sp.xp+'</b><span>XP</span></div><div class="stat"><b>'+acc+'%</b><span>correct</span></div><div class="stat"><b>'+mins+'</b><span>minutes</span></div></div><div class="en">🔥 '+streak()+' day streak</div><p class="small mute">'+sub+'</p></div><div class="bottom">'+(sp.kind==="part"&&dayDone(sp.d)?'<button class="btn primary big" onclick="startListen(\'day\','+sp.d+')">🎧 Listen to Day '+(sp.d+1)+' recap</button>':"")+(sameDay?'<button class="btn primary big" onclick="startPart('+np[0]+','+np[1]+')">Next: '+PART[np[1]].i+' '+PART[np[1]].n+'</button><button class="btn" onclick="closeSess()">Later</button>':'<button class="btn'+(sp.kind==="part"&&dayDone(sp.d)?"":" primary big")+'" onclick="closeSess()">Finish</button>')+'</div>';
+  $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">🎉</div><div class="py md">'+title+'</div><div class="stats" style="width:100%"><div class="stat"><b>⭐ '+sp.xp+'</b><span>XP</span></div><div class="stat"><b>'+acc+'%</b><span>correct</span></div><div class="stat"><b>'+mins+'</b><span>minutes</span></div></div><div class="en">🔥 '+streak()+' day streak</div><p class="small mute">'+sub+'</p></div><div class="bottom">'+(sp.kind==="part"&&dayDone(sp.d)?'<button class="btn primary big" onclick="closeSess();openStory('+sp.d+')">📺 Read Chapter '+(sp.d+1)+'</button>':"")+(sameDay?'<button class="btn primary big" onclick="startPart('+np[0]+','+np[1]+')">Next: '+PART[np[1]].i+' '+PART[np[1]].n+'</button><button class="btn" onclick="closeSess()">Later</button>':'<button class="btn'+(sp.kind==="part"&&dayDone(sp.d)?"":" primary big")+'" onclick="closeSess()">Finish</button>')+'</div>';
 }
 
 
 /* ================== STORY READER ================== */
 const storyOpen=x=>dayDone(x.after);
 const storyStars=x=>(S.stories&&S.stories[x.id])?S.stories[x.id].stars:null;
-function nextStory(){return STORIES.find(x=>storyOpen(x)&&storyStars(x)===null)||null;}
-function openStory(i){const x=STORIES[i];if(!storyOpen(x)){toast("Finish Day "+(x.after+1)+" to unlock this story 🔒");return;}
-  openSess({kind:"story",steps:[{t:"story",i}]});}
-function rStory(st,b){SS.sto={i:st.i,pg:0,looked:new Set(),qa:[],qi:0,showEn:false};drawStory();}
+function nextStory(){return STORIES.find(x=>x.ch&&storyOpen(x)&&storyStars(x)===null)||STORIES.find(x=>storyOpen(x)&&storyStars(x)===null)||null;}
+function nextChapter(){return STORIES.find(x=>x.ch&&storyOpen(x)&&storyStars(x)===null)||null;}
+function lastChapter(){const r=STORIES.filter(x=>x.ch&&storyStars(x)!==null);return r.length?r[r.length-1]:null;}
+function openStory(i,warm){const x=STORIES[i];if(!storyOpen(x)){toast("Finish Day "+(x.after+1)+" to unlock this "+(x.ch?"chapter":"story")+" 🔒");return;}
+  if(SS)closeSess();openSess({kind:"story",steps:[{t:"story",i,warm:!!warm}]});}
+function stoNew(i,warm){const x=STORIES[i];let sl=shuffle(x.pages.flatMap(p=>p.lines).filter(l=>l.who==="ali"&&tiles(l.s).length>=3));
+  if(sl.length<3)sl=sl.concat(shuffle(x.pages.flatMap(p=>p.lines).filter(l=>tiles(l.s).length>=3&&!sl.includes(l))));
+  return{i,pg:0,looked:new Set(),qa:[],qi:0,showEn:false,warm,si:0,sayL:x.ch&&!warm?sl.slice(0,3):[]};}
+function rStory(st,b){SS.sto=stoNew(st.i,st.warm);drawStory();}
+/* reading counts as review: words you read without tapping move forward (if already half-known); tapped words come back */
+function creditReading(o){const x=STORIES[o.i],e=sod(Date.now())+DAY-1;let n=0;const ks=new Set(x.pages.flatMap(p=>p.lines.flatMap(l=>tiles(l.s))));
+  ks.forEach(k=>{const c=S.cards["w:"+k];if(!c||o.looked.has(k))return;if(c.due<=e&&strength(c)>=2&&c.last!==today()){schedule(c,2);n++;}});save();return n;}
+function drawSay(){const o=SS.sto,l=o.sayL[o.si];R=[];
+  $("sessBody").innerHTML='<div class="flash"><span class="tag">🗣️ Say it · '+(o.si+1)+' / '+o.sayL.length+'</span><div class="ask">How would '+(l.who?WHO[l.who]:"you")+' say it?</div><div class="py md">"'+l.s.en+'"</div>'+speakBox(l.s.hz,l.s.py)+'<div id="sayAns"></div></div><div class="bottom" id="sayB"><button class="btn big" onclick="sayShow()">Show</button></div>';}
+function sayShow(){const o=SS.sto,l=o.sayL[o.si];$("sayAns").innerHTML='<div class="py md">'+cpy(l.s.py)+'</div><div class="hz">'+l.s.hz+'</div>';say(l.s.hz);
+  $("sayB").innerHTML='<button class="btn primary big" onclick="SS.sto.si++;drawStory()">Next ▶</button>';SS.xp+=5;addXp(5);}
+function finishWarm(){const o=SS.sto,x=STORIES[o.i],n=creditReading(o);T().warm=1;SS.xp+=10;addXp(10);logAct();save();$("sessBar").style.width="100%";R=[];
+  $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">🔥</div><div class="py md">Warm-up done!</div><div class="en">You re-read “'+x.title+'”.</div>'+(n?'<p class="small mute">📈 '+n+' words got a review boost from reading.</p>':"")+'</div><div class="bottom">'+(nextPart()?'<button class="btn primary big" onclick="const p=nextPart();closeSess();startPart(p[0],p[1])">Next: new lesson ▶</button>':"")+'<button class="btn" onclick="closeSess()">Finish</button></div>';}
 function stoWord(k){const w=L[k];return'<span class="wt" onclick="wordPop(\''+k+'\')"><b>'+cpy(w[1])+'</b><small>'+w[0]+'</small></span>';}
 function stoLine(l,n){let h='';l.s.t.forEach(k=>{h+=PUN[k]?'<span class="pu">'+PUN[k]+'</span>':stoWord(k);});const end=l.s.hz.slice(-1);h+='<span class="pu">'+(end==="？"?"?":end==="！"?"!":end==="。"?".":"")+'</span>';
   return'<div class="sline" id="sl'+n+'">'+(l.who?'<span class="who-chip '+l.who+'">'+WHO[l.who]+'</span>':'')+'<div class="swords">'+h+'</div><div class="srow"><button class="btn sm ghost" onclick="say('+r(l.s.hz)+')">🔊</button><span class="sen" style="display:'+(SS.sto.showEn?"inline":"none")+'">'+l.s.en+'</span></div></div>';}
 function drawStory(){const o=SS.sto,x=STORIES[o.i],n=x.pages.length;R=[];
   $("sessBar").style.width=(o.pg/(n+1)*100)+"%";
-  if(o.pg>=n)return drawStoryQuiz();
+  if(o.pg>=n){if(o.warm)return finishWarm();if(o.si<o.sayL.length)return drawSay();return drawStoryQuiz();}
   const pg=x.pages[o.pg];
-  $("sessBody").innerHTML='<div style="flex:1"><div class="row" style="justify-content:space-between"><span class="tag gold">📖 '+x.title+'</span><span class="small mute">Page '+(o.pg+1)+' / '+n+'</span></div>'+
+  $("sessBody").innerHTML='<div style="flex:1"><div class="row" style="justify-content:space-between"><span class="tag gold">'+(o.warm?"🔥 Warm-up · ":"")+(x.ch?"📺 Ch. "+x.ch+": ":"📖 ")+x.title+'</span><span class="small mute">Page '+(o.pg+1)+' / '+n+'</span></div>'+
     '<div class="spic">'+pg.pic+'</div>'+pg.lines.map((l,j)=>stoLine(l,j)).join("")+
     '<div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="btn sm" onclick="readPage()">▶ Read page</button><button class="btn sm" onclick="SS.sto.showEn=!SS.sto.showEn;drawStory()">'+(o.showEn?"Hide":"Show")+' English</button></div>'+
     '<p class="small mute" style="text-align:center">Tap any word to hear it and see what it means.</p></div>'+
-    '<div class="bottom"><div class="grid2"><button class="btn big" '+(o.pg?'':'disabled')+' onclick="SS.sto.pg--;drawStory()">◀ Back</button><button class="btn primary big" onclick="SS.sto.pg++;drawStory()">'+(o.pg===n-1?"Questions ▶":"Next ▶")+'</button></div></div><div id="wpop" class="wpop hidden"></div>';
+    '<div class="bottom"><div class="grid2"><button class="btn big" '+(o.pg?'':'disabled')+' onclick="SS.sto.pg--;drawStory()">◀ Back</button><button class="btn primary big" onclick="SS.sto.pg++;drawStory()">'+(o.pg===n-1?(o.warm?"Done ▶":o.sayL.length?"Say it ▶":"Questions ▶"):"Next ▶")+'</button></div></div><div id="wpop" class="wpop hidden"></div>';
   if(o.pg===0&&!o.started){o.started=1;}
   setTimeout(readPage,350);}
 function readPage(){const o=SS&&SS.sto;if(!o)return;const pg=STORIES[o.i].pages[o.pg];if(!pg)return;const my=o.pg;let j=0;
-  const go=()=>{if(!SS||!SS.sto||SS.sto.pg!==my||j>=pg.lines.length){document.querySelectorAll(".sline").forEach(e=>e.classList.remove("on"));return;}
+  const go=()=>{if(!SS||!SS.sto||SS.sto.pg!==my||j>=pg.lines.length){document.querySelectorAll(".sline").forEach(e=>e.classList.remove("on"));if(SS&&SS.sto&&SS.sto.warm&&SS.sto.pg===my&&j>=pg.lines.length)setTimeout(()=>{if(SS&&SS.sto&&SS.sto.pg===my){SS.sto.pg++;drawStory();}},1200);return;}
     document.querySelectorAll(".sline").forEach((e,n)=>e.classList.toggle("on",n===j));const l=pg.lines[j++];say(l.s.hz,false,()=>setTimeout(go,450));};go();}
 function wordPop(k){const w=L[k],c=S.cards["w:"+k],o=SS.sto;o.looked.add(k);
   if(c&&c.due>Date.now()&&strength(c)<=3)c.due=Date.now();save();
@@ -1038,24 +1152,24 @@ function wordPop(k){const w=L[k],c=S.cards["w:"+k],o=SS.sto;o.looked.add(k);
 function drawStoryQuiz(){const o=SS.sto,x=STORIES[o.i];R=[];
   if(o.qi>=x.q.length){const ok=o.qa.filter(Boolean).length,stars=ok===x.q.length?3:ok>=x.q.length-1?2:1;
     S.stories=S.stories||{};const prev=S.stories[x.id];S.stories[x.id]={stars:Math.max(stars,prev?prev.stars:0),reads:(prev?prev.reads:0)+1};
-    const xp=20+ok*10;SS.xp+=xp;addXp(xp);T().story++;logAct();save();bar();$("sessBar").style.width="100%";
+    const xp=20+ok*10;SS.xp+=xp;addXp(xp);T().story++;const boost=creditReading(o);logAct();save();bar();$("sessBar").style.width="100%";
     const looked=[...o.looked];
-    $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">'+x.cover+'</div><div class="py md">Story finished!</div><div style="font-size:34px">'+"⭐".repeat(stars)+"☆".repeat(3-stars)+'</div><div class="en">'+ok+' / '+x.q.length+' questions right · +'+xp+' XP</div>'+
-      (looked.length?'<div class="note" style="width:100%"><b>Words you looked up</b> — they\'ll come back in your review:<div class="chips2" style="justify-content:flex-start;margin-top:6px">'+looked.map(k=>'<div class="chip2" onclick="say('+r(L[k][0])+')"><b>'+cpy(L[k][1])+'</b><small>'+L[k][2]+'</small></div>').join("")+'</div></div>':'<p class="small mute">You didn\'t need to look up any words. 💪</p>')+
-      '</div><div class="bottom"><button class="btn" onclick="SS.sto={i:'+o.i+',pg:0,looked:new Set(),qa:[],qi:0,showEn:false};drawStory()">📖 Read again</button><button class="btn primary big" onclick="closeSess()">Finish</button></div>';return;}
+    $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">'+x.cover+'</div><div class="py md">'+(x.ch?"Chapter "+x.ch+" finished!":"Story finished!")+'</div><div style="font-size:34px">'+"⭐".repeat(stars)+"☆".repeat(3-stars)+'</div><div class="en">'+ok+' / '+x.q.length+' questions right · +'+xp+' XP</div>'+
+      (looked.length?'<div class="note" style="width:100%"><b>Words you looked up</b> — they\'ll come back in your review:<div class="chips2" style="justify-content:flex-start;margin-top:6px">'+looked.map(k=>'<div class="chip2" onclick="say('+r(L[k][0])+')"><b>'+cpy(L[k][1])+'</b><small>'+L[k][2]+'</small></div>').join("")+'</div></div>':'<p class="small mute">You didn\'t need to look up any words. 💪</p>')+(boost?'<p class="small mute">📈 '+boost+' words got a review boost from reading.</p>':"")+
+      '</div><div class="bottom"><button class="btn" onclick="SS.sto=stoNew('+o.i+',false);SS.sto.sayL=[];drawStory()">📖 Read again</button><button class="btn primary big" onclick="closeSess()">Finish</button></div>';return;}
   const q=x.q[o.qi],order=o.order&&o.order.q===o.qi?o.order.a:(o.order={q:o.qi,a:shuffle(q[1].map((_,i)=>i))}).a;
   $("sessBody").innerHTML='<div style="flex:1;text-align:center"><span class="tag gold">Question '+(o.qi+1)+' / '+x.q.length+'</span><div class="ask" style="margin-top:14px">'+q[0]+'</div><div class="opts">'+order.map(i=>'<button class="btn opt" id="sq'+i+'" onclick="stoAns('+i+')">'+q[1][i]+'</button>').join("")+'</div><div id="sqf"></div></div>';}
 function stoAns(i){const o=SS.sto,q=STORIES[o.i].q[o.qi];if(o.qa.length>o.qi)return;const ok=i===0;o.qa.push(ok);beep(ok);
   $("sq0").classList.add("right");if(!ok)$("sq"+i).classList.add("wrong");
   $("sqf").innerHTML='<p class="'+(ok?"ok":"bad")+'" style="font-weight:700">'+(ok?"✅ Right!":"❌ It was: "+q[1][0])+'</p><button class="btn primary big" onclick="SS.sto.qi++;drawStoryQuiz()">Next ▶</button>';}
 function renderStories(){
-  let h='<div class="card"><h2>📖 Stories</h2><p class="small mute" style="margin-top:-6px">Short stories using only words you\'ve learned. Tap any word to hear it and see the meaning.</p></div>';
-  const weeks=[...new Set(STORIES.map(x=>weekOf(x.after)))];
-  weeks.forEach(w=>{h+='<div class="card"><h3>Week '+w+'</h3><div class="sgrid">';
-    STORIES.forEach((x,i)=>{if(weekOf(x.after)!==w)return;const open=storyOpen(x),st=storyStars(x);
-      h+='<div class="scard'+(open?"":" lock")+'" onclick="openStory('+i+')"><div class="scov">'+(open?x.cover:"🔒")+'</div><div class="stit">'+x.title+'</div><div class="small '+(st===null&&open?"ok":"mute")+'">'+(!open?"After Day "+(x.after+1):st===null?"New!":"⭐".repeat(st)+"☆".repeat(3-st))+'</div></div>';});
-    h+='</div></div>';});
-  $("v-stories").innerHTML=h;}
+  let h='<div class="card hero"><div class="small mute">THE SERIES · ONE CHAPTER PER LESSON DAY</div><h2 style="margin:6px 0 4px">📺 Ali\'s China Adventure</h2><div class="small mute">Each chapter uses that day\'s new words plus everything before. Tap any word to hear it and see its meaning.</div></div>';
+  h+='<div class="card">';STORIES.forEach((x,i)=>{if(!x.ch)return;const open=storyOpen(x),st=storyStars(x);
+    h+='<div class="day" style="cursor:pointer" onclick="openStory('+i+')"><div class="row"><div style="font-size:30px;width:40px;text-align:center">'+(open?x.cover:"🔒")+'</div><div><div class="dn">Chapter '+x.ch+' · '+x.title+'</div><div class="small '+(open&&st===null?"ok":"mute")+'">'+(!open?"After Day "+(x.after+1):st===null?"New!":"⭐".repeat(st)+"☆".repeat(3-st)+' · tap to re-read')+'</div></div></div><span class="mute">›</span></div>';});
+  h+='</div><div class="card"><h3>📖 Short stories</h3><div class="sgrid">';
+  STORIES.forEach((x,i)=>{if(x.ch)return;const open=storyOpen(x),st=storyStars(x);
+    h+='<div class="scard'+(open?"":" lock")+'" onclick="openStory('+i+')"><div class="scov">'+(open?x.cover:"🔒")+'</div><div class="stit">'+x.title+'</div><div class="small '+(st===null&&open?"ok":"mute")+'">'+(!open?"After Day "+(x.after+1):st===null?"New!":"⭐".repeat(st)+"☆".repeat(3-st))+'</div></div>';});
+  h+='</div></div>';$("v-stories").innerHTML=h;}
 
 /* ================== LISTEN MODE (hands-free) ================== */
 let PL=null,wakeLock=null;
@@ -1067,7 +1181,7 @@ function speakIn(text,lang,rate,onend){
 function listenItems(kind,d){
   if(kind==="day"){const D=DAYS[d];return D.W.filter(goodWord).map(k=>itemFromKey("w:"+k)).concat(D.S.map(s=>itemFromKey("s:"+s.id)));}
   if(kind==="weak")return weakKeys(15).map(itemFromKey);
-  if(kind==="due"){const k=dueKeys();return(k.length?k:shuffle(Object.keys(S.cards)).slice(0,15)).map(itemFromKey).filter(Boolean);}
+  if(kind==="due"){const k=wordDue();return(k.length?k.slice(0,20):weakKeys(15)).map(itemFromKey).filter(Boolean);}
   return shuffle(Object.keys(S.cards)).slice(0,20).map(itemFromKey).filter(Boolean);
 }
 function startListen(kind,d){
@@ -1110,21 +1224,20 @@ let openW={};
 function renderLearn(){
   const np=nextPart(),due=dueKeys().length,t=T(),isRest=new Date().getDay()===S.settings.restDay,sto=nextStory();let h="";
   const voiceWarn=(voicesChecked&&!zhVoice)?'<div class="card warn"><h3>🔈 Install the Chinese voice</h3><div class="small">Your device has no Chinese voice yet, so words may sound wrong.<br><br><b>Samsung:</b> Settings → General management → Text-to-speech → <b>Google</b> → ⚙️ → Install voice data → <b>Chinese (Mandarin)</b>. Then restart Chrome.</div></div>':"";
-  /* hero: review first, then lesson */
-  if(due>0&&!t.skip){
-    h+='<div class="card hero"><div class="small mute">TODAY · STEP 1'+(isRest?" · REST DAY 😌":"")+'</div><h2 style="margin:6px 0 4px">Review first 🔁</h2><div class="small mute" style="margin-bottom:14px">'+due+' words & sentences are waiting. Reviewing <b>before</b> new lessons is the #1 trick for a weak memory.</div><button class="btn primary big" onclick="startReview()">🔁 Start review · ~'+Math.max(2,Math.round(due*0.3))+' min</button>'+(np?'<button class="btn ghost" style="color:#fff;margin-top:6px" onclick="T().skip=1;save();render()">Skip to the new lesson →</button>':"")+'</div>';
-  }else if(np){const[d,p]=np;
-    h+='<div class="card hero"><div class="small mute">WEEK '+weekOf(d)+' · DAY '+(d+1)+' OF '+DAYS.length+(isRest?" · REST DAY 😌":"")+'</div><h2 style="margin:6px 0 4px">'+DAYS[d].title+'</h2><div class="small mute" style="margin-bottom:14px">'+DAYS[d].goal+'</div><button class="btn primary big" onclick="startPart('+d+','+p+')">▶ '+PART[p].i+' '+PART[p].n+' · ~7 min</button>'+(isRest?'<div class="small mute" style="margin-top:8px">Your streak is safe today — study only if you want to.</div>':"")+'</div>';
-  }else h+='<div class="card hero"><h2>All lessons done! 🏆</h2><div class="small mute">Week '+(weekOf(DAYS.length-1)+1)+' is coming. Until then, keep everything fresh with review, stories and listening.</div><button class="btn primary big" style="margin-top:12px" onclick="startReview()">🔁 Review</button></div>';
+  const rk=reviewKeys().length,warmCh=lastChapter(),todayCh=nextChapter();
+  const steps=[];
+  if(warmCh&&!t.warm&&(!todayCh||todayCh!==warmCh))steps.push({k:"warm",title:"Warm-up 🔥",sub:"Re-listen: Ch. "+warmCh.ch+" · "+warmCh.title+" (~3 min)",go:"openStory("+STORIES.indexOf(warmCh)+",true)",btn:"🔥 Start warm-up",done:false});
+  else if(warmCh)steps.push({k:"warm",title:"Warm-up 🔥",sub:t.warm?"Done today":"Re-listen yesterday's chapter",go:"openStory("+STORIES.indexOf(warmCh)+",true)",btn:"",done:!!t.warm});
+  const lessonDone=!np||t.parts>=3;
+  steps.push({k:"lesson",title:"New lesson",sub:lessonDone?(np?"Done today ✓":"All lessons done"):"Day "+(np[0]+1)+" · "+PART[np[1]].i+" "+PART[np[1]].n,go:np?"startPart("+np[0]+","+np[1]+")":"",btn:np?"▶ "+PART[np[1]].i+" "+PART[np[1]].n:"",done:lessonDone});
+  steps.push({k:"ch",title:"Story chapter 📺",sub:todayCh?"Ch. "+todayCh.ch+" · "+todayCh.title:(t.story?"Read today ✓":"Unlocks when you finish a day"),go:todayCh?"openStory("+STORIES.indexOf(todayCh)+")":"",btn:todayCh?"📺 Read Chapter "+todayCh.ch:"",done:!todayCh});
+  steps.push({k:"rev",title:"Quick review ⚡",sub:rk?rk+" words · ~"+Math.max(2,Math.round(rk*0.25))+" min":"All caught up",go:"startReview()",btn:rk?"⚡ Quick review":"",done:!rk});
+  const cur=steps.find(x=>!x.done&&x.btn);
+  if(cur){const d=np?np[0]:DAYS.length-1;
+    h+='<div class="card hero"><div class="small mute">TODAY · STEP '+(steps.indexOf(cur)+1)+' OF '+steps.length+' · WEEK '+weekOf(d)+(isRest?" · REST DAY 😌":"")+'</div><h2 style="margin:6px 0 4px">'+cur.title+'</h2><div class="small mute" style="margin-bottom:14px">'+cur.sub+'</div><button class="btn primary big" onclick="'+cur.go+'">'+cur.btn+'</button>'+(isRest?'<div class="small mute" style="margin-top:8px">Your streak is safe today — study only if you want to.</div>':"")+'</div>';}
+  else h+='<div class="card hero"><h2>All done for today! 🎉</h2><div class="small mute">Great work. Extra: 🎧 Listen mode or re-read a chapter in Stories.</div></div>';
   h+=voiceWarn;
-  /* today's plan */
-  const row=(n,ok,title,sub,btn)=>'<div class="plan"><div class="n'+(ok?" ok":"")+'">'+(ok?"✓":n)+'</div><div class="t"><b>'+title+'</b><div class="small mute">'+sub+'</div></div>'+(btn||"")+'</div>';
-  h+='<div class="card"><h3>📋 Today\'s plan</h3>'+
-    row(1,due===0,"Review",due?due+" waiting":(t.rev?"Done today 💪":"All caught up"),due?'<button class="btn sm" onclick="startReview()">Go</button>':"")+
-    row(2,t.parts>0,"New lesson",t.parts?"Done today ("+t.parts+" part"+(t.parts>1?"s":"")+")":np?"Day "+(np[0]+1)+" · "+PART[np[1]].n:"All done",np&&!t.parts?'<button class="btn sm" onclick="startPart('+np[0]+','+np[1]+')">Go</button>':"")+
-    (sto?row(3,t.story>0,"Story: "+sto.title,"New story unlocked 📖",'<button class="btn sm" onclick="openStory('+STORIES.indexOf(sto)+')">Read</button>'):
-         row(3,t.listen>0||t.story>0,"Listen 🎧","Hands-free: hear & repeat your words",'<button class="btn sm" onclick="startListen(\'due\')">Play</button>'))+
-    '</div>';
+  h+='<div class="card"><h3>📋 Today\'s plan · ~30 min</h3>'+steps.map((x,i)=>'<div class="plan"><div class="n'+(x.done?" ok":"")+'">'+(x.done?"✓":i+1)+'</div><div class="t"><b>'+x.title+'</b><div class="small mute">'+x.sub+'</div></div>'+(!x.done&&x.go?'<button class="btn sm" onclick="'+x.go+'">Go</button>':"")+'</div>').join("")+'</div>';
   /* weeks */
   const nW=weekOf(DAYS.length-1);
   for(let w=1;w<=nW;w++){const ds=DAYS.map((_,d)=>d).filter(d=>weekOf(d)===w),done=ds.filter(dayDone).length,isOpen=openW[w]!==undefined?openW[w]:done<ds.length||(np&&weekOf(np[0])===w);
@@ -1141,7 +1254,7 @@ let P={mode:null,score:0,count:0};
 function renderPractice(){
   const due=dueKeys().length,shadowDays=DAYS.map((_,d)=>d).filter(d=>isDone(d,2));
   const doneDays=DAYS.map((_,d)=>d).filter(dayDone);
-  let h='<div class="card"><h2>🧠 Memory boosters</h2><p class="small mute" style="margin-top:-6px">Short extras for a stronger memory.</p><div class="grid2"><button class="btn primary" onclick="startReview()">🔁 Review'+(due?" ("+due+")":"")+'</button><button class="btn primary" onclick="startWeak()">💪 Fix weak words</button></div>'+
+  let h='<div class="card"><h2>🧠 Memory boosters</h2><p class="small mute" style="margin-top:-6px">Short extras for a stronger memory.</p><div class="grid2"><button class="btn primary" onclick="startReview()">⚡ Quick review'+(reviewKeys().length?" ("+reviewKeys().length+")":"")+'</button><button class="btn primary" onclick="startWeak()">💪 Fix weak words</button></div>'+
     '<h3 style="margin:16px 0 8px">🎧 Listen mode (hands-free)</h3><p class="small mute" style="margin-top:-4px">Chinese → pause (you repeat) → English → Chinese. Good for walking or before sleep.</p><div class="grid2"><button class="btn" onclick="startListen(\'due\')">Today\'s words</button><button class="btn" onclick="startListen(\'weak\')">Weak words</button><button class="btn" onclick="startListen(\'mix\')">Mixed</button>'+
     '<select onchange="if(this.value!==\'\')startListen(\'day\',+this.value)"><option value="">Day recap…</option>'+doneDays.map(d=>'<option value="'+d+'">Day '+(d+1)+': '+DAYS[d].title+'</option>').join("")+'</select></div></div>'+
     '<div class="card"><h2>Ear training</h2><div class="grid2"><button class="btn" onclick="P={mode:\'tone\',score:0,count:0};nextTone();renderPractice()">🎵 Tone trainer</button><button class="btn" onclick="P={mode:\'listen\',score:0,count:0};nextListen();renderPractice()">👂 Listening quiz</button>'+
