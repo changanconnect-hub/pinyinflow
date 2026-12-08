@@ -1153,7 +1153,7 @@ function openStory(i,warm){const x=STORIES[i];if(!storyOpen(x)){toast("Finish Da
   if(SS)closeSess();openSess({kind:"story",steps:[{t:"story",i,warm:!!warm}]});}
 function stoNew(i,warm){const x=STORIES[i];let sl=shuffle(x.pages.flatMap(p=>p.lines).filter(l=>l.who==="ali"&&tiles(l.s).length>=3));
   if(sl.length<3)sl=sl.concat(shuffle(x.pages.flatMap(p=>p.lines).filter(l=>tiles(l.s).length>=3&&!sl.includes(l))));
-  return{i,pg:0,looked:new Set(),qa:[],qi:0,showEn:false,warm,si:0,sayL:x.ch&&!warm?sl.slice(0,3):[]};}
+  return{i,pg:0,looked:new Set(),qa:[],qi:0,showEn:false,warm,auto:!!warm,reading:false,tok:0,si:0,sayL:x.ch&&!warm?sl.slice(0,3):[]};}
 function rStory(st,b){SS.sto=stoNew(st.i,st.warm);drawStory();}
 /* reading counts as review: words you read without tapping move forward (if already half-known); tapped words come back */
 function creditReading(o){const x=STORIES[o.i],e=sod(Date.now())+DAY-1;let n=0;const ks=new Set(x.pages.flatMap(p=>p.lines.flatMap(l=>tiles(l.s))));
@@ -1166,22 +1166,29 @@ function finishWarm(){const o=SS.sto,x=STORIES[o.i],n=creditReading(o);T().warm=
   $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">🔥</div><div class="py md">Warm-up done!</div><div class="en">You re-read “'+x.title+'”.</div>'+(n?'<p class="small mute">📈 '+n+' words got a review boost from reading.</p>':"")+'</div><div class="bottom">'+(nextPart()?'<button class="btn primary big" onclick="const p=nextPart();closeSess();startPart(p[0],p[1])">Next: new lesson ▶</button>':"")+'<button class="btn" onclick="closeSess()">Finish</button></div>';}
 function stoWord(k){const w=L[k];return'<span class="wt" onclick="wordPop(\''+k+'\')"><b>'+cpy(w[1])+'</b><small>'+w[0]+'</small></span>';}
 function stoLine(l,n){let h='';l.s.t.forEach(k=>{h+=PUN[k]?'<span class="pu">'+PUN[k]+'</span>':stoWord(k);});const end=l.s.hz.slice(-1);h+='<span class="pu">'+(end==="？"?"?":end==="！"?"!":end==="。"?".":"")+'</span>';
-  return'<div class="sline" id="sl'+n+'">'+(l.who?'<span class="who-chip '+l.who+'">'+WHO[l.who]+'</span>':'')+'<div class="swords">'+h+'</div><div class="srow"><button class="btn sm ghost" onclick="say('+r(l.s.hz)+')">🔊</button><span class="sen" style="display:'+(SS.sto.showEn?"inline":"none")+'">'+l.s.en+'</span></div></div>';}
-function drawStory(){const o=SS.sto,x=STORIES[o.i],n=x.pages.length;R=[];
+  return'<div class="sline" id="sl'+n+'">'+(l.who?'<span class="who-chip '+l.who+'">'+WHO[l.who]+'</span>':'')+'<div class="swords">'+h+'</div><div class="srow"><button class="btn sm ghost" onclick="if(SS.sto.reading){stopRead();if(SS.sto.warm)SS.sto.auto=false;}say('+r(l.s.hz)+')">🔊</button><span class="sen" style="display:'+(SS.sto.showEn?"inline":"none")+'">'+l.s.en+'</span></div></div>';}
+function drawStory(){const o=SS.sto,x=STORIES[o.i],n=x.pages.length;R=[];stopRead();
   $("sessBar").style.width=(o.pg/(n+1)*100)+"%";
   if(o.pg>=n){if(o.warm)return finishWarm();if(o.si<o.sayL.length)return drawSay();return drawStoryQuiz();}
   const pg=x.pages[o.pg];
   $("sessBody").innerHTML='<div style="flex:1"><div class="row" style="justify-content:space-between"><span class="tag gold">'+(o.warm?"🔥 Warm-up · ":"")+(x.ch?"📺 Ch. "+x.ch+": ":"📖 ")+x.title+'</span><span class="small mute">Page '+(o.pg+1)+' / '+n+'</span></div>'+
     '<div class="spic">'+pg.pic+'</div>'+pg.lines.map((l,j)=>stoLine(l,j)).join("")+
-    '<div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="btn sm" onclick="readPage()">▶ Read page</button><button class="btn sm" onclick="SS.sto.showEn=!SS.sto.showEn;drawStory()">'+(o.showEn?"Hide":"Show")+' English</button></div>'+
-    '<p class="small mute" style="text-align:center">Tap any word to hear it and see what it means.</p></div>'+
+    '<div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="btn sm'+(o.reading?" primary":"")+'" id="rdBtn" onclick="toggleRead()">'+(o.reading?"⏸ Stop":(o.warm?"▶ Play":"▶ Read page"))+'</button><button class="btn sm" onclick="SS.sto.showEn=!SS.sto.showEn;drawStory()">'+(o.showEn?"Hide":"Show")+' English</button></div>'+
+    '<p class="small mute" style="text-align:center">'+(o.warm?(o.auto?"Auto-reading and turning pages. Tap ⏸ Stop or any word to pause.":"Paused. Tap ▶ Play to continue, or turn pages yourself."):"Tap any word to hear it and see what it means.")+'</p></div>'+
     '<div class="bottom"><div class="grid2"><button class="btn big" '+(o.pg?'':'disabled')+' onclick="SS.sto.pg--;drawStory()">◀ Back</button><button class="btn primary big" onclick="SS.sto.pg++;drawStory()">'+(o.pg===n-1?(o.warm?"Done ▶":o.sayL.length?"Say it ▶":"Questions ▶"):"Next ▶")+'</button></div></div><div id="wpop" class="wpop hidden"></div>';
-  if(o.pg===0&&!o.started){o.started=1;}
-  setTimeout(readPage,350);}
-function readPage(){const o=SS&&SS.sto;if(!o)return;const pg=STORIES[o.i].pages[o.pg];if(!pg)return;const my=o.pg;let j=0;
-  const go=()=>{if(!SS||!SS.sto||SS.sto.pg!==my||j>=pg.lines.length){document.querySelectorAll(".sline").forEach(e=>e.classList.remove("on"));if(SS&&SS.sto&&SS.sto.warm&&SS.sto.pg===my&&j>=pg.lines.length)setTimeout(()=>{if(SS&&SS.sto&&SS.sto.pg===my){SS.sto.pg++;drawStory();}},1200);return;}
-    document.querySelectorAll(".sline").forEach((e,n)=>e.classList.toggle("on",n===j));const l=pg.lines[j++];say(l.s.hz,false,()=>setTimeout(go,450));};go();}
-function wordPop(k){const w=L[k],c=S.cards["w:"+k],o=SS.sto;o.looked.add(k);
+  if(o.auto)setTimeout(()=>{if(SS&&SS.sto===o&&o.auto&&!o.reading)readPage();},400);}
+/* Reading aloud: only starts when you tap ▶ (or in warm-up auto mode). Anything you tap stops it for real. */
+function stopRead(){const o=SS&&SS.sto;if(!o)return;o.tok=(o.tok||0)+1;o.reading=false;try{speechSynthesis.cancel();}catch(e){}
+  document.querySelectorAll(".sline").forEach(e=>e.classList.remove("on"));const b=$("rdBtn");if(b){b.textContent=o.warm?"▶ Play":"▶ Read page";b.classList.remove("primary");}}
+function toggleRead(){const o=SS&&SS.sto;if(!o)return;if(o.reading){stopRead();if(o.warm)o.auto=false;}else{if(o.warm)o.auto=true;readPage();}}
+function readPage(){const o=SS&&SS.sto;if(!o)return;const pg=STORIES[o.i].pages[o.pg];if(!pg)return;stopRead();
+  const tk=o.tok,my=o.pg;let j=0;o.reading=true;const b=$("rdBtn");if(b){b.textContent="⏸ Stop";b.classList.add("primary");}
+  const alive=()=>SS&&SS.sto===o&&o.tok===tk&&o.pg===my;
+  const go=()=>{if(!alive())return;
+    if(j>=pg.lines.length){stopRead();if(o.warm&&o.auto)setTimeout(()=>{if(SS&&SS.sto===o&&o.auto&&o.pg===my&&!o.reading){o.pg++;drawStory();}},1200);return;}
+    document.querySelectorAll(".sline").forEach((e,n)=>e.classList.toggle("on",n===j));const l=pg.lines[j++];
+    say(l.s.hz,false,()=>{if(alive())setTimeout(go,450);});};go();}
+function wordPop(k){const w=L[k],c=S.cards["w:"+k],o=SS.sto;if(o.reading){stopRead();if(o.warm)o.auto=false;}o.looked.add(k);
   if(c&&c.due>Date.now()&&strength(c)<=3)c.due=Date.now();save();
   say(w[0]);R.push(w[0]);const ri="R["+(R.length-1)+"]";
   const el=$("wpop");el.innerHTML='<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="py md">'+cpy(w[1])+'</div><div class="hz" style="font-size:18px">'+w[0]+'</div><div class="en">'+w[2]+(c?" "+bars(strength(c)):"")+'</div></div><button class="round" onclick="say('+ri+')">🔊</button></div>'+(HOOK[k]?'<div class="hook">🪝 '+HOOK[k]+'</div>':"")+'<button class="btn sm ghost" style="margin-top:6px" onclick="$(\'wpop\').classList.add(\'hidden\')">Close</button>';
