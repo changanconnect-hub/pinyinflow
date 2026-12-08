@@ -53,8 +53,8 @@ h3{font-size:16px;margin:0 0 10px}
 .prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
 .t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
 .nocolor .t1,.nocolor .t2,.nocolor .t3,.nocolor .t4,.nocolor .t5{color:inherit}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav.tabs button{background:none;border:0;color:var(--mute);padding:10px 0 12px;font-size:12px;font-weight:600}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs button{background:none;border:0;color:var(--mute);padding:10px 0 12px;font-size:11px;font-weight:600}
 nav.tabs button span{display:block;font-size:22px;margin-bottom:2px}
 nav.tabs button.on{color:var(--red)}
 /* home */
@@ -209,6 +209,13 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 .scard.lock{opacity:.5}
 .scov{font-size:46px}
 .stit{font-weight:700;margin:4px 0 2px}
+.vrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.vth{width:112px;height:63px;border-radius:10px;object-fit:cover;background:var(--line);flex:none}
+.vin{flex:1;min-width:0}
+.vt{font-weight:700;font-size:15px;line-height:1.3}
+.vbox{max-width:620px;margin:0 auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top))}
+.vframe{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .combo{font-size:13px;font-weight:800;color:var(--gold);margin-left:6px}
 </style>
 </head>
@@ -221,6 +228,7 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 <main>
   <section id="v-learn" class="view active"></section>
   <section id="v-stories" class="view"></section>
+  <section id="v-videos" class="view"></section>
   <section id="v-practice" class="view"></section>
   <section id="v-notes" class="view"></section>
   <section id="v-me" class="view"></section>
@@ -229,6 +237,7 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 <nav class="tabs">
   <button data-v="learn" class="on"><span>🏠</span>Learn</button>
   <button data-v="stories"><span>📖</span>Stories</button>
+  <button data-v="videos"><span>🎬</span>Videos</button>
   <button data-v="practice"><span>🎧</span>Practice</button>
   <button data-v="notes"><span>📒</span>Notes</button>
   <button data-v="me"><span>⚙️</span>Me</button>
@@ -243,6 +252,7 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
   <div class="sess-body" id="sessBody"></div>
 </div>
 <div id="sheet" class="sheet hidden"><div class="in"><div id="sheetIn"></div><button class="btn big" id="sheetBtn" onclick="next()">Continue</button></div></div>
+<div id="vplayer" class="overlay hidden" style="z-index:25;overflow:auto"></div>
 <div id="toast"></div>
 
 <script>
@@ -566,6 +576,33 @@ const DAYS=RAW.map(r=>({title:r.title,goal:r.goal,W:r.words.split(" "),F:r.focus
   S:r.sents.map(a=>mk(a,a[3])),
   DL:r.dlg.map(a=>({who:a[0],s:mk([a[1],a[2],a[3]])}))}));
 const tiles=s=>s.t.filter(k=>!PUN[k]);
+
+/* =====================================================================
+   VIDEOS — a separate daily watching plan (~20–25 min/day).
+   types: learn = teacher explains in English (Yoyo Chinese)
+          dialog = short dialogues + story (Mandarin Click HSK 1 course)
+          story = slow story, Chinese only (Mandarin Click)
+   [type, YouTube id, title, length, channel]
+   ===================================================================== */
+const YO="Yoyo Chinese",MC="Mandarin Click";
+const VDAYS=[
+{t:"Hello & who you are",v:[["learn","2ZA6M9EsSlM","Basic greetings","1:01",YO],["learn","pEz3XZFgs8Q","How to introduce yourself","4:52",YO],["learn","YjRAxl2RrHI","Phrase of the Day — Week 1 · Day 1","5:20",YO],["story","rbLlUXT72C4","我的家 · My home","3:30",MC]]},
+{t:"Nationality & questions",v:[["learn","tCJrTQ_j6Dg","Saying your nationality","5:45",YO],["learn","k3OUtJXk2tE","Asking a yes/no question (ma)","5:20",YO],["learn","9XTJqyNcoBI","Phrase of the Day — Week 1 · Day 2","2:55",YO],["story","re6GOiJOYvE","我的朋友 · My friends","3:08",MC]]},
+{t:"Speaking a little & family",v:[["learn","2A-le2mGfco","\"I can speak a little Chinese\"","5:27",YO],["learn","W377sxl3ZfM","Phrase of the Day — Week 1 · Day 3","3:46",YO],["story","XP8KTAl53aU","我的家 · My family home","3:42",MC],["story","SADK5efKPbA","王先生的女儿 · Mr Wang's daughter","3:04",MC]]},
+{t:"Numbers & have",v:[["learn","DE0NqAavsag","Numbers 11–99","5:14",YO],["learn","pePkbHf7Z08","èr vs liǎng (two)","0:52",YO],["dialog","g2-oLxapco4","Numbers — dialogues & story","3:02",MC],["learn","cyj5eG3LpOM","Phrase of the Day — Week 1 · Day 4","4:08",YO],["story","EpSnB0JSoDI","张老师和多多 · Teacher Zhang & Duoduo","2:47",MC]]},
+{t:"Wanting & buying",v:[["learn","iRuxDpnM4F4","Saying what you want","1:46",YO],["dialog","hQFQdGgnax8","想 xiǎng and 要 yào — dialogues & story","2:46",MC],["story","J4JgqQgdlZQ","买东西 · Shopping","4:16",MC],["story","iBxODc9EYOk","买苹果 · Buying apples","3:17",MC],["learn","olkMywXKjD8","Phrase of the Day — Week 1 review","4:14",YO]]},
+{t:"Likes & food",v:[["learn","njVJvdILJrE","\"Do you like Chinese food?\"","5:56",YO],["learn","FxeLo3hVe0w","Connecting nouns (and)","6:43",YO],["story","8tNjoXAOzjQ","王先生爱喝茶 · Mr Wang loves tea","3:08",MC],["story","Ebme2W0yF18","我爱吃披萨 · I love pizza","2:32",MC]]},
+{t:"Week 1 review",v:[["learn","3wq9l5wrvnY","Phrase of the Day — Week 2 · Day 1","2:54",YO],["story","Xu5bkhIGqOY","王小姐 · Miss Wang","3:24",MC],["story","GxSqTx9l1Oo","胡安学中文 · Juan learns Chinese","2:33",MC]],note:"Light day: after these, re-watch your 2 favourite videos from this week."},
+{t:"Where?",v:[["dialog","k0aZj3LoApc","Locations & directions — dialogues & story","~3:00",MC],["learn","MH9GLuKgwd0","Phrase of the Day — Week 2 · Day 2","3:33",YO],["story","TC1szxmbrqg","猫在哪儿 · Where's the cat?","~3:00",MC],["story","yuHJ5TMcdmY","公园里的一天 · A day in the park","3:04",MC]]},
+{t:"Time & days",v:[["learn","56WBL9LPSVo","Phrase of the Day — Week 2 · Day 3","2:52",YO],["story","KoWJ7YrCuf0","我爱星期日 · I love Sunday","2:41",MC],["story","PcergOJuC1M","一周的生活 · A week of life","~3:00",MC],["learn","azQVT1LazrY","Phrase of the Day — Week 2 · Day 4","4:12",YO]]},
+{t:"Ordering food (part 1)",v:[["dialog","cHcpS1N04hA","Ordering Chinese food — Part 1","2:39",YO],["dialog","GC46lhPFBP8","Ordering Chinese food — Part 2","3:09",YO],["learn","VwAjzRreujY","\"You speak well\"","2:15",YO],["story","o51Dsn7YTjw","玛丽的生活 · Mary's life","3:29",MC]],note:"The food dialogues are real native speed — a bit above your level. Focus on the words the teacher explains; it's fine not to catch everything."},
+{t:"Ordering food (part 2) & know",v:[["learn","Evt-aPpC3xo","zhīdào vs rènshi (to know)","0:59",YO],["dialog","s9OyFMWH16o","Ordering Chinese food — Part 3","3:31",YO],["learn","tQsILPoocOc","Phrase of the Day — Week 2 review","3:22",YO],["story","OBIrTIVxOhU","猫和狗 · Cats and dogs","3:16",MC]]},
+{t:"Saying no",v:[["learn","XoNBKSAgNXo","The right way to say NO / NOT","1:13",YO],["dialog","iWJmrX44TQU","Ordering Chinese food — Part 4","3:07",YO],["learn","GchAfsaXElY","Phrase of the Day — Week 3 · Day 2","3:46",YO],["story","Zrj1yyjEnrQ","小张的故事 (1) · Xiao Zhang's story 1","3:34",MC]]},
+{t:"Comparing",v:[["learn","o509h9l1MGs","Comparing age","1:18",YO],["learn","tLuS5TxVRc8","yìdiǎn vs yǒudiǎn","1:18",YO],["learn","bbbNRa-6Scg","Phrase of the Day — Week 3 · Day 3","3:02",YO],["dialog","yET0swUJxVE","Touring an apartment — Part 1","3:11",YO],["story","-x7x5nIrli0","小张的故事 (2) · Xiao Zhang's story 2","4:08",MC]]},
+{t:"Review & 了 le",v:[["learn","NOpJEl8eqU4","了 le in 3 minutes","3:14",YO],["learn","BH3cxnd8TsQ","Phrase of the Day — Week 3 review","3:47",YO],["dialog","ZRvrz0ElWO8","Touring an apartment — Part 2","3:19",YO],["story","rSoye9CC1dc","快乐的生活 · A happy life","3:57",MC]]}
+];
+const VTYPE={learn:{i:"🎓",n:"Learn",how:"A teacher explains in English. Pause and say every phrase out loud."},dialog:{i:"💬",n:"Dialogue",how:"Real conversations. Watch twice: first to understand, then pause after each line and repeat it (shadowing)."},story:{i:"📖",n:"Story",how:"Watch twice: first with subtitles, then just listen — look at the pictures and guess."}};
+
 
 /* =====================================================================
    STORIES — only words already learned. Line: [speaker, characters, tokens, English]
@@ -1171,6 +1208,34 @@ function renderStories(){
     h+='<div class="scard'+(open?"":" lock")+'" onclick="openStory('+i+')"><div class="scov">'+(open?x.cover:"🔒")+'</div><div class="stit">'+x.title+'</div><div class="small '+(st===null&&open?"ok":"mute")+'">'+(!open?"After Day "+(x.after+1):st===null?"New!":"⭐".repeat(st)+"☆".repeat(3-st))+'</div></div>';});
   h+='</div></div>';$("v-stories").innerHTML=h;}
 
+
+/* ================== VIDEOS PAGE ================== */
+const vWatched=id=>!!(S.vids&&S.vids[id]);
+const vDayDone=i=>VDAYS[i].v.every(x=>vWatched(x[1]));
+function vToday(){const i=VDAYS.findIndex((_,i)=>!vDayDone(i));return i<0?VDAYS.length-1:i;}
+function vMins(i){return Math.round(VDAYS[i].v.reduce((a,x)=>{const m=x[3].replace("~","").split(":");return a+(+m[0])+(+m[1]||0)/60;},0)*(1.8));}
+let openV={};
+function renderVideos(){
+  const td=vToday(),all=VDAYS.every((_,i)=>vDayDone(i));R=[];
+  let h='<div class="card hero"><div class="small mute">🎬 VIDEO TIME · SEPARATE FROM YOUR LESSON</div><h2 style="margin:6px 0 4px">'+(all?"All video days done! 🏆":"Video Day "+(td+1)+": "+VDAYS[td].t)+'</h2><div class="small mute">'+(all?"Re-watch your favourites — new videos will come with Week 3.":VDAYS[td].v.length+" videos · about "+vMins(td)+" min (watching twice)")+'</div>'+(all?"":'<button class="btn primary big" style="margin-top:12px" onclick="playV('+td+','+VDAYS[td].v.findIndex(x=>!vWatched(x[1]))+')">▶ Continue</button>')+'</div>';
+  h+='<div class="card"><div class="wkh" onclick="openV.how=!openV.how;renderVideos()"><h3 style="margin:0">How to watch (for a strong memory)</h3><span class="mute">'+(openV.how?"▲":"▼")+'</span></div>'+(openV.how?'<div class="small" style="line-height:1.6;margin-top:8px">'+Object.values(VTYPE).map(t=>'<b>'+t.i+' '+t.n+':</b> '+t.how).join("<br>")+'<br><br>🗣️ <b>Always speak out loud</b> — mouth memory is stronger than eye memory.<br>🔁 If a video felt hard, watch it again tomorrow before the new ones.</div>':"")+'</div>';
+  VDAYS.forEach((D,i)=>{const done=vDayDone(i),n=D.v.filter(x=>vWatched(x[1])).length,isOpen=openV[i]!==undefined?openV[i]:i===td;
+    h+='<div class="card"><div class="wkh" onclick="openV['+i+']='+(!isOpen)+';renderVideos()"><div><b>'+(done?"✅ ":"")+'Day '+(i+1)+' · '+D.t+'</b><div class="small mute">'+n+'/'+D.v.length+' watched · ~'+vMins(i)+' min</div></div><span class="mute">'+(isOpen?"▲":"▼")+'</span></div>';
+    if(isOpen){h+=D.v.map((x,j)=>{const w=vWatched(x[1]),T_=VTYPE[x[0]];return'<div class="vrow" onclick="playV('+i+','+j+')"><img class="vth" loading="lazy" src="https://i.ytimg.com/vi/'+x[1]+'/mqdefault.jpg" alt=""><div class="vin"><div class="vt">'+(w?"✅ ":"")+x[2]+'</div><div class="small mute">'+T_.i+' '+T_.n+' · '+x[4]+' · '+x[3]+'</div></div></div>';}).join("");
+      if(D.note)h+='<p class="small mute" style="margin:8px 0 0">💡 '+D.note+'</p>';}
+    h+='</div>';});
+  h+='<p class="small mute" style="text-align:center">Videos by Yoyo Chinese and Mandarin Click on YouTube.</p>';
+  $("v-videos").innerHTML=h;}
+function playV(i,j){const x=VDAYS[i].v[j];if(!x)return;const T_=VTYPE[x[0]];const el=$("vplayer");
+  el.innerHTML='<div class="vbox"><div class="row" style="justify-content:space-between"><span class="tag gold">'+T_.i+' '+T_.n+' · Day '+(i+1)+' · '+(j+1)+'/'+VDAYS[i].v.length+'</span><button class="x" style="background:none;border:0;font-size:26px;color:var(--mute)" onclick="closeV()">✕</button></div>'+
+  '<h3 style="margin:10px 0 8px">'+x[2]+'</h3><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/'+x[1]+'?rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'+
+  '<div class="note" style="max-width:none;margin-top:10px">💡 '+T_.how+'</div>'+
+  '<div class="grid2" style="margin-top:12px"><a class="btn" style="text-align:center;text-decoration:none" href="https://www.youtube.com/watch?v='+x[1]+'" target="_blank" rel="noopener">Open in YouTube ↗</a><button class="btn primary" onclick="markV('+i+','+j+')">'+(vWatched(x[1])?"✅ Watched · Next ▶":"✓ Watched · Next ▶")+'</button></div></div>';
+  el.classList.remove("hidden");document.body.style.overflow="hidden";}
+function markV(i,j){const x=VDAYS[i].v[j];S.vids=S.vids||{};if(!S.vids[x[1]]){S.vids[x[1]]=today();addXp(8);logAct();T().video=(T().video||0)+1;}save();
+  if(j+1<VDAYS[i].v.length)playV(i,j+1);else{closeV();toast(vDayDone(i)?"🎉 Video Day "+(i+1)+" complete!":"Saved");}}
+function closeV(){const el=$("vplayer");el.innerHTML="";el.classList.add("hidden");document.body.style.overflow="";if(cur==="videos"||cur==="learn")render();}
+
 /* ================== LISTEN MODE (hands-free) ================== */
 let PL=null,wakeLock=null;
 function speakIn(text,lang,rate,onend){
@@ -1218,7 +1283,7 @@ let cur="learn";
 function show(v){cur=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active",s.id==="v-"+v));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));render();window.scrollTo(0,0);}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
 function render(){R=[];document.body.classList.toggle("nocolor",!S.settings.colors);$("streakChip").textContent="🔥 "+streak();$("xpChip").textContent="⭐ "+(S.xp[today()]||0);
-  ({learn:renderLearn,stories:renderStories,practice:renderPractice,notes:renderNotes,me:renderMe})[cur]();}
+  ({learn:renderLearn,stories:renderStories,videos:renderVideos,practice:renderPractice,notes:renderNotes,me:renderMe})[cur]();}
 
 let openW={};
 function renderLearn(){
@@ -1238,6 +1303,7 @@ function renderLearn(){
   else h+='<div class="card hero"><h2>All done for today! 🎉</h2><div class="small mute">Great work. Extra: 🎧 Listen mode or re-read a chapter in Stories.</div></div>';
   h+=voiceWarn;
   h+='<div class="card"><h3>📋 Today\'s plan · ~30 min</h3>'+steps.map((x,i)=>'<div class="plan"><div class="n'+(x.done?" ok":"")+'">'+(x.done?"✓":i+1)+'</div><div class="t"><b>'+x.title+'</b><div class="small mute">'+x.sub+'</div></div>'+(!x.done&&x.go?'<button class="btn sm" onclick="'+x.go+'">Go</button>':"")+'</div>').join("")+'</div>';
+  {const vd=vToday(),vall=VDAYS.every((_,i)=>vDayDone(i));if(!vall)h+='<div class="card" style="cursor:pointer" onclick="show(\'videos\')"><div class="row" style="justify-content:space-between"><div><b>🎬 Video time (separate)</b><div class="small mute">Day '+(vd+1)+': '+VDAYS[vd].t+' · ~'+vMins(vd)+' min'+(t.video?' · '+t.video+' watched today':'')+'</div></div><span class="mute">›</span></div></div>';}
   /* weeks */
   const nW=weekOf(DAYS.length-1);
   for(let w=1;w<=nW;w++){const ds=DAYS.map((_,d)=>d).filter(d=>weekOf(d)===w),done=ds.filter(dayDone).length,isOpen=openW[w]!==undefined?openW[w]:done<ds.length||(np&&weekOf(np[0])===w);
