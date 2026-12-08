@@ -203,7 +203,7 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 .who-chip{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:99px;background:var(--line);margin-bottom:4px}
 .who-chip.ali{background:var(--green2);color:var(--green)}.who-chip.lin{background:#e7f1fb;color:var(--t4)}.who-chip.boss{background:var(--gold2);color:var(--gold)}.who-chip.cat{background:var(--red2);color:var(--red)}
 @media (prefers-color-scheme:dark){.who-chip.lin{background:#14304a}}
-.wpop{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:31;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:540px;margin:0 auto}
+.wpop{position:fixed;left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:31;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:540px;margin:0 auto}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .scard{background:var(--bg);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;border:1px solid var(--line)}
 .scard.lock{opacity:.5}
@@ -216,6 +216,9 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 .vbox{max-width:620px;margin:0 auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top))}
 .vframe{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sbar{position:sticky;bottom:0;background:var(--bg);padding-bottom:calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin:0 -16px;padding-left:16px;padding-right:16px}
+.sctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sctl .btn{padding:10px 8px;font-size:15px}
 .combo{font-size:13px;font-weight:800;color:var(--gold);margin-left:6px}
 </style>
 </head>
@@ -1173,9 +1176,8 @@ function drawStory(){const o=SS.sto,x=STORIES[o.i],n=x.pages.length;R=[];stopRea
   const pg=x.pages[o.pg];
   $("sessBody").innerHTML='<div style="flex:1"><div class="row" style="justify-content:space-between"><span class="tag gold">'+(o.warm?"🔥 Warm-up · ":"")+(x.ch?"📺 Ch. "+x.ch+": ":"📖 ")+x.title+'</span><span class="small mute">Page '+(o.pg+1)+' / '+n+'</span></div>'+
     '<div class="spic">'+pg.pic+'</div>'+pg.lines.map((l,j)=>stoLine(l,j)).join("")+
-    '<div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="btn sm'+(o.reading?" primary":"")+'" id="rdBtn" onclick="toggleRead()">'+(o.reading?"⏸ Stop":(o.warm?"▶ Play":"▶ Read page"))+'</button><button class="btn sm" onclick="SS.sto.showEn=!SS.sto.showEn;drawStory()">'+(o.showEn?"Hide":"Show")+' English</button></div>'+
     '<p class="small mute" style="text-align:center">'+(o.warm?(o.auto?"Auto-reading and turning pages. Tap ⏸ Stop or any word to pause.":"Paused. Tap ▶ Play to continue, or turn pages yourself."):"Tap any word to hear it and see what it means.")+'</p></div>'+
-    '<div class="bottom"><div class="grid2"><button class="btn big" '+(o.pg?'':'disabled')+' onclick="SS.sto.pg--;drawStory()">◀ Back</button><button class="btn primary big" onclick="SS.sto.pg++;drawStory()">'+(o.pg===n-1?(o.warm?"Done ▶":o.sayL.length?"Say it ▶":"Questions ▶"):"Next ▶")+'</button></div></div><div id="wpop" class="wpop hidden"></div>';
+    '<div class="bottom sbar"><div class="sctl"><button class="btn'+(o.reading?" primary":"")+'" id="rdBtn" onclick="toggleRead()">'+(o.reading?"⏸ Stop":(o.warm?"▶ Play":"▶ Read page"))+'</button><button class="btn" onclick="SS.sto.showEn=!SS.sto.showEn;drawStory()">'+(o.showEn?"Hide English":"Show English")+'</button></div><div class="grid2"><button class="btn big" '+(o.pg?'':'disabled')+' onclick="SS.sto.pg--;drawStory()">◀ Back</button><button class="btn primary big" onclick="SS.sto.pg++;drawStory()">'+(o.pg===n-1?(o.warm?"Done ▶":o.sayL.length?"Say it ▶":"Questions ▶"):"Next ▶")+'</button></div></div><div id="wpop" class="wpop hidden"></div>';
   if(o.auto)setTimeout(()=>{if(SS&&SS.sto===o&&o.auto&&!o.reading)readPage();},400);}
 /* Reading aloud: only starts when you tap ▶ (or in warm-up auto mode). Anything you tap stops it for real. */
 function stopRead(){const o=SS&&SS.sto;if(!o)return;o.tok=(o.tok||0)+1;o.reading=false;try{speechSynthesis.cancel();}catch(e){}
