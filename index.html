@@ -282,6 +282,7 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 .fmute{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);font-size:20px;cursor:pointer}
 .who-chip.driver,.who-chip.clerk,.who-chip.seller,.who-chip.mama{background:var(--gold2);color:var(--gold)}.who-chip.huli,.who-chip.xiong{background:var(--orange2)}
 .cliff{background:linear-gradient(135deg,#3b2466,#7b1226);color:#fff;border-radius:16px;padding:14px;font-size:16px;line-height:1.45;width:100%}
+.resb{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gold2);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:10px}.resb button{appearance:none;border:0;background:none;color:var(--mute);font:inherit;font-weight:500;text-decoration:underline;padding:6px;cursor:pointer}
 .combo{font-size:13px;font-weight:800;color:var(--gold);margin-left:6px}
 </style>
 </head>
@@ -1497,7 +1498,23 @@ function buildPart(d,p){
 
 /* ================== SESSION ================== */
 let SS=null;
-function openSess(o){SS=Object.assign({i:0,xp:0,right:0,wrong:0,combo:0,t0:Date.now()},o);$("session").classList.remove("hidden");document.body.style.overflow="hidden";renderStep();}
+/* ---------- never lose your place: every step is saved, and the same lesson/recap/chapter opens where you stopped ---------- */
+function resKey(o){const s=o.steps&&o.steps[0];return o.kind==="part"?"p"+o.d+"-"+o.p:o.kind==="recap"?"r"+o.w:o.kind==="mission"?"m"+o.d:o.kind==="feed"?"f"+slotKey()+(o.extra?"x":""):o.kind==="story"&&s&&!s.warm?"s"+s.i:null;}
+const resGet=k=>{const x=(S.res||{})[k];return x&&Date.now()-x.at<7*DAY?x:null;};
+const resLeft=k=>{const x=resGet(k);return x?Math.max(1,Math.round((1-(x.f||x.i/x.n))*100)):0;};
+function resDel(k){if(k&&S.res){delete S.res[k];save();}}
+function saveRes(adv){if(!SS)return;const k=SS.rk;if(!k)return;const i=SS.i+(adv?1:0),o=SS.sto,m=SS.ms;
+  if(!i&&!(o&&o.pg>0)&&!(m&&m.i>0))return;
+  const x={at:Date.now(),i,n:SS.steps.length,xp:SS.xp,right:SS.right,wrong:SS.wrong,steps:SS.steps.map(s=>Object.assign({},s,{show:undefined}))};
+  if(SS.fed)x.fed=[...SS.fed];if(SS.ks)x.ks=SS.ks;
+  if(o){x.sto=Object.assign({},o,{looked:[...o.looked],reading:false,auto:false});x.f=Math.min(.95,o.pg/(STORIES[o.i].pages.length+1));}
+  if(!adv&&m&&SS.steps[SS.i]&&SS.steps[SS.i].t==="mis"){x.ms=m;if(x.n===1)x.f=m.i/RAW[m.d].mission.turns.length;}
+  S.res=S.res||{};S.res[k]=x;Object.keys(S.res).sort((a,b)=>S.res[b].at-S.res[a].at).slice(6).forEach(z=>delete S.res[z]);save();}
+function resRestart(){const o=SS.fresh;resDel(SS.rk);closeSess();openSess(o);}
+function openSess(o){SS=Object.assign({i:0,xp:0,right:0,wrong:0,combo:0,t0:Date.now()},o);SS.rk=resKey(o);const q=SS.rk&&resGet(SS.rk);
+  if(q){const x=JSON.parse(JSON.stringify(q));SS.fresh=Object.assign({},o,{fed:o.fed?new Set():undefined});Object.assign(SS,{i:x.i,xp:x.xp,right:x.right,wrong:x.wrong,steps:x.steps,back:true});if(x.fed)SS.fed=new Set(x.fed);if(x.ks)SS.ks=x.ks;if(x.sto)SS.stoR=Object.assign(x.sto,{looked:new Set(x.sto.looked)});if(x.ms)SS.msR=x.ms;
+    if(SS.i>=SS.steps.length){$("session").classList.remove("hidden");document.body.style.overflow="hidden";return finish();}}
+  $("session").classList.remove("hidden");document.body.style.overflow="hidden";renderStep();}
 function startPart(d,p){if(!avail(d,p)){toast("Finish the earlier lessons first 🔒");return;}openSess({kind:"part",d,p,steps:buildPart(d,p)});}
 function startReview(){if(!Object.keys(S.cards).length){toast("Finish your first lesson part first");return;}
   let keys=reviewKeys(),extra=false;if(!keys.length){keys=weakKeys(10);extra=true;}
@@ -1509,7 +1526,7 @@ function startWeak(){if(Object.keys(S.cards).length<3){toast("Learn a few words 
   openSess({kind:"weak",d,steps:st});}
 function startShadow(d){openSess({kind:"shadow",d,steps:[{t:"dlg",d},{t:"role",d}]});}
 function quitSession(){
-  if(SS&&SS.kind==="part"&&SS.i<SS.steps.length&&SS.i>2&&!confirm("Leave this lesson? You'll need to start this part again."))return;
+  if(SS&&SS.kind==="part"&&SS.i<SS.steps.length&&SS.i>2)toast("Saved. You'll continue from here 👍");
   closeSess();
 }
 function closeSess(){if(SS&&SS.pv)pvStop();stopPlayer();stopMic();try{speechSynthesis.cancel();}catch(e){}hideSheet();$("session").classList.add("hidden");document.body.style.overflow="";SS=null;render();}
@@ -1527,7 +1544,7 @@ function answer(ok,st,extra){
   if(ok){SS.right++;SS.combo++;const x=10+(SS.combo>=3?5:0);SS.xp+=x;addXp(x);}
   else{SS.wrong++;SS.combo=0;if((st.retry||0)<2)SS.steps.push(Object.assign({},st,{retry:(st.retry||0)+1,show:undefined,s:st.t==="cz"?undefined:st.s}));}
   if(ok&&st.cat!==undefined&&SS.fed)SS.fed.add(st.cat);
-  logAct();save();bar();
+  logAct();save();bar();saveRes(true);
   const it=st.show||itemOf(st);const rr=r(it.hz);
   $("sheetIn").innerHTML=(ok?'<h3 class="ok">✅ Correct!'+(SS.combo>=3?'<span class="combo">🔥 '+SS.combo+' in a row!</span>':"")+'</h3>':'<h3 class="bad">❌ Correct answer:</h3>')+
     '<div class="row" style="justify-content:space-between"><div><div class="p">'+cpy(it.py)+'</div>'+(S.settings.showHz?'<div class="mute">'+it.hz+'</div>':"")+'<div class="mute">'+it.en+'</div></div><button class="round" onclick="say('+rr+')">🔊</button></div>'+(st.show?'<div class="small" style="margin-top:4px"><b>'+L[st.k][1]+'</b> = '+L[st.k][2]+'</div>':"")+(!ok&&st.k&&HOOK[st.k]?'<div class="hook">🪝 '+HOOK[st.k]+'</div>':"")+(extra||"")+(!ok?'<div class="small mute" style="margin-top:6px">It will come back at the end'+(st.t==="cz"?", in another sentence":"")+'.</div>':"");
@@ -1540,6 +1557,8 @@ function renderStep(){
   const st=SS.steps[SS.i],b=$("sessBody");b.scrollTop=0;
   ({info:rInfo,word:rWord,gram:rGram,sent:rSent,lc:rLc,ep:rEp,tone:rTone,build:rBuild,fill:rFill,match:rMatch,speak:rSpeak,dlg:rDlg,role:rRole,player:rPlayer,story:rStory,qf:rQf,cz:rCz,pic:rPic,open:rOpen,speed:rSpeed,mis:rMis,prev:rPrev,lin:rLin,pr:rPr,wpage:rWpage})[st.t](st,b);
   if(SS.kind==="feed")b.insertAdjacentHTML("afterbegin",catStrip(st));
+  if(SS.back){SS.back=false;b.insertAdjacentHTML("afterbegin",'<div class="resb">▶ Continuing where you stopped<button onclick="resRestart()">Start over</button></div>');}
+  saveRes();
 }
 function rQf(st,b){const w=L[st.k],c=S.cards["w:"+st.k];SS.qfShown=false;
   b.innerHTML='<div class="flash">'+(st.mode==="listen"?'<span class="tag green">What does it mean?</span><button class="round huge" onclick="say('+r(w[0])+')">🔊</button><div class="py">'+cpy(w[1])+'</div>':'<span class="tag">Say it in Chinese</span><div class="py md">"'+w[2]+'"</div>')+'<div id="qfa"></div></div><div class="bottom" id="qfb"><button class="btn primary big" onclick="qfShow()">Show answer</button></div>';
@@ -1642,7 +1661,7 @@ function drawRole(b){const DL=DAYS[SS.d].DL;b=b||$("sessBody");R=[];
   if(!mine||SS.rev)say(line.s.hz);b.scrollTop=b.scrollHeight;}
 
 function finish(){
-  const sp=SS;let title="Practice done!",sub="";
+  const sp=SS;resDel(sp.rk);let title="Practice done!",sub="";
   if(sp.kind==="feed")return finishMeal();if(sp.kind==="recap")return finishRecap();if(sp.kind==="price")return finishPrice();if(sp.kind==="mission")return closeSess();
   if(sp.kind==="part"){
     S.done[sp.d+"-"+sp.p]=true;const D=DAYS[sp.d];
@@ -1672,7 +1691,7 @@ function openStory(i,warm){const x=STORIES[i];if(!storyOpen(x)){toast("Finish Da
 function stoNew(i,warm){const x=STORIES[i];let sl=shuffle(x.pages.flatMap(p=>p.lines).filter(l=>l.who==="ali"&&tiles(l.s).length>=3));
   if(sl.length<3)sl=sl.concat(shuffle(x.pages.flatMap(p=>p.lines).filter(l=>tiles(l.s).length>=3&&!sl.includes(l))));
   return{i,pg:0,looked:new Set(),qa:[],qi:0,showEn:false,warm,auto:!!warm,reading:false,tok:0,si:0,sayL:x.ch&&!warm?sl.slice(0,3):[]};}
-function rStory(st,b){SS.sto=stoNew(st.i,st.warm);drawStory();}
+function rStory(st,b){SS.sto=SS.stoR||stoNew(st.i,st.warm);SS.stoR=null;drawStory();}
 /* reading counts as review: words you read without tapping move forward (if already half-known); tapped words come back */
 function creditReading(o){const x=STORIES[o.i],e=sod(Date.now())+DAY-1;let n=0;const ks=new Set(x.pages.flatMap(p=>p.lines.flatMap(l=>tiles(l.s))));
   ks.forEach(k=>{const c=S.cards["w:"+k];if(!c||o.looked.has(k))return;if(c.due<=e&&strength(c)>=2&&c.last!==today()){schedule(c,2);n++;}});save();return n;}
@@ -1685,7 +1704,7 @@ function finishWarm(){const o=SS.sto,x=STORIES[o.i],n=creditReading(o);T().warm=
 function stoWord(k){const w=L[k];return'<span class="wt" onclick="wordPop(\''+k+'\')"><b>'+cpy(w[1])+'</b><small>'+w[0]+'</small></span>';}
 function stoLine(l,n){let h='';l.s.t.forEach(k=>{h+=PUN[k]?'<span class="pu">'+PUN[k]+'</span>':stoWord(k);});const end=l.s.hz.slice(-1);h+='<span class="pu">'+(end==="？"?"?":end==="！"?"!":end==="。"?".":"")+'</span>';
   return'<div class="sline" id="sl'+n+'">'+(l.who?'<span class="who-chip '+l.who+'">'+WHO[l.who]+'</span>':'')+'<div class="swords">'+h+'</div><div class="srow"><button class="btn sm ghost" onclick="if(SS.sto.reading){stopRead();if(SS.sto.warm)SS.sto.auto=false;}say('+r(l.s.hz)+')">🔊</button><span class="sen" style="display:'+(SS.sto.showEn?"inline":"none")+'">'+l.s.en+'</span></div></div>';}
-function drawStory(){const o=SS.sto,x=STORIES[o.i],n=x.pages.length;R=[];stopRead();
+function drawStory(){const o=SS.sto,x=STORIES[o.i],n=x.pages.length;R=[];stopRead();saveRes();
   $("sessBar").style.width=(o.pg/(n+1)*100)+"%";
   if(o.pg>=n){if(o.warm)return finishWarm();if(o.si<o.sayL.length)return drawSay();return drawStoryQuiz();}
   const pg=x.pages[o.pg];
@@ -1710,8 +1729,8 @@ function wordPop(k){const w=L[k],c=S.cards["w:"+k],o=SS.sto;if(o.reading){stopRe
   say(w[0]);R.push(w[0]);const ri="R["+(R.length-1)+"]";
   const el=$("wpop");el.innerHTML='<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="py md">'+cpy(w[1])+'</div><div class="hz" style="font-size:18px">'+w[0]+'</div><div class="en">'+w[2]+(c?" "+bars(strength(c)):"")+'</div></div><button class="round" onclick="say('+ri+')">🔊</button></div>'+(HOOK[k]?'<div class="hook">🪝 '+HOOK[k]+'</div>':"")+'<button class="btn sm ghost" style="margin-top:6px" onclick="$(\'wpop\').classList.add(\'hidden\')">Close</button>';
   el.classList.remove("hidden");}
-function drawStoryQuiz(){const o=SS.sto,x=STORIES[o.i];R=[];
-  if(o.qi>=x.q.length){const ok=o.qa.filter(Boolean).length,stars=ok===x.q.length?3:ok>=x.q.length-1?2:1;
+function drawStoryQuiz(){const o=SS.sto,x=STORIES[o.i];R=[];saveRes();
+  if(o.qi>=x.q.length){resDel(SS.rk);const ok=o.qa.filter(Boolean).length,stars=ok===x.q.length?3:ok>=x.q.length-1?2:1;
     S.stories=S.stories||{};const prev=S.stories[x.id];S.stories[x.id]={stars:Math.max(stars,prev?prev.stars:0),reads:(prev?prev.reads:0)+1};
     const xp=20+ok*10;SS.xp+=xp;addXp(xp);T().story++;const boost=creditReading(o);logAct();save();bar();$("sessBar").style.width="100%";
     const looked=[...o.looked];
@@ -1846,13 +1865,13 @@ function rSpeed(st,b){const ks=shuffle(st.ks).slice(0,10);const q=ks.map(k=>{con
 function spGo(){const p=SS.sp;p.on=true;p.t0=Date.now();const tick=()=>{if(!SS||SS.sp!==p||!p.on)return;const left=1-(Date.now()-p.t0)/p.len;const el=$("spBar");if(el)el.style.width=Math.max(0,left*100)+"%";if(left<=0)return spEnd();setTimeout(tick,120);};spDraw();tick();}
 function spDraw(){const p=SS.sp,x=p.q[p.i];if(!x)return spEnd();R=[];$("sessBody").innerHTML='<div class="prog"><i id="spBar" style="width:100%;background:var(--gold);transition:none"></i></div><div class="flash"><div class="small mute">'+(p.i+1)+' / '+p.q.length+'</div><div class="py">'+cpy(L[x.k][1])+'</div><div style="font-size:26px">=</div><div class="en" style="font-size:24px;color:var(--ink)">'+x.en+' ?</div></div><div class="bottom"><div class="grid2"><button class="btn big tf no" onclick="spAns(false)">✗ No</button><button class="btn big tf yes" onclick="spAns(true)">✓ Yes</button></div></div>';}
 function spAns(v){const p=SS.sp;if(!p||!p.on)return;const x=p.q[p.i],ok=v===x.ok;beep(ok);if(ok){p.right++;}else{p.miss.push(x.k);const c=S.cards["w:"+x.k];if(c)schedule(c,0);}p.i++;spDraw();}
-function spEnd(){const p=SS.sp;if(!p.on)return;p.on=false;R=[];const xp=p.right*3;SS.xp+=xp;addXp(xp);SS.right+=p.right;SS.wrong+=p.miss.length;logAct();save();bar();
+function spEnd(){const p=SS.sp;if(!p.on)return;p.on=false;R=[];const xp=p.right*3;SS.xp+=xp;addXp(xp);SS.right+=p.right;SS.wrong+=p.miss.length;logAct();save();bar();saveRes(true);
   $("sessBody").innerHTML='<div class="flash"><div style="font-size:60px">'+(p.right===p.q.length?"🏆":"⚡")+'</div><div class="py md">'+p.right+' / '+p.q.length+'</div><div class="en">'+(p.right===p.q.length?"Perfect. Your brain is on fire.":p.miss.length?"These escaped you:":"Time's up!")+'</div>'+wordChips(p.miss)+'</div>'+cont();}
 const wordChips=ks=>ks.length?'<div class="chips2">'+[...new Set(ks)].map(k=>'<div class="chip2" onclick="say('+r(L[k][0])+')"><b>'+cpy(L[k][1])+'</b><small>'+L[k][2]+'</small></div>').join("")+'</div>':"";
 
 /* ================== MISSIONS ================== */
 function mVal(m,v){const k=m.meter[5];return k==="yuan"?"¥"+v.toLocaleString("en-US"):k==="hearts"?("❤️".repeat(Math.max(0,v))||"👻"):k==="min"?v+" min":v+"%";}
-function rMis(st,b){const m=RAW[st.d].mission;SS.ms={d:st.d,i:-1,v:m.meter[2],miss:0,bad:[],done:false,en:false};drawMis();}
+function rMis(st,b){if(SS.msR&&SS.msR.d===st.d){SS.ms=SS.msR;SS.msR=null;return misTurn();}const m=RAW[st.d].mission;SS.ms={d:st.d,i:-1,v:m.meter[2],miss:0,bad:[],done:false,en:false};drawMis();}
 function misLine(a,v){return loose(withPrice(a,v));}
 function drawMis(){const o=SS.ms,m=RAW[o.d].mission,n=m.turns.length;R=[];const b=$("sessBody");
   if(o.i<0){b.innerHTML='<div class="flash scene"><span class="tag">🎮 Mission</span><div class="bigpic">'+RAW[o.d].open.pic+'</div><div class="py md">'+m.title+'</div><p class="story-t">'+m.stake+'</p><div class="meter big">'+m.meter[0]+' '+m.meter[1]+': <b>'+mVal(m,o.v)+'</b></div><p class="small mute">You choose what to say. Then you say it out loud.</p></div><div class="bottom"><button class="btn primary big" onclick="SS.ms.i=0;misTurn()">Start ▶</button></div>';return;}
@@ -1869,7 +1888,7 @@ function drawMis(){const o=SS.ms,m=RAW[o.d].mission,n=m.turns.length;R=[];const 
      (last?'<div class="outc bad"><div class="small">You said: “'+last[0][2]+'”</div><b>'+last[1]+'</b></div>':"")+'<div class="small mute" style="margin:10px 0 4px">What do you say?</div><div class="opts" style="margin-top:0">'+opts+'</div>')+
    '</div>'+(sh?'<div class="bottom"><button class="btn primary big" onclick="SS.ms.i++;misTurn()">'+(o.i===n-1?"Finish":"Next ▶")+'</button></div>':"");
   o.fx="";$("sessBar").style.width=((SS.i+(o.i+(sh?1:0))/n)/SS.steps.length*100)+"%";}
-function misTurn(){const o=SS.ms,m=RAW[o.d].mission;o.bad=[];o.done=false;o.en=false;o.v0=o.v;stopMic();const t=m.turns[o.i];if(t){o.order=shuffle([-1].concat(t.b.map((_,j)=>j)));drawMis();$("sessBody").scrollTop=0;setTimeout(()=>{if(SS&&SS.ms===o)misSay();},350);}else drawMis();}
+function misTurn(){const o=SS.ms,m=RAW[o.d].mission;o.bad=[];o.done=false;o.en=false;o.v0=o.v;stopMic();const t=m.turns[o.i];if(t){o.order=shuffle([-1].concat(t.b.map((_,j)=>j)));drawMis();$("sessBody").scrollTop=0;setTimeout(()=>{if(SS&&SS.ms===o)misSay();},350);}else drawMis();if(t)saveRes();else if(SS.kind==="mission")resDel(SS.rk);else saveRes(true);}
 function misSay(){const o=SS.ms,t=RAW[o.d].mission.turns[o.i];if(!t)return;const s=misLine(t.s,o.v0);if(t.fast&&!o.done&&!o.en)speakIn(s.hz,"zh-CN",1.8);else say(s.hz,!!t.slow);}
 function misPick(j){const o=SS.ms,m=RAW[o.d].mission,t=m.turns[o.i];if(o.done)return;const ok=j<0;beep(ok);
   if(ok){o.v+=m.meter[3];o.done=true;o.fx=m.meter[3]?"up":"";SS.right++;tiles(loose(t.g)).forEach(k=>{const c=S.cards["w:"+canon(k)];if(c&&c.due<=sod(Date.now())+DAY-1&&strength(c)>=2)schedule(c,2);});say(t.g[0]);}
@@ -1917,7 +1936,7 @@ function renderCats(){const done=mealDone(),mt=mealsToday(),c=CS(),ni=nextItem()
   let h='<div class="card gcard">'+garden(done?"happy":"hungry")+'<div style="padding:14px 16px"><h2 style="margin:0 0 4px">'+(done?"Everybody is full 😸":MEAL[slotNow()][0]+" "+MEAL[slotNow()][1]+" time!")+'</h2><div class="small mute">'+(done?"Next: "+MEALNEXT[slotNow()]+".":"5 cats, 5 words, 1 minute. Every word comes in a new sentence.")+'</div><div class="meals">'+MEAL.map((m,i)=>'<span class="'+(mt[i]?"ok":i===slotNow()?"now":"")+'">'+(mt[i]?"✓":m[0])+' '+m[1]+'</span>').join("")+'</div><button class="btn '+(done?"":"primary big")+'" onclick="startMeal('+done+')">'+(done?"🍚 Second helping (5 more words)":"🐟 Feed the cats")+'</button></div></div>';
   h+='<div class="card"><h3>The cats</h3><div class="catrow">'+CATS.map((x,i)=>'<div onclick="say(\''+x[0]+'\')">'+catSvg(i,done?"happy":"calm",54)+'<b>'+cpy(x[1])+'</b><small>'+x[2]+'</small><small>❤️ '+(c.h[i]||0)+'</small></div>').join("")+'</div>'+(ni?'<p class="small mute" style="margin:10px 0 0">'+ni[2]+' '+(ni[0]-c.n)+' more meal'+(ni[0]-c.n>1?"s":"")+' until: '+ni[1]+'</p>':"")+'</div>';
   h+='<div class="card"><h3>🧠 Your memory</h3>'+(ws.length?'<div class="stack"><i style="flex:'+g[0]+';background:var(--red)"></i><i style="flex:'+g[1]+';background:var(--gold)"></i><i style="flex:'+g[2]+';background:var(--green)"></i></div><div class="small mute" style="display:flex;justify-content:space-between"><span>🔴 '+g[0]+' weak</span><span>🟡 '+g[1]+' growing</span><span>🟢 '+g[2]+' strong</span></div>':'<p class="mute small">Your words will grow here.</p>')+
-   weeksDone().map(w=>{const H=health(w),rc=(S.recaps||{})[w];return'<div class="plan"><div class="t"><b>Week '+w+'</b><div class="small mute">'+(rc?"Last recap: "+rc.s+"% right":"No recap yet")+'</div><div class="prog" style="margin-top:6px"><i style="width:'+H+'%;background:var(--'+(H<50?"red":H<75?"gold":"green")+')"></i></div></div><button class="btn sm'+(needRecap()===w?" primary":"")+'" onclick="startRecap('+w+')">🎬 Recap</button></div>';}).join("")+'</div>';
+   weeksDone().map(w=>{const H=health(w),rc=(S.recaps||{})[w];return'<div class="plan"><div class="t"><b>Week '+w+'</b><div class="small mute">'+(rc?"Last recap: "+rc.s+"% right":"No recap yet")+'</div><div class="prog" style="margin-top:6px"><i style="width:'+H+'%;background:var(--'+(H<50?"red":H<75?"gold":"green")+')"></i></div></div><button class="btn sm'+(needRecap()===w?" primary":"")+'" onclick="startRecap('+w+')">'+(resGet("r"+w)?"▶ Continue":"🎬 Recap")+'</button></div>';}).join("")+'</div>';
   $("v-cats").innerHTML=h;}
 
 /* ================== WEEK RECAPS ================== */
@@ -2019,16 +2038,17 @@ function renderLearn(){
   const np=nextPart(),t=T(),isRest=new Date().getDay()===S.settings.restDay,has=Object.keys(S.cards).length>=5,rcW=needRecap(),ch=nextChapter(),lr=linReady(),h0=new Date().getHours();let h="";
   const steps=[];
   if(has)steps.push({ic:"🐈",title:MEAL[slotNow()][1]+" for the cats",sub:mealDone()?"Done. Next: "+MEALNEXT[slotNow()]:"5 cats, 5 words · 1 min",go:"startMeal()",btn:"🐟 Feed the cats",done:mealDone()});
-  if(rcW||t.recap)steps.push({ic:"🎬",title:rcW?"Week "+rcW+" recap":"Week recap",sub:rcW?((S.recaps||{})[rcW]?"It's starting to fade: "+health(rcW)+"% left · ~8 min":"Old words in new sentences · ~8 min"):"Done today",go:"startRecap("+rcW+")",btn:"🎬 Start the recap",done:!rcW});
+  if(rcW||t.recap)steps.push({ic:"🎬",title:rcW?"Week "+rcW+" recap":"Week recap",sub:rcW?((S.recaps||{})[rcW]?"It's starting to fade: "+health(rcW)+"% left · ~8 min":"Old words in new sentences · ~8 min"):"Done today",go:"startRecap("+rcW+")",btn:"🎬 Start the recap",done:!rcW,rk:"r"+rcW});
   const ld=!np||t.parts>=3;
-  steps.push({ic:np?partInfo(np[0],np[1]).i:"🏆",title:np?"Day "+(np[0]+1)+": "+DAYS[np[0]].title:"All lessons done",sub:ld?(np?"Today's lesson is done. Tomorrow: this one.":"Week "+(weekOf(DAYS.length-1)+1)+" is coming"):partInfo(np[0],np[1]).n+" · ~7 min",go:np?"startPart("+np[0]+","+np[1]+")":"",btn:np?"▶ "+partInfo(np[0],np[1]).i+" "+partInfo(np[0],np[1]).n:"",done:ld,open:np&&np[1]===0?RAW[np[0]].open:null});
-  steps.push({ic:"📺",title:ch?"Chapter "+ch.ch+": "+ch.title:"Story chapter",sub:ch?"Ali's China Adventure · ~6 min":t.story?"Read today":"Unlocks when you finish the day",go:ch?"openStory("+STORIES.indexOf(ch)+")":"",btn:"📺 Read chapter "+(ch?ch.ch:""),done:!ch,wait:!ch&&!t.story});
+  steps.push({ic:np?partInfo(np[0],np[1]).i:"🏆",title:np?"Day "+(np[0]+1)+": "+DAYS[np[0]].title:"All lessons done",sub:ld?(np?"Today's lesson is done. Tomorrow: this one.":"Week "+(weekOf(DAYS.length-1)+1)+" is coming"):partInfo(np[0],np[1]).n+" · ~7 min",go:np?"startPart("+np[0]+","+np[1]+")":"",btn:np?"▶ "+partInfo(np[0],np[1]).i+" "+partInfo(np[0],np[1]).n:"",done:ld,open:np&&np[1]===0?RAW[np[0]].open:null,rk:np?"p"+np[0]+"-"+np[1]:""});
+  steps.push({ic:"📺",title:ch?"Chapter "+ch.ch+": "+ch.title:"Story chapter",sub:ch?"Ali's China Adventure · ~6 min":t.story?"Read today":"Unlocks when you finish the day",go:ch?"openStory("+STORIES.indexOf(ch)+")":"",btn:"📺 Read chapter "+(ch?ch.ch:""),done:!ch,wait:!ch&&!t.story,rk:ch?"s"+STORIES.indexOf(ch):""});
+  steps.forEach(x=>{const l=!x.done&&x.rk&&resLeft(x.rk);if(l){x.sub="You stopped in the middle · "+l+"% left";x.btn="▶ Continue";x.go2="Continue";x.open=null;}});
   const c=steps.find(x=>!x.done&&x.go);const hi=h0<5?"Still up?":h0<12?"Good morning":h0<18?"Hello again":"Good evening";
   if(c){h+='<div class="card hero"><div class="small mute">'+hi.toUpperCase()+(isRest?" · REST DAY, ALL OPTIONAL 😌":"")+'</div>'+(c.open?'<div class="hpic">'+c.open.pic+'</div>':"")+'<h2 style="margin:6px 0 4px">'+c.title+'</h2><div class="small mute" style="margin-bottom:14px">'+(c.open?c.open.txt:c.sub)+'</div><button class="btn primary big" onclick="'+c.go+'">'+c.btn+'</button></div>';}
   else h+='<div class="card hero"><h2>Everything done 🎉</h2><div class="small mute">'+(has?"Next: "+MEALNEXT[slotNow()]+".":"")+' Below is only for fun.</div></div>';
   if(voicesChecked&&!zhVoice)h+='<div class="card warn"><h3>🔈 Install the Chinese voice</h3><div class="small">Your device has no Chinese voice yet, so words may sound wrong.<br><br><b>Samsung:</b> Settings → General management → Text-to-speech → <b>Google</b> → ⚙️ → Install voice data → <b>Chinese (Mandarin)</b>. Then restart Chrome.</div></div>';
   if(lr)h+='<div class="card lmsg" onclick="openLin()"><div class="face sm">👩</div><div style="flex:1;min-width:0"><b>Lin</b> <span class="small mute">now</span><div class="lprev">'+loose(linNext().m.l).py+'</div></div><span class="badge">1</span></div>';
-  h+='<div class="card"><h3>📋 Today · about '+(rcW?40:30)+' min</h3>'+steps.map(x=>'<div class="plan"><div class="n'+(x.done&&!x.wait?" ok":"")+'">'+(x.done&&!x.wait?"✓":x.ic)+'</div><div class="t"><b>'+x.title+'</b><div class="small mute">'+x.sub+'</div></div>'+(!x.done&&x.go?'<button class="btn sm" onclick="'+x.go+'">Go</button>':"")+'</div>').join("")+'</div>';
+  h+='<div class="card"><h3>📋 Today · about '+(rcW?40:30)+' min</h3>'+steps.map(x=>'<div class="plan"><div class="n'+(x.done&&!x.wait?" ok":"")+'">'+(x.done&&!x.wait?"✓":x.ic)+'</div><div class="t"><b>'+x.title+'</b><div class="small mute">'+x.sub+'</div></div>'+(!x.done&&x.go?'<button class="btn sm" onclick="'+x.go+'">'+(x.go2||"Go")+'</button>':"")+'</div>').join("")+'</div>';
   const vd=vToday(),lc=lastChapter();
   h+='<div class="card"><h3>🍿 Free minutes?</h3><div class="mgrid">'+[["show('scroll')","📱","Scroll","Swipe: your words, new sentences"],["startPrice()","👂","Price ear","Hear it, tap it · level "+(S.plv||1)],["show('videos')","🎬","Videos","Day "+(vd+1)+": "+VDAYS[vd].t],lc?["openStory("+STORIES.indexOf(lc)+",true)","🍳","Eat & listen","Ch. "+lc.ch+" plays by itself"]:["show('stories')","📖","Stories","Read something"]].map(x=>'<button onclick="'+x[0]+'"><span>'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>').join("")+'</div></div>';
   const nW=weekOf(DAYS.length-1),cw=np?weekOf(np[0]):nW,names={1:"First words",2:"Daily life & suppliers",3:"The Yiwu trip 🛵"};
