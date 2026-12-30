@@ -53,7 +53,7 @@ h3{font-size:16px;margin:0 0 10px}
 .prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
 .t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
 .nocolor .t1,.nocolor .t2,.nocolor .t3,.nocolor .t4,.nocolor .t5{color:inherit}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
 nav.tabs button{background:none;border:0;color:var(--mute);padding:10px 0 12px;font-size:11px;font-weight:600}
 nav.tabs button span{display:block;font-size:22px;margin-bottom:2px}
 nav.tabs button.on{color:var(--red)}
@@ -219,6 +219,69 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 .sbar{position:sticky;bottom:-16px;background:var(--bg);padding-bottom:calc(24px + env(safe-area-inset-bottom));margin-bottom:-16px;border-top:1px solid var(--line);margin:0 -16px;padding-left:16px;padding-right:16px}
 .sctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sctl .btn{padding:10px 8px;font-size:15px}
+/* ---- week 3 ---- */
+.tapw{cursor:pointer}
+.bigpic{font-size:72px;line-height:1.15}
+.scene{gap:12px}
+.story-t{font-size:17px;line-height:1.55;max-width:420px;margin:0}
+.picg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pico{text-align:center;font-size:46px;padding:16px 0}
+.btn.tf{font-size:20px;padding:20px 0;color:#fff}.btn.tf.no{background:#c8102e;border-color:#c8102e}.btn.tf.yes{background:#1f8a4c;border-color:#1f8a4c}
+.meter{font-weight:800;font-size:16px;background:var(--gold2);color:var(--ink);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.meter.big{font-size:18px;padding:10px 18px}
+.meter.up{animation:mup .5s}.meter.down{animation:mdn .5s}
+@keyframes mup{30%{transform:scale(1.18);background:var(--green);color:#fff}}
+@keyframes mdn{20%{transform:translateX(-6px)}40%{transform:translateX(6px);background:var(--red);color:#fff}60%{transform:translateX(-4px)}}
+.npc{display:flex;gap:10px;align-items:flex-start;margin:14px 0 10px}
+.face{width:64px;height:64px;border-radius:50%;background:var(--gold2);font-size:38px;display:flex;align-items:center;justify-content:center;flex:none}
+.face.sm{width:44px;height:44px;font-size:26px}
+.npc .bub .p{font-size:22px;line-height:1.35}
+.blur{filter:blur(6px)}
+.mopt{font-size:19px}.mopt.wrong{opacity:.55;text-decoration:line-through}
+.outc{border-radius:14px;padding:12px;margin-top:12px;line-height:1.4}.outc.good{background:var(--green2)}.outc.bad{background:var(--red2);color:var(--ink)}.outc .bub.me{background:var(--card)}
+.gcard{padding:0;overflow:hidden}
+.gard{display:block;width:100%;height:auto;border-radius:18px 18px 0 0}
+.flash .gard{border-radius:18px}
+.catw.happy{animation:purr 2.6s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+.catw.hungry{animation:hop 1.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes purr{50%{transform:scaleY(.97)}}
+@keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.catw,.meter,.cs.now{animation:none!important}}
+.meals{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.meals span{font-size:13px;font-weight:600;padding:6px 10px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.meals .ok{background:var(--green2);color:var(--green)}.meals .now{background:var(--gold2);color:var(--ink)}
+.cstrip{display:flex;justify-content:space-between;margin:0 0 6px}
+.cs{text-align:center;opacity:.45}.cs small{display:block;font-size:11px;color:var(--mute)}.cs.fed{opacity:1}.cs.now{opacity:1;animation:hop 1.4s infinite}
+.catrow{display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
+.catrow>div{cursor:pointer}.catrow b{display:block;font-size:14px}.catrow small{display:block;font-size:11px;color:var(--mute)}
+.stack{display:flex;gap:3px;height:14px;border-radius:99px;overflow:hidden;margin-bottom:6px}.stack i{display:block;min-width:0}
+.pvl{display:flex;gap:12px;padding:10px;border-radius:14px;cursor:pointer;align-items:flex-start}
+.pvl .pvc{font-size:30px}.pvl .p{font-weight:700;font-size:18px}.pvl .e{display:none;color:var(--mute);font-size:14px}.pvl.open .e{display:block}.pvl.on{background:var(--gold2)}
+.lhead{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.lmsg{display:flex;gap:12px;align-items:center;cursor:pointer}
+.lprev{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:var(--red);color:#fff;font-weight:800;font-size:13px;min-width:24px;height:24px;border-radius:99px;display:flex;align-items:center;justify-content:center}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mgrid button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px;text-align:left;cursor:pointer}
+.mgrid span{font-size:26px;display:block}.mgrid b{display:block;font-size:16px;margin:4px 0 2px}.mgrid small{color:var(--mute);font-size:12px;line-height:1.35;display:block}
+.hpic{font-size:48px;margin-top:8px}
+#v-scroll{position:fixed;left:0;right:0;top:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:5;background:#000}
+.feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;max-width:560px;margin:0 auto;scrollbar-width:none}.feed::-webkit-scrollbar{display:none}
+.fc{height:100%;scroll-snap-align:start;scroll-snap-stop:always;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px 22px;overflow:hidden}
+.fin{max-width:460px;width:100%}.fin p{font-size:18px;line-height:1.5;margin:12px 0}
+.fl{font-size:13px;font-weight:700;opacity:.85;margin-bottom:8px}
+.fe{font-size:84px;line-height:1.15}.ft{font-size:27px;font-weight:800;line-height:1.25;margin-top:8px}
+.fp{font-size:32px;font-weight:800;line-height:1.35;margin-top:10px}.fhl{color:#ffe08a;border-bottom:3px solid #ffe08a}
+.fz{font-size:17px;opacity:.7;margin-top:6px}.fr{font-size:20px;margin-top:8px}.fin p.fs,.fs{font-size:15px;opacity:.9;margin:8px 0}
+.fbig{appearance:none;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;border-radius:99px;font-size:17px;font-weight:700;padding:12px 20px;margin-top:16px;cursor:pointer;font-family:inherit}
+.fopts{display:grid;gap:8px;margin-top:16px}.fopts.two{grid-template-columns:1fr 1fr}
+.fopts button{appearance:none;border:0;border-radius:14px;background:rgba(255,255,255,.92);color:#1d1d1f;font-size:19px;font-weight:700;padding:13px;cursor:pointer;font-family:inherit}
+.fopts button.r{background:#2fae66;color:#fff}.fopts button.w{background:#e04b5c;color:#fff}
+.fans{visibility:hidden;margin-top:12px;font-size:16px;line-height:1.45}.fans.on{visibility:visible}.fans [class^=t]{color:#fff}
+.fc .fp .t1,.fc .fp .t2,.fc .fp .t3,.fc .fp .t4,.fc .fp .t5{color:#fff}
+.fmute{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);font-size:20px;cursor:pointer}
+.who-chip.driver,.who-chip.clerk,.who-chip.seller,.who-chip.mama{background:var(--gold2);color:var(--gold)}.who-chip.huli,.who-chip.xiong{background:var(--orange2)}
+.cliff{background:linear-gradient(135deg,#3b2466,#7b1226);color:#fff;border-radius:16px;padding:14px;font-size:16px;line-height:1.45;width:100%}
 .combo{font-size:13px;font-weight:800;color:var(--gold);margin-left:6px}
 </style>
 </head>
@@ -230,7 +293,10 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 
 <main>
   <section id="v-learn" class="view active"></section>
+  <section id="v-scroll" class="view"></section>
+  <section id="v-cats" class="view"></section>
   <section id="v-stories" class="view"></section>
+  <section id="v-more" class="view"></section>
   <section id="v-videos" class="view"></section>
   <section id="v-practice" class="view"></section>
   <section id="v-notes" class="view"></section>
@@ -238,12 +304,11 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 </main>
 
 <nav class="tabs">
-  <button data-v="learn" class="on"><span>🏠</span>Learn</button>
-  <button data-v="stories"><span>📖</span>Stories</button>
-  <button data-v="videos"><span>🎬</span>Videos</button>
-  <button data-v="practice"><span>🎧</span>Practice</button>
-  <button data-v="notes"><span>📒</span>Notes</button>
-  <button data-v="me"><span>⚙️</span>Me</button>
+  <button data-v="learn" class="on"><span>🏠</span>Today</button>
+  <button data-v="scroll"><span>📱</span>Scroll</button>
+  <button data-v="cats"><span>🐈</span>Cats</button>
+  <button data-v="stories"><span>📺</span>Stories</button>
+  <button data-v="more"><span>☰</span>More</button>
 </nav>
 
 <div id="session" class="overlay hidden">
@@ -568,6 +633,434 @@ const RAW=[
 const WHO={lin:"Lin",ali:"Ali",boss:"Boss",cat:"Cat 🐱",teacher:"Teacher",gege:"Lin's brother"};
 const PART=[{n:"New words",i:"🆕"},{n:"Grammar & sentences",i:"📘"},{n:"Conversation",i:"💬"}];
 
+/* =====================================================================
+   WEEK 3 — THE YIWU TRIP.  New words, hooks, pictures, lessons, missions
+   ===================================================================== */
+Object.assign(L,{
+ le:["了","le","(done! / too…!)"],
+ yiwu:["义乌","Yìwū","Yiwu (a city)",2], yi4:["一","yì","1",1],
+ chuzuche:["出租车","chūzūchē","taxi"], jiudian:["酒店","jiǔdiàn","hotel"], zuo2:["坐","zuò","to sit / go by (taxi, plane)"],
+ dao:["到","dào","to arrive"], zheli:["这里","zhèlǐ","here"], nali:["那里","nàlǐ","there"],
+ dong:["懂","dǒng","to understand"], man:["慢","màn","slow"], zai2:["再","zài","again"], yici:["一次","yí cì","one time / once"],
+ zenme:["怎么","zěnme","how"], duibuqi:["对不起","duìbuqǐ","sorry"], meiguanxi:["没关系","méi guānxi","it's OK / no worries"],
+ bai:["百","bǎi","hundred"], qian2:["千","qiān","thousand"], wan:["万","wàn","ten thousand"], ling:["零","líng","zero"],
+ yigong:["一共","yígòng","in total"], dou:["都","dōu","all / both"],
+ ddc:["电动车","diàndòngchē","e-bike"], qi2:["骑","qí","to ride"], kuai2:["快","kuài","fast"], dianchi:["电池","diànchí","battery"],
+ yanse:["颜色","yánsè","color"], heise:["黑色","hēisè","black"], baise:["白色","báisè","white"],
+ shi3:["试","shì","to try"], yixia:["一下","yíxià","(quickly / for a moment)"],
+ zhiliang:["质量","zhìliàng","quality"], jiage:["价格","jiàgé","price"], dingjin:["定金","dìngjīn","deposit"], fahuo:["发货","fāhuò","to ship (goods)"],
+ xian:["先","xiān","first"], ranhou:["然后","ránhòu","then / after that"], wenti:["问题","wèntí","problem / question"], mei:["没","méi","no / not",1],
+ haochi:["好吃","hǎochī","delicious"], la:["辣","là","spicy"], e:["饿","è","hungry"], lei:["累","lèi","tired"], gaoxing:["高兴","gāoxìng","happy"],
+ maidan:["买单","mǎidān","to pay the bill"], he2:["和","hé","and / with"], yiqi:["一起","yìqǐ","together"],
+ hui2:["回","huí","to go back / return"], jichang:["机场","jīchǎng","airport"], feiji:["飞机","fēijī","plane"], xiaci:["下次","xià cì","next time"],
+ huli:["狐狸","húli","fox",2], xiong:["熊","xióng","bear",2], xnkl:["新年快乐","xīnnián kuàilè","Happy New Year",2]
+});
+Object.assign(HOOK,{
+ chuzuche:"chū (out) + zū (rent) + chē (vehicle) → a rented-out vehicle = TAXI.", jiudian:"jiǔ sounds like 9 → 9 stars on the HOTEL. (Careful: jiǔ diǎn = 9 o'clock!)",
+ zuo2:"zuò ≈ 'zwo' — zwo people SIT in the taxi.", dao:"dào ≈ 'dow!' — the car door goes 'dow!' — we've ARRIVED.",
+ zheli:"zhè (this) + lǐ → this place = HERE.", nali:"nà (that) + lǐ → that place = THERE.",
+ dong:"DONG! 🔔 A bell rings in your head — now I UNDERSTAND!", man:"màn sounds like Azerbaijani 'mən' → 'Mən… ya…vaş…' SLOW.",
+ zai2:"zài-jiàn = AGAIN-see. You already knew this zài!", yici:"yí (one) + cì (time) = ONE TIME.", zenme:"zěnme ≈ 'zən-mə' — Zən etmə, ask HOW!",
+ duibuqi:"duì-bu-qǐ ≈ 'I'm not right with you' = SORRY.", meiguanxi:"méi (no) + guānxi (relation) → 'no relation' = NO WORRIES.",
+ bai:"bǎi ≈ 'bye' — bye-bye, 100 yuan!", qian2:"qiān (1000) is FLAT and high. qián (money) goes UP. A flat stack of 1000.",
+ wan:"wàn ≈ 'Van' — imagine Van, the city with TEN THOUSAND cats.", ling:"líng ≈ 'ring' — a ring is round, like ZERO.",
+ yigong:"yí (one) + gòng (together) → everything in one = IN TOTAL.", dou:"dōu ≈ 'dolu' — the box is full: ALL of them.",
+ ddc:"diàn (electric) + dòng (move) + chē (vehicle) = E-BIKE.", qi2:"qí ≈ 'cheee!' — cheee! downhill on a RIDE.", kuai2:"Same sound as kuài (yuan): money goes FAST!",
+ dianchi:"diàn (electric) + chí (pool) → a pool of electricity = BATTERY.", yanse:"yán-sè. Every colour ends in -sè: hēi-SÈ, bái-SÈ.",
+ heise:"hēi ≈ 'hey!' — Hey! Who turned off the light? BLACK.", baise:"bái ≈ the start of Turkish 'beyaz' = WHITE.",
+ shi3:"shì ≈ 'sure, let me TRY'.", yixia:"yí (one) + xià (down) → one quick go = FOR A MOMENT.",
+ zhiliang:"zhì-liàng ≈ 'jir-lyang' — knock on it: 'lyang!' good QUALITY sounds solid.", jiage:"jià ≈ 'ja!' — 'Ja, the PRICE is good.'",
+ dingjin:"dìng (fix) + jīn (gold) → gold that fixes the deal = DEPOSIT.", fahuo:"fā (send) + huò (goods) = SHIP. You know fā from fā wēixìn!",
+ xian:"xiān ≈ 'shyen' — I'm FIRST in line, shine!", ranhou:"rán-hòu ≈ 'ran-ho' — first he stood, THEN he ran, ho!", wenti:"wèn (ask) + tí → something to ask = QUESTION / PROBLEM.",
+ haochi:"hǎo (good) + chī (eat) = DELICIOUS.", la:"là! là! là! — your burning mouth starts singing: SPICY.", e:"è ≈ 'Ə…ə…' — the sound your empty stomach makes: HUNGRY.",
+ lei:"lèi ≈ 'lay' — I'm TIRED, let me lay down.", gaoxing:"gāo (high) + xìng (mood) → high mood = HAPPY.", maidan:"mǎi (buy) + dān (paper) → buy the paper = PAY THE BILL.",
+ he2:"hé ≈ 'huh?' — me AND you, huh?", yiqi:"yì (one) + qǐ (rise) → rise as one = TOGETHER.",
+ hui2:"huí ≈ 'way' — on my way BACK home. (回 even looks like a house in a house.)", jichang:"jī (machine) + chǎng (big place) → AIRPORT. Same chǎng as gōngCHǍNG!",
+ feiji:"fēi (fly) + jī (machine) → flying machine = PLANE.", xiaci:"xià (next) + cì (time) = NEXT TIME."
+});
+Object.assign(TIP,{
+ le:"After a verb it means 'done': Wǒ dào le! With tài it means 'too': Tài guì le!",
+ jiudian:"jiǔdiàn (hotel) falls at the end. jiǔ diǎn (9 o'clock) dips. Listen!", zuo2:"Same sound as zuò (to do). The sentence tells you which one.",
+ zai2:"Same sound as zài (at). 'Again' always stands before a verb: zài shuō, zài lái.", zenme:"Goes right before the verb: zěnme qù? = how to go?",
+ bai:"Say liǎng bǎi for 200. Suppliers often do.", wan:"The trap! Chinese counts in 10,000s: 20,000 = liǎng wàn.", dou:"Like yě, it always stands before the verb.",
+ kuai2:"kuài again! After a number it's yuan. Alone it's 'fast'.", shi3:"Falling tone, like shì (to be).", yixia:"Put it after a verb to sound softer: kàn yíxià, děng yíxià.",
+ dingjin:"Usually around 30% with suppliers.", wenti:"méi wèntí = no problem. You'll hear it 50 times a day.", e:"Not èr (2)! 'Wǒ hěn èr' is slang for 'I'm an idiot'.",
+ he2:"Only joins things: māo hé gǒu. Never joins two sentences.", yiqi:"Before the verb: yìqǐ chī, yìqǐ qù.", hui2:"huí jiā = go home."
+});
+const PIC={ren:"🧍",zhongguo:"🇨🇳",asbj:"🇦🇿",laoshi:"👩‍🏫",xuesheng:"🎒",baba:"👨",mama:"👩",pengyou:"🧑‍🤝‍🧑",qian:"💰",cha:"🍵",shui:"💧",laoban:"💼",jia:"🏠",gongsi:"🏢",
+ chi:"🥢",he:"🥤",kan:"👀",ting:"👂",shuo:"🗣️",fan:"🍚",xihuan:"❤️",mao:"🐱",gou:"🐶",weixin:"💬",yangpin:"🎁",gongchang:"🏭",da:"🐘",xiao:"🐜",deng:"⏳",
+ zaijian:"👋",hao:"👍",gui:"💎",xiexie:"🙏",mai:"🛒",yi:"1️⃣",er:"2️⃣",san:"3️⃣",si:"4️⃣",wu:"5️⃣",liu:"6️⃣",qi:"7️⃣",ba:"8️⃣",jiu:"9️⃣",shi2:"🔟",
+ chuzuche:"🚕",jiudian:"🏨",zuo2:"💺",dao:"📍",zheli:"👇",nali:"👉",dong:"💡",man:"🐢",zai2:"🔁",duibuqi:"🙇",meiguanxi:"😌",bai:"💯",ling:"0️⃣",
+ ddc:"🛵",qi2:"🏇",kuai2:"⚡",dianchi:"🔋",yanse:"🎨",heise:"⚫",baise:"⚪",zhiliang:"🏅",jiage:"🏷️",dingjin:"💵",fahuo:"🚚",xian:"🥇",wenti:"❓",
+ haochi:"😋",la:"🌶️",e:"🤤",lei:"😴",gaoxing:"😄",maidan:"🧾",yiqi:"👯",hui2:"↩️",jichang:"🛫",feiji:"✈️"};
+
+/* MISSIONS: meter = [icon, label, start, change when right, change when wrong, kind]
+   turn = {who, s:[line], h:hint, g:[best reply], go:what happens, b:[[reply, what happens],…]} · {P} = the live price */
+const MISSIONS={};
+RAW.push(
+{title:"Landing in Yiwu",goal:"Take a taxi, find your hotel, say here / there.",
+ words:"chuzuche jiudian zuo2 dao zheli nali",focus:"zuo2 dao zheli nali",
+ open:{pic:"🌃🚕",txt:"23:40. You've just landed in Yiwu. Phone battery: 4%. A taxi stops, the window goes down, and the driver asks you something. You get one chance.",line:["你去哪儿？","ni qu nar","Where are you going?"]},
+ gram:[
+  {title:"zuò + vehicle = by taxi, by plane",body:`<b>{zuò|坐}</b> means "sit". Put a vehicle after it and it means <b>go by …</b>:<br><br>{Wǒ <b>zuò chūzūchē</b> qù jiǔdiàn.|我坐出租车去酒店。}<br>= I go to the hotel <b>by taxi</b>. (Azerbaijani: taksi <b>ilə</b>)<br><br>Order: <b>who → zuò + vehicle → qù + place</b>.<br><br>And {Qǐng zuò!|请坐！} = Please sit down!`,ex:[["我坐出租车去酒店。","wo zuo2 chuzuche qu jiudian","I'm going to the hotel by taxi."]]},
+  {title:"dào le! = I'm here!",body:`<b>{dào|到}</b> = arrive. Add <b>le</b> and it's done:<br><br>{Wǒ dào le!|我到了！} = I've arrived! (Çatdım!)<br>{Nǐ jǐ diǎn dào?|你几点到？} = What time do you arrive?<br><br>Every driver says <b>Dào le!</b> when you get there.`,ex:[["我到了！","wo dao le","I've arrived!"]]},
+  {title:"zhèlǐ / nàlǐ = here / there",body:`You know zhè (this) and nà (that). Add <b>lǐ</b>:<br><br><b>{zhèlǐ|这里}</b> = here (burada)<br><b>{nàlǐ|那里}</b> = there (orada)<br><br>{Jiǔdiàn zài <b>nàlǐ</b>.|酒店在那里。} = The hotel is over <b>there</b>.`,ex:[["酒店在那里。","jiudian zai nali","The hotel is over there."]]}
+ ],
+ sents:[["我坐出租车去酒店。","wo zuo2 chuzuche qu jiudian","I'm going to the hotel by taxi.",0],["你坐出租车来吗？","ni zuo2 chuzuche lai ma","Are you coming by taxi?",0],["请坐！","qing zuo2","Please sit down!",0],
+  ["我到了！","wo dao le","I've arrived!",1],["你几点到？","ni ji dian dao","What time do you arrive?",1],
+  ["我们的酒店在这里。","women de jiudian zai zheli","Our hotel is here.",2],["出租车在那里！","chuzuche zai nali","The taxi is over there!",2]],
+ mission:{title:"Midnight taxi",stake:"Get to your hotel before your phone dies.",meter:["🔋","Battery",4,0,-1,"pct"],turns:[
+  {who:"driver",s:["你好！你去哪儿？","ni hao . ni qu nar","Hello! Where are you going?"],g:["我去酒店。","wo qu jiudian","I'm going to the hotel."],go:"He nods and unlocks the door.",b:[[["我是酒店。","wo shi jiudian","I am a hotel."],"You just introduced yourself as a hotel. He looks at you for a long time."],[["我喜欢猫。","wo xihuan mao","I like cats."],"\"Me too,\" he says. \"But where are we GOING?\""]]},
+  {who:"driver",s:["你的酒店在哪儿？","ni de jiudian zai nar","Where is your hotel?"],h:"You can see the sign in the distance. Point at it.",g:["在那里！","zai nali","Over there!"],go:"He sees the sign. The car moves!",b:[[["昨天我在家。","zuotian wo zai jia","Yesterday I was at home."],"Good to know. The car is still not moving."],[["我的酒店很便宜。","wo de jiudian hen pianyi","My hotel is very cheap."],"Good for your wallet. Still no address."]]},
+  {who:"driver",s:["你是中国人吗？","ni shi zhongguo ren ma","Are you Chinese?"],g:["不是，我是阿塞拜疆人。","bu2 shi , wo shi asbj ren","No, I'm Azerbaijani."],go:"\"Āsàibàijiāng!\" He turns the radio down. Now he's interested.",b:[[["对，我是出租车。","dui , wo shi chuzuche","Yes, I am a taxi."],"Two taxis in one car. He checks the mirror."],[["不要，谢谢。","bu2 yao , xiexie","No thanks."],"You politely refused to have a nationality."]]},
+  {who:"driver",s:["你会说中文，很好！","ni hui shuo zhongwen , hen hao","You can speak Chinese — very good!"],g:["谢谢！我会说一点。","xiexie . wo hui shuo yidian","Thanks! I can speak a little."],go:"He laughs and offers you a mint.",b:[[["太贵了！","tai gui le","Too expensive!"],"You bargained with a compliment."],[["我不喜欢中文。","wo bu xihuan zhongwen","I don't like Chinese."],"Silence. For three kilometres."]]},
+  {who:"driver",s:["到了！酒店在这里。","dao le . jiudian zai zheli","We're here! This is the hotel."],h:"Don't just leave…",g:["多少钱？","duoshao qian","How much?"],go:"A true professional.",b:[[["再见！","zaijian","Goodbye!"],"You walk off without paying. He follows you into the lobby."],[["你好吗？","ni hao ma","How are you?"],"He is fine. He would be better with money."]]},
+  {who:"driver",s:["二十五块。","er shi2 wu kuai","25 yuan."],g:["好，谢谢！再见！","hao , xiexie . zaijian","OK, thanks! Goodbye!"],go:"You're in Yiwu. You made it.",b:[[["我要两个。","wo yao liang ge","I want two."],"You tried to buy a second taxi ride. Tempting, but no."],[["你几点到？","ni ji dian dao","What time do you arrive?"],"He has already arrived. So have you."]]}]}},
+
+{title:"Wait… what?",goal:"Survive fast Chinese: say sorry, ask to repeat, ask how to say something.",
+ words:"dong man zai2 yici zenme duibuqi meiguanxi",focus:"dong man zai2 yici zenme",
+ open:{pic:"🤯💨",txt:"Breakfast. The receptionist says one very long sentence at machine-gun speed, then smiles and waits for your answer. You caught exactly one word: nǐ.",line:["你懂吗？","ni dong ma","Do you understand?"]},
+ gram:[
+  {title:"bù dǒng = I don't understand",body:`The sentence that saves every trip:<br><br>{Wǒ <b>bù dǒng</b>.|我不懂。} = I don't understand. (Başa düşmürəm)<br>{Nǐ dǒng ma?|你懂吗？} = Do you understand?<br><br>And when you finally get it: {<b>Dǒng le!</b>|懂了！} = Got it!`,ex:[["对不起，我不懂。","duibuqi , wo bu dong","Sorry, I don't understand."]]},
+  {title:"zài … yí cì = one more time",body:`<b>{zài|再}</b> (again) goes before the verb, <b>{yí cì|一次}</b> (once) after it:<br><br>{Qǐng <b>zài</b> shuō <b>yí cì</b>.|请再说一次。} = Please say it <b>one more time</b>.<br><br>It's the same zài as in <b>zài</b>jiàn: "see you <b>again</b>".`,ex:[["请再说一次。","qing zai2 shuo yici","Please say it again."]]},
+  {title:"màn yìdiǎn = slower",body:`Remember piányi yìdiǎn (a bit cheaper)? Same trick with any adjective:<br><br>{Qǐng shuō <b>màn yìdiǎn</b>.|请说慢一点。} = Please speak a bit <b>slower</b>.<br>{Màn yìdiǎn!|慢一点！} = Slow down!`,ex:[["请说慢一点。","qing shuo man yidian","Please speak a bit slower."]]},
+  {title:"zěnme + verb = how to …?",body:`<b>{zěnme|怎么}</b> stands right before the verb:<br><br>{<b>Zěnme</b> qù?|怎么去？} = How do I get there?<br>{Zhège Zhōngwén <b>zěnme</b> shuō?|这个中文怎么说？} = How do you say this in Chinese?<br><br>The last one is a magic key. Point at anything and learn its name.`,ex:[["这个中文怎么说？","zhege zhongwen zenme shuo","How do you say this in Chinese?"]]}
+ ],
+ sents:[["对不起，我不懂。","duibuqi , wo bu dong","Sorry, I don't understand.",0],["没关系！","meiguanxi","No worries!",0],["你懂中文吗？","ni dong zhongwen ma","Do you understand Chinese?",0],
+  ["请再说一次。","qing zai2 shuo yici","Please say it again.",1],["我想再看一次。","wo xiang zai2 kan yici","I'd like to see it one more time.",1],
+  ["请说慢一点。","qing shuo man yidian","Please speak a bit slower.",2],
+  ["这个中文怎么说？","zhege zhongwen zenme shuo","How do you say this in Chinese?",3],["我们怎么去工厂？","women zenme qu gongchang","How do we get to the factory?",3]],
+ mission:{title:"Machine-gun Mandarin",stake:"The receptionist speaks fast. Keep the conversation alive.",meter:["🙂","Her patience",3,0,-1,"hearts"],turns:[
+  {who:"clerk",s:["你好！你吃饭了吗？","ni hao . ni chi fan le ma","Hello! Have you eaten?"],g:["没有。","meiyou","Not yet."],go:"She points at the breakfast room.",b:[[["我是饭。","wo shi fan","I am rice."],"You are now on the menu."],[["再见！","zaijian","Goodbye!"],"She said hello. You said goodbye. Shortest friendship ever."]]},
+  {who:"clerk",fast:1,s:["明天你几点去公司？","mingtian ni ji dian qu gongsi","What time are you going to the company tomorrow?"],h:"She said that at double speed. You caught nothing.",g:["对不起，我不懂。请再说一次。","duibuqi , wo bu dong . qing zai2 shuo yici","Sorry, I don't understand. Please say it again."],go:"She smiles and says it again, slowly.",b:[[["没关系！","meiguanxi","No worries!"],"It IS a worry. She's still waiting for an answer."],[["对！对！对！","dui , dui , dui","Yes! Yes! Yes!"],"You agreed to something. Nobody knows what."]]},
+  {who:"clerk",slow:1,s:["明天你几点去公司？","mingtian ni ji dian qu gongsi","What time are you going to the company tomorrow?"],g:["九点半。","jiu dian ban","Half past nine."],go:"She writes it down. You were understood!",b:[[["两个。","liang ge","Two."],"Two… companies? Two o'clocks?"],[["在那里。","zai nali","Over there."],"\"What time?\" — \"Over there.\" Philosophy at breakfast."]]},
+  {who:"clerk",s:["你怎么去？","ni zenme qu","How are you getting there?"],g:["我坐出租车去。","wo zuo2 chuzuche qu","I'm going by taxi."],go:"She calls one for you.",b:[[["我很好，谢谢！","wo hen hao , xiexie","I'm fine, thanks!"],"Classic. She asked HOW you go, not how you are."],[["我不是中国人。","wo bu2 shi zhongguo ren","I'm not Chinese."],"She had noticed."]]},
+  {who:"clerk",s:["你看这个！","ni kan zhege","Look at this!"],h:"She shows you a beautiful bun. You want to know its name.",g:["这个中文怎么说？","zhege zhongwen zenme shuo","How do you say this in Chinese?"],go:"\"Bāozi!\" You just learned a word nobody taught you.",b:[[["这是我的猫。","zhe shi wo de mao","This is my cat."],"It's a bun. She moves it away from you, slowly."],[["太慢了！","tai man le","Too slow!"],"The bun is not in a race."]]},
+  {who:"clerk",s:["你会说中文！","ni hui shuo zhongwen","You can speak Chinese!"],h:"Keep her at a speed you can follow.",g:["会一点。你说慢一点，我懂！","hui yidian . ni shuo man yidian , wo dong","A little. If you speak slower, I understand!"],go:"From now on she speaks slowly to you. Every morning.",b:[[["对，我是老师。","dui , wo shi laoshi","Yes, I'm a teacher."],"She believes you. Back to machine-gun speed."],[["我不说！","wo bu shuo","I won't speak!"],"You said it in Chinese, though."]]}]}},
+
+{title:"Big numbers",goal:"Hear and say prices from 100 to 10,000 — the numbers suppliers really use.",
+ words:"bai qian2 wan ling yigong dou",focus:"bai qian2 wan ling yigong dou",
+ open:{pic:"🧮😏",txt:"Yiwu market, booth 4017. The seller types on her calculator, looks at the number, hides the calculator behind her back and just SAYS the price. She's grinning.",line:["一共两千五百块。","yigong liang qian2 wu bai kuai","2,500 yuan in total."]},
+ gram:[
+  {title:"100 and 1,000",body:`It works like Azerbaijani: iki min beş yüz.<br><br><b>100</b> = {yì bǎi|一百}<br><b>200</b> = {<b>liǎng</b> bǎi|两百}<br><b>350</b> = {sān bǎi wǔ shí|三百五十}<br><b>1,000</b> = {yì qiān|一千}<br><b>2,500</b> = {<b>liǎng</b> qiān wǔ bǎi|两千五百}<br><br>Say <b>liǎng</b> (not èr) before bǎi and qiān and you're always safe.`,ex:[["三百五十块","san bai wu shi2 kuai","350 yuan"],["两千五百块","liang qian2 wu bai kuai","2,500 yuan"]]},
+  {title:"líng = the empty chair",body:`When there's a hole in the number, put <b>{líng|零}</b> in it:<br><br><b>105</b> = {yì bǎi <b>líng</b> wǔ|一百零五}<br><b>2,008</b> = {liǎng qiān <b>líng</b> bā|两千零八}<br><br>Two empty chairs? Still only one líng.`,ex:[["一百零五块","yi4 bai ling wu kuai","105 yuan"]]},
+  {title:"wàn = 10,000 (the trap!)",body:`We say "on min". Chinese has its own word: <b>{wàn|万}</b>.<br><br><b>10,000</b> = {yí wàn|一万}<br><b>20,000</b> = {liǎng wàn|两万}<br><b>100,000</b> = {shí wàn|十万} (10 × 10,000)<br><br>⚠️ If a supplier says <b>wàn</b>, stop and count the zeros: always four.`,ex:[["一万块","yi2 wan kuai","10,000 yuan"]]},
+  {title:"yígòng = total · dōu = all",body:`{<b>Yígòng</b> duōshao qián?|一共多少钱？} = How much <b>in total</b>?<br><br><b>{dōu|都}</b> (all / both) stands before the verb, like yě:<br>{Wǒmen <b>dōu</b> xǐhuan māo.|我们都喜欢猫。} = We <b>all</b> like cats.`,ex:[["一共多少钱？","yigong duoshao qian","How much in total?"]]}
+ ],
+ sents:[["这个一百块，那个两百块。","zhege yi4 bai kuai , nage liang bai kuai","This one is 100 yuan, that one is 200.",0],["样品三百五十块。","yangpin san bai wu shi2 kuai","The sample is 350 yuan.",0],["一千两百块，可以吗？","yi4 qian2 liang bai kuai , keyi ma","1,200 yuan, OK?",0],
+  ["茶一百零五块。","cha yi4 bai ling wu kuai","The tea is 105 yuan.",1],["一万块？太贵了！","yi2 wan kuai ? tai gui le","10,000 yuan? Too expensive!",2],
+  ["一共多少钱？","yigong duoshao qian","How much in total?",3],["我们都喜欢猫。","women dou xihuan mao","We all like cats.",3],["这里都很便宜！","zheli dou hen pianyi","Everything here is cheap!",3]],
+ mission:{title:"Booth 4017",stake:"She hid the calculator. Push the price down with your ears and your mouth.",meter:["💰","Her price",2500,-150,100,"yuan"],turns:[
+  {who:"seller",s:["你好！你要几个？","ni hao . ni yao ji ge","Hello! How many do you want?"],h:"You want 10. And the total, please.",g:["我要十个。一共多少钱？","wo yao shi2 ge . yigong duoshao qian","I want ten. How much in total?"],go:"Straight to the point. She likes that.",b:[[["我是十个。","wo shi shi2 ge","I am ten pieces."],"You are ten pieces of a person. She adds a little to the price."],[["我不知道。","wo bu zhidao","I don't know."],"She writes \"1,000 pcs\". You stop her just in time."]]},
+  {who:"seller",s:["一共{P}块。","yigong {P} kuai","{p} yuan in total."],g:["太贵了！便宜一点！","tai gui le . pianyi yidian","Too expensive! A bit cheaper!"],go:"She pretends to be hurt. The price is not hurt. It drops.",b:[[["好！","hao","OK!"],"The full tourist price. Somewhere, a little bell rings."],[["没关系！","meiguanxi","No worries!"],"For her, no worries at all."]]},
+  {who:"seller",s:["我的样品都很好！","wo de yangpin dou hen hao","My samples are all very good!"],g:["都很好，也都很贵！","dou hen hao , ye dou hen gui","All very good, and all very expensive!"],go:"She laughs out loud. Laughing sellers give discounts.",b:[[["谢谢，我是样品。","xiexie , wo shi yangpin","Thanks, I'm a sample."],"Free sample of a customer. Not for sale."],[["样品在家。","yangpin zai jia","The sample is at home."],"Whose home? Nobody knows."]]},
+  {who:"seller",s:["你想买多少？","ni xiang mai duoshao","How many would you like to buy?"],h:"More pieces, lower price. Say 100.",g:["一百个，可以便宜一点吗？","yi4 bai ge , keyi pianyi yidian ma","A hundred. Can it be a bit cheaper?"],go:"A hundred! She takes the calculator out again.",b:[[["一万个！","yi2 wan ge","Ten thousand!"],"Wàn! You just ordered TEN THOUSAND. You need a bigger house."],[["零个。","ling ge","Zero."],"A bold strategy. She turns to the next customer."]]},
+  {who:"seller",s:["好，{P}块，可以吗？","hao , {P} kuai , keyi ma","OK, {p} yuan. Deal?"],g:["可以！谢谢老板！","keyi . xiexie laoban","Deal! Thank you, boss!"],go:"Handshake. She writes her WeChat on your hand.",b:[[["我给你两万块！","wo gei ni liang wan kuai","I'll give you 20,000!"],"You raised your own price. She calls her family to watch."],[["我不懂钱。","wo bu dong qian","I don't understand money."],"Never say this in Yiwu."]]}]}},
+
+{title:"The e-bike shop",goal:"Ask about an e-bike: battery, colour, speed — and take a test ride.",
+ words:"ddc qi2 kuai2 dianchi yanse heise baise shi3 yixia",focus:"yixia shi3 qi2 kuai2 yanse",
+ open:{pic:"🛵✨",txt:"A whole street of e-bikes. One of them is exactly the one: black, fast, big battery. The owner is watching your face. First rule of buying: never let him see your face.",line:["你想试一下吗？","ni xiang shi3 yixia ma","Would you like to try it?"]},
+ gram:[
+  {title:"verb + yíxià = a quick …",body:`<b>{yíxià|一下}</b> after a verb makes it short and friendly:<br><br>{shì <b>yíxià</b>|试一下} = give it a try<br>{kàn <b>yíxià</b>|看一下} = take a look<br>{děng <b>yíxià</b>|等一下} = wait a moment<br><br>{Wǒ kěyǐ shì yíxià ma?|我可以试一下吗？} = Can I try it? (Bir yoxlaya bilərəm?)`,ex:[["我可以试一下吗？","wo keyi shi3 yixia ma","Can I try it?"]]},
+  {title:"Colours + de = the black one",body:`Colours end in <b>sè</b>. Add <b>de</b> to say "the … one":<br><br>{hēisè <b>de</b>|黑色的} = the black one<br>{báisè <b>de</b>|白色的} = the white one<br><br>{Nǐ yǒu shénme <b>yánsè</b>?|你有什么颜色？} = What colours do you have?`,ex:[["我要黑色的。","wo yao heise de","I want the black one."]]},
+  {title:"kuài = fast (yes, kuài again)",body:`<b>{kuài|快}</b> = fast. It sounds exactly like kuài = yuan. After a number it's money, otherwise it's speed.<br><br>{Zhège bǐ nàge <b>kuài</b>.|这个比那个快。} = This one is faster than that one.<br>{<b>Kuài</b> yìdiǎn!|快一点！} = Faster! · {<b>Màn</b> yìdiǎn!|慢一点！} = Slower!`,ex:[["黑色的比白色的快。","heise de bi baise de kuai2","The black one is faster than the white one."]]}
+ ],
+ sents:[["我可以试一下吗？","wo keyi shi3 yixia ma","Can I try it?",0],["请等一下。","qing deng yixia","Please wait a moment.",0],["我想骑一下电动车。","wo xiang qi2 yixia ddc","I'd like to ride the e-bike for a moment.",0],
+  ["你有什么颜色？","ni you shenme yanse","What colours do you have?",1],["我要黑色的，不要白色的。","wo yao heise de , bu2 yao baise de","I want the black one, not the white one.",1],
+  ["这个电动车太快了！","zhege ddc tai kuai2 le","This e-bike is too fast!",2],["黑色的比白色的快。","heise de bi baise de kuai2","The black one is faster than the white one.",2],["这个电池很大。","zhege dianchi hen da","This battery is big.",2],["新电池多少钱？","xin dianchi duoshao qian","How much is a new battery?",2]],
+ mission:{title:"The poker face",stake:"You LOVE this e-bike. Every time he notices, the price goes up.",meter:["💰","His price",3200,-150,150,"yuan"],turns:[
+  {who:"boss",s:["你好！你想买电动车吗？","ni hao . ni xiang mai ddc ma","Hello! Would you like to buy an e-bike?"],h:"Stay cool. Very cool.",g:["我看一下。","wo kan yixia","I'm just taking a look."],go:"Ice cold. He can't read you.",b:[[["我最喜欢这个！我要！","wo zui xihuan zhege . wo yao","I like this one the most! I want it!"],"His eyebrows go up. So does the price."],[["我是电动车。","wo shi ddc","I am an e-bike."],"He checks you for a battery."]]},
+  {who:"boss",s:["你要什么颜色？","ni yao shenme yanse","What colour do you want?"],h:"You want black. Don't look desperate.",g:["黑色的，白色的也可以。","heise de , baise de ye keyi","Black. White is OK too."],go:"Flexible buyers pay less. Nice.",b:[[["我要快的颜色。","wo yao kuai2 de yanse","I want a fast colour."],"He thinks about it. \"…Red?\""],[["两点半。","liang dian ban","Half past two."],"A beautiful time. Not a colour."]]},
+  {who:"boss",s:["这个很快！","zhege hen kuai2","This one is very fast!"],h:"Ask what a professional would ask.",g:["电池大吗？","dianchi da ma","Is the battery big?"],go:"He stands up straighter. This one knows things.",b:[[["我也很快！","wo ye hen kuai2","I'm very fast too!"],"Nobody asked you to race it."],[["太贵了！","tai gui le","Too expensive!"],"He hasn't told you the price yet. Now he adds a bit."]]},
+  {who:"boss",s:["电池很大，也是新的。","dianchi hen da , ye shi xin de","The battery is big, and it's new."],g:["我可以试一下吗？","wo keyi shi3 yixia ma","Can I try it?"],go:"He throws you the keys.",b:[[["我可以吃一下吗？","wo keyi chi yixia ma","Can I have a quick bite?"],"He puts himself between you and the battery."],[["新的不好。","xin de bu hao","New is not good."],"An unusual opinion. He writes it down."]]},
+  {who:"boss",s:["慢一点！慢一点！","man yidian , man yidian","Slow down! Slow down!"],h:"You're doing 45 past the noodle shop.",g:["没关系，我会骑！","meiguanxi , wo hui qi2","No worries, I can ride!"],go:"You brake perfectly in front of him. He claps.",b:[[["好，快一点！","hao , kuai2 yidian","OK, faster!"],"You pass three chickens and a policeman."],[["请再说一次。","qing zai2 shuo yici","Please say it again."],"MÀN YÌDIǍN! He says it again. Everybody hears it."]]},
+  {who:"boss",s:["{P}块，可以吗？","{P} kuai , keyi ma","{p} yuan. Deal?"],g:["便宜一点，我今天买。","pianyi yidian , wo jintian mai","A bit cheaper and I'll buy today."],go:"\"Today\" is the magic word. He sighs, and says yes.",b:[[["我没有钱。","wo meiyou qian","I have no money."],"He takes the keys back."],[["好！好！好！","hao , hao , hao","OK! OK! OK!"],"He should have asked for more. He knows it now."]]}]}},
+
+{title:"The deal",goal:"Talk about quality, deposit and shipping — like a real importer.",
+ words:"zhiliang jiage dingjin fahuo xian ranhou wenti",focus:"xian ranhou wenti dingjin fahuo",
+ open:{pic:"🍵📝",txt:"The boss pours tea. That's a good sign: tea means business. Then he slides a paper across the table and says one sentence. The room goes quiet.",line:["先给定金，然后发货。","xian gei dingjin , ranhou fahuo","First the deposit, then we ship."]},
+ gram:[
+  {title:"xiān … ránhòu … = əvvəl … sonra …",body:`Two steps, in order:<br><br><b>{xiān|先}</b> + first thing, <b>{ránhòu|然后}</b> + second thing<br><br>{<b>Xiān</b> chī fàn, <b>ránhòu</b> gōngzuò.|先吃饭，然后工作。} = First eat, then work.<br><br>With suppliers it protects your money:<br>{<b>Xiān</b> kàn yàngpǐn, <b>ránhòu</b> gěi dìngjīn.|先看样品，然后给定金。} = First I see the sample, then I pay the deposit.`,ex:[["先看样品，然后给定金。","xian kan yangpin , ranhou gei dingjin","First see the sample, then pay the deposit."]]},
+  {title:"wèntí = question AND problem",body:`<b>{wèntí|问题}</b> means both.<br><br>{<b>Méi wèntí!</b>|没问题！} = No problem!<br>{Wǒ yǒu yí ge <b>wèntí</b>.|我有一个问题。} = I have a question.<br><br>⚠️ "Méi wèntí" is easy to say. Still check the sample.`,ex:[["没问题！","mei wenti","No problem!"]]},
+  {title:"The three questions",body:`Learn these three and you can open any supplier talk:<br><br>1. {<b>Zhìliàng</b> hǎo ma?|质量好吗？} = Is the quality good?<br>2. {<b>Dìngjīn</b> shì duōshao?|定金是多少？} = How much is the deposit?<br>3. {Shénme shíhou <b>fāhuò</b>?|什么时候发货？} = When do you ship?`,ex:[["什么时候发货？","shenme shihou fahuo","When do you ship?"]]}
+ ],
+ sents:[["先吃饭，然后工作。","xian chi fan , ranhou gongzuo","First eat, then work.",0],["我先看样品，然后给定金。","wo xian kan yangpin , ranhou gei dingjin","First I see the sample, then I pay the deposit.",0],
+  ["没问题！","mei wenti","No problem!",1],["我有一个问题。","wo you yi2 ge wenti","I have a question.",1],["电池有问题吗？","dianchi you wenti ma","Is there a problem with the battery?",1],
+  ["质量好吗？","zhiliang hao ma","Is the quality good?",2],["定金是多少？","dingjin shi duoshao","How much is the deposit?",2],["你什么时候发货？","ni shenme shihou fahuo","When do you ship?",2],["这个价格最好。","zhege jiage zui hao","This price is the best.",2]],
+ mission:{title:"Tea means business",stake:"He starts by asking a 50% deposit. Bring it down without losing the friendship.",meter:["📝","Deposit",50,-4,5,"pct"],turns:[
+  {who:"boss",s:["请坐！喝茶吗？","qing zuo2 . he cha ma","Please sit! Tea?"],g:["好，谢谢！","hao , xiexie","Yes, thank you!"],go:"You drink slowly. He relaxes.",b:[[["不要！","bu2 yao","No!"],"The tea WAS the meeting."],[["茶多少钱？","cha duoshao qian","How much is the tea?"],"It's… free. It was a friendly tea. Was."]]},
+  {who:"boss",s:["你有问题吗？","ni you wenti ma","Do you have questions?"],g:["有。质量好吗？","you . zhiliang hao ma","Yes. Is the quality good?"],go:"The right first question.",b:[[["没有，我是问题。","meiyou , wo shi wenti","No, I am the problem."],"Honest. But worrying."],[["有。你有猫吗？","you . ni you mao ma","Yes. Do you have a cat?"],"He shows you 40 photos of his cat. You both forget the deal."]]},
+  {who:"boss",s:["质量没问题！","zhiliang mei wenti","The quality is no problem!"],h:"Protect your money.",g:["我先看样品，然后给定金。","wo xian kan yangpin , ranhou gei dingjin","First I see the sample, then I pay the deposit."],go:"He nods slowly. You've done this before.",b:[[["好！我现在给你一万块！","hao . wo xianzai gei ni yi2 wan kuai","OK! I'll give you 10,000 right now!"],"His accountant starts crying with joy."],[["质量在哪儿？","zhiliang zai nar","Where is the quality?"],"He looks under the table to help you find it."]]},
+  {who:"boss",s:["可以。你要几个？","keyi . ni yao ji ge","OK. How many do you want?"],h:"Start small: 5 first, 10 later.",g:["先买五个，然后再买十个。","xian mai wu ge , ranhou zai2 mai shi2 ge","First five, then ten more."],go:"Small now, more later. That's how trust is built.",b:[[["一千个！","yi4 qian2 ge","A thousand!"],"You have a garage, not a warehouse."],[["我要一个颜色。","wo yao yi2 ge yanse","I want one colour."],"One colour of nothing. Understood."]]},
+  {who:"boss",s:["好，没问题！","hao , mei wenti","OK, no problem!"],h:"One question is still missing.",g:["你什么时候发货？","ni shenme shihou fahuo","When do you ship?"],go:"He opens his calendar. A real calendar!",b:[[["好，再见！","hao , zaijian","OK, bye!"],"It will ship. One day. Probably."],[["昨天可以吗？","zuotian keyi ma","Is yesterday OK?"],"He'd need a different kind of machine for that."]]},
+  {who:"boss",s:["明天发货！","mingtian fahuo","We ship tomorrow!"],g:["太好了！请给我发微信。","tai hao le . qing gei wo fa weixin","Great! Please send me a WeChat message."],go:"Now it's in writing. Deal done, importer.",b:[[["我不懂，不懂，不懂。","wo bu dong , bu dong , bu dong","I don't understand, don't understand, don't understand."],"You did understand. You panicked."],[["我也发货！","wo ye fahuo","I ship too!"],"Ship what? Your suitcase?"]]}]}},
+
+{title:"Hotpot night",goal:"Order food, survive the spice, say how you feel, pay the bill.",
+ words:"haochi la e lei gaoxing maidan he2 yiqi",focus:"he2 yiqi la e",
+ open:{pic:"🍲🌶️",txt:"Lin and her brother take you to hotpot. Half of the pot is red and bubbling. Her brother puts something from the red side on your plate and says one sentence. He is lying.",line:["这个不辣！","zhege bu2 la","This isn't spicy!"]},
+ gram:[
+  {title:"hé = and (only between things)",body:`<b>{hé|和}</b> joins two <b>things or people</b>:<br><br>{māo <b>hé</b> gǒu|猫和狗} = cats and dogs<br>{Wǒ <b>hé</b> Lín|我和林} = Lin and I<br><br>⚠️ It never joins two sentences. For that, just use a comma.`,ex:[["我和林都饿了。","wo he2 lin dou e le","Lin and I are both hungry."]]},
+  {title:"yìqǐ = together (birlikdə)",body:`<b>{yìqǐ|一起}</b> stands before the verb:<br><br>{Wǒmen <b>yìqǐ</b> chī fàn!|我们一起吃饭！} = Let's eat <b>together</b>!<br>{Nǐ xiǎng <b>yìqǐ</b> qù ma?|你想一起去吗？} = Want to come along?`,ex:[["我们一起吃饭！","women yiqi chi fan","Let's eat together!"]]},
+  {title:"How I feel",body:`Feelings use <b>hěn</b>, like hǎo:<br>{Wǒ hěn <b>lèi</b>.|我很累。} = I'm tired.<br>{Wǒ hěn <b>gāoxìng</b>.|我很高兴。} = I'm happy.<br><br>With <b>le</b> it means "now I am":<br>{Wǒ <b>è le</b>!|我饿了！} = I've got hungry! (Acmışam!)<br><br>⚠️ <b>è</b> = hungry, <b>èr</b> = two. "Wǒ hěn èr" is slang for "I'm an idiot".`,ex:[["今天我很累，也很高兴。","jintian wo hen lei , ye hen gaoxing","Today I'm tired, and happy too."]]},
+  {title:"At the restaurant",body:`{Wǒ bú yào <b>là</b> de.|我不要辣的。} = I don't want a spicy one.<br>{Tài <b>hǎochī</b> le!|太好吃了！} = So delicious!<br>{Lǎobǎn, <b>mǎidān</b>!|老板，买单！} = Boss, the bill!`,ex:[["老板，买单！","laoban , maidan","Boss, the bill!"]]}
+ ],
+ sents:[["我喜欢猫和狗。","wo xihuan mao he2 gou","I like cats and dogs.",0],["我和林都饿了。","wo he2 lin dou e le","Lin and I are both hungry.",0],
+  ["我们一起吃饭！","women yiqi chi fan","Let's eat together!",1],["你想一起去吗？","ni xiang yiqi qu ma","Do you want to go together?",1],
+  ["今天我很累，也很高兴。","jintian wo hen lei , ye hen gaoxing","Today I'm tired, and happy too.",2],["你饿了吗？","ni e le ma","Are you hungry?",2],
+  ["太好吃了！","tai haochi le","So delicious!",3],["我不要辣的。","wo bu2 yao la de","I don't want a spicy one.",3],["老板，买单！","laoban , maidan","Boss, the bill!",3]],
+ mission:{title:"The red side",stake:"Dinner with Lin and her brother. Survive it with style.",meter:["🌶️","Lives",3,0,-1,"hearts"],turns:[
+  {who:"lin",s:["阿里，你饿吗？","ali , ni e ma","Ali, are you hungry?"],g:["我很饿！","wo hen e","I'm very hungry!"],go:"She orders for six people.",b:[[["我很二！","wo hen er","I'm very two!"],"You said \"I'm very two\" — slang for \"I'm an idiot\". Lin laughs for a full minute."],[["我很贵！","wo hen gui","I'm very expensive!"],"She looks at the menu. You're not on it."]]},
+  {who:"gege",s:["你吃这个！这个不辣！","ni chi zhege . zhege bu2 la","Eat this! It isn't spicy!"],h:"It's glowing red. He is smiling too much.",g:["好，你先吃！","hao , ni xian chi","OK, you eat first!"],go:"Checkmate. He eats it. His ears turn red.",b:[[["好，谢谢！","hao , xiexie","OK, thanks!"],"It WAS spicy. You can now hear colours."],[["我不喜欢你。","wo bu xihuan ni","I don't like you."],"Fair. But dinner just got quiet."]]},
+  {who:"waiter",s:["你要什么？","ni yao shenme","What would you like?"],g:["我不要辣的，谢谢。","wo bu2 yao la de , xiexie","Nothing spicy, thank you."],go:"A normal, calm, beautiful soup arrives.",b:[[["我要最辣的！","wo yao zui la de","I want the spiciest one!"],"The kitchen applauds. This is not a good sign."],[["我要你的猫。","wo yao ni de mao","I want your cat."],"The restaurant cat leaves the room."]]},
+  {who:"lin",s:["好吃吗？","haochi ma","Is it tasty?"],g:["太好吃了！","tai haochi le","So delicious!"],go:"Lin is proud. It's her mother's favourite place.",b:[[["太好看了！","tai haokan le","So good-looking!"],"You complimented the soup's looks."],[["没有。","meiyou","I don't have it."],"You… don't have tasty?"]]},
+  {who:"gege",s:["你今天累吗？","ni jintian lei ma","Are you tired today?"],g:["很累，也很高兴！","hen lei , ye hen gaoxing","Very tired, and very happy!"],go:"He raises his tea. You're friends now.",b:[[["我不工作。","wo bu gongzuo","I don't work."],"He believes you. He tells everyone."],[["不累，我是老师。","bu2 lei , wo shi laoshi","Not tired, I'm a teacher."],"All teachers in the room turn around. They're tired."]]},
+  {who:"waiter",s:["一共两百块。","yigong liang bai kuai","200 yuan in total."],h:"The classy move…",g:["我买单！","wo maidan","I'll get the bill!"],go:"The brother fights you for the bill, as tradition requires. You win.",b:[[["太贵了！便宜一点！","tai gui le . pianyi yidian","Too expensive! A bit cheaper!"],"You're haggling in a restaurant. The brother hides under the table."],[["林买单！","lin maidan","Lin's paying!"],"Lin slowly raises one eyebrow."]]}]}},
+
+{title:"Flying home",goal:"Get to the airport, say goodbye well, and look back at Week 3.",
+ words:"hui2 jichang feiji xiaci",focus:"hui2 xiaci zai2 xian",
+ open:{pic:"⏰✈️",txt:"6:10 in the morning. Your flight is at 8:30. The taxi is late, the factory is calling, and Lin is standing outside with a box in her hands.",line:["你几点的飞机？","ni ji dian de feiji","What time is your flight?"]},
+ gram:[
+  {title:"huí = go back",body:`<b>{huí|回}</b> = return to a place where you belong:<br><br>{Wǒ <b>huí</b> jiā.|我回家。} = I'm going home. (Evə qayıdıram)<br>{Wǒ zuò fēijī <b>huí</b> Bākù.|我坐飞机回巴库。} = I'm flying back to Baku.<br><br>First visit = qù. Going back = huí.`,ex:[["我明天回家。","wo mingtian hui2 jia","I'm going home tomorrow."]]},
+  {title:"xiǎng + someone = miss",body:`You know xiǎng = would like. Put a <b>person</b> (or a cat) after it and it means <b>miss</b>:<br><br>{Wǒ hěn <b>xiǎng</b> wǒ de māo.|我很想我的猫。} = I miss my cats. (Pişiklərim üçün darıxıram)`,ex:[["我很想我的猫。","wo hen xiang wo de mao","I really miss my cat."]]},
+  {title:"xià cì = next time",body:`<b>{xià cì|下次}</b> goes at the start:<br><br>{<b>Xià cì</b> wǒmen yìqǐ qù!|下次我们一起去！} = <b>Next time</b> let's go together!<br>{Xià cì zài lái!|下次再来！} = Come again! Every shop says it when you leave.`,ex:[["下次再来！","xiaci zai2 lai","Come again next time!"]]},
+  {title:"Week 3 recap 🎉",body:`<b>zuò + vehicle</b> — {zuò chūzūchē qù|坐出租车去}<br><b>dào le!</b> — I'm here!<br><b>bù dǒng · zài shuō yí cì · màn yìdiǎn</b> — your survival kit<br><b>zěnme + verb</b> — how to …?<br><b>bǎi 100 · qiān 1,000 · wàn 10,000</b><br><b>verb + yíxià</b> — {shì yíxià|试一下}<br><b>xiān … ránhòu …</b> — əvvəl … sonra …<br><b>méi wèntí</b> — no problem<br><b>hé · yìqǐ</b> — and · together<br><b>huí jiā · xià cì</b> — go home · next time<br><br>You can now land, ride, bargain, eat and make a deal. In Chinese.`,ex:[]}
+ ],
+ sents:[["我明天回家。","wo mingtian hui2 jia","I'm going home tomorrow.",0],["我坐飞机回巴库。","wo zuo2 feiji hui2 baku","I'm flying back to Baku.",0],
+  ["我很想我的猫。","wo hen xiang wo de mao","I really miss my cat.",1],
+  ["下次我们一起去！","xiaci women yiqi qu","Next time let's go together!",2],["下次再来！","xiaci zai2 lai","Come again next time!",2],["我们怎么去机场？","women zenme qu jichang","How do we get to the airport?",2]],
+ mission:{title:"Don't miss the plane",stake:"8:30 is your flight. Every wrong word costs time.",meter:["⏱️","Minutes left",40,-3,-9,"min"],turns:[
+  {who:"driver",s:["你好！你去哪儿？","ni hao . ni qu nar","Hello! Where are you going?"],g:["机场！快一点！","jichang . kuai2 yidian","The airport! Quickly!"],go:"The tyres scream.",b:[[["机场，慢一点。","jichang , man yidian","The airport, slowly."],"He opens the window to enjoy the morning."],[["我去吃饭。","wo qu chi fan","I'm going to eat."],"He takes you to his cousin's noodle shop."]]},
+  {who:"driver",s:["你几点的飞机？","ni ji dian de feiji","What time is your flight?"],g:["八点半。","ba dian ban","Half past eight."],go:"He looks at the clock and says something your teacher never taught you.",b:[[["八十块。","ba shi2 kuai","80 yuan."],"A price? He agrees. You still have no time."],[["飞机很大。","feiji hen da","The plane is big."],"True. It's also leaving."]]},
+  {who:"lin",s:["阿里，等一下！","ali , deng yixia","Ali, wait a moment!"],h:"She runs after the taxi and gives you a box.",g:["谢谢！这是什么？","xiexie . zhe shi shenme","Thank you! What is this?"],go:"A small black toy cat. It looks exactly like the hotel cat.",b:[[["太贵了！","tai gui le","Too expensive!"],"It's a present, Ali."],[["我不要。","wo bu2 yao","I don't want it."],"Lin looks at the box. The box looks sad."]]},
+  {who:"boss",s:["阿里，我们今天发货！","ali , women jintian fahuo","Ali, we're shipping today!"],g:["太好了！电池没问题吗？","tai hao le . dianchi mei wenti ma","Great! No problems with the batteries?"],go:"Even in a speeding taxi, you check the batteries. Respect.",b:[[["我不懂你。","wo bu dong ni","I don't understand you."],"The best news of the week, and you hung up."],[["发货？我在回家。","fahuo ? wo zai hui2 jia","Shipping? I'm going home."],"Shipping YOU? He gets confused about the address."]]},
+  {who:"lin",s:["你什么时候再来？","ni shenme shihou zai2 lai","When are you coming again?"],h:"Say something she'll remember.",g:["下次我们一起骑电动车！","xiaci women yiqi qi2 ddc","Next time let's ride e-bikes together!"],go:"She promises. She'll win, too.",b:[[["昨天。","zuotian","Yesterday."],"Time travel is not in Week 3."],[["我不来。","wo bu lai","I'm not coming."],"Ouch. Even the driver looks at you in the mirror."]]},
+  {who:"clerk",s:["你的飞机在那里！","ni de feiji zai nali","Your plane is over there!"],g:["谢谢！再见，中国！","xiexie . zaijian , zhongguo","Thank you! Goodbye, China!"],go:"The door closes behind you. You did the whole trip in Chinese.",b:[[["我想坐出租车。","wo xiang zuo2 chuzuche","I'd like to take a taxi."],"To Baku? That's 6,000 kilometres."],[["飞机很贵吗？","feiji hen gui ma","Is the plane expensive?"],"You want to buy the plane?"]]}]}}
+);
+
+/* ================== WEEK 3 CHAPTERS ================== */
+const W3_CH=[
+{title:"The wrong hotel",cover:"🏨",cliff:"In the morning, somebody is waiting at Ali's door…",pages:[
+ {pic:"🌃",lines:[["","现在十点半。","xianzai shi2 dian ban","It's half past ten."],["","阿里到义乌了！","ali dao yiwu le","Ali has arrived in Yiwu!"],["ali","出租车！出租车！","chuzuche , chuzuche","Taxi! Taxi!"]]},
+ {pic:"🚕",lines:[["driver","你好！你去哪儿？","ni hao . ni qu nar","Hello! Where are you going?"],["ali","我去大酒店。","wo qu da jiudian","I'm going to the big hotel."],["driver","什么大酒店？这里有十个大酒店！","shenme da jiudian ? zheli you shi2 ge da jiudian","Which big hotel? There are ten big hotels here!"],["ali","我不知道！最便宜的！","wo bu zhidao . zui pianyi de","I don't know! The cheapest one!"]]},
+ {pic:"🏨",lines:[["driver","到了！在这里。","dao le . zai zheli","We're here! This is it."],["ali","谢谢！多少钱？","xiexie . duoshao qian","Thanks! How much?"],["driver","三十块。","san shi2 kuai","30 yuan."]]},
+ {pic:"🛎️",lines:[["ali","你好！我叫阿里。","ni hao . wo jiao ali","Hello! My name is Ali."],["clerk","阿里？这里没有阿里。","ali ? zheli meiyou ali","Ali? There's no Ali here."],["ali","没有？！","meiyou","No?!"],["clerk","这不是你的酒店。你的酒店在那里！","zhe bu2 shi ni de jiudian . ni de jiudian zai nali","This isn't your hotel. Your hotel is over there!"]]},
+ {pic:"🐈‍⬛",lines:[["","那里有一个小酒店。","nali you yi2 ge xiao jiudian","There's a small hotel over there."],["","酒店很小，也很便宜。","jiudian hen xiao , ye hen pianyi","The hotel is small, and cheap too."],["cat","喵！","miao","Meow!"],["ali","你好！你也在这里工作吗？","ni hao . ni ye zai zheli gongzuo ma","Hello! Do you work here too?"],["cat","喵。","miao","Meow."]]}],
+ q:[["Why does Ali go to the wrong hotel?",["There are ten big hotels","The driver doesn't like him"]],["What is Ali's real hotel like?",["Small and cheap","Big and expensive"]],["Who welcomes him there?",["A cat","Lin","Nobody"]]]},
+{title:"The cat with no name",cover:"🐈‍⬛",cliff:"Lin's brother owns something black, silent and very fast. And the cat wants to come too.",pages:[
+ {pic:"🌅",lines:[["","现在八点。猫来了！","xianzai ba dian . mao lai le","It's eight o'clock. The cat has come!"],["cat","喵！喵！","miao , miao","Meow! Meow!"],["ali","你想吃饭吗？","ni xiang chi fan ma","Do you want to eat?"],["","猫看阿里，阿里看猫。","mao kan ali , ali kan mao","The cat looks at Ali, Ali looks at the cat."]]},
+ {pic:"🛎️",lines:[["clerk","你好！你吃饭了吗？","ni hao . ni chi fan le ma","Hello! Have you eaten?"],["ali","对不起，我不懂。请再说一次。","duibuqi , wo bu dong . qing zai2 shuo yici","Sorry, I don't understand. Please say it again."],["clerk","没关系！我说慢一点。你吃饭了吗？","meiguanxi . wo shuo man yidian . ni chi fan le ma","No worries! I'll speak slower. Have you eaten?"],["ali","懂了！没有！","dong le . meiyou","Got it! Not yet!"]]},
+ {pic:"🏷️",lines:[["ali","这个猫叫什么名字？","zhege mao jiao shenme mingzi","What's this cat's name?"],["clerk","我不知道。","wo bu zhidao","I don't know."],["ali","你很大，你也不工作……","ni hen da , ni ye bu gongzuo","You're big, and you don't work either…"],["ali","我叫你“老板”！","wo jiao ni laoban","I'll call you \"Boss\"!"],["cat","喵。","miao","Meow."]]},
+ {pic:"📱",lines:[["lin","阿里！你到了吗？","ali . ni dao le ma","Ali! Have you arrived?"],["ali","到了！我在酒店，猫也在这里。","dao le . wo zai jiudian , mao ye zai zheli","I have! I'm at the hotel, and the cat is here too."],["lin","什么猫？","shenme mao","What cat?"],["ali","我的老板！","wo de laoban","My boss!"]]},
+ {pic:"🛵",lines:[["ali","我们怎么去工厂？","women zenme qu gongchang","How do we get to the factory?"],["ali","坐出租车去吗？","zuo2 chuzuche qu ma","By taxi?"],["lin","不！你看那里！","bu . ni kan nali","No! Look over there!"],["ali","那是你的吗？！","na shi ni de ma","Is that yours?!"],["lin","是我哥哥的。请坐！","shi wo gege de . qing zuo2","It's my brother's. Have a seat!"]]}],
+ q:[["What does Ali call the cat?",["Boss","Taxi","Little tea"]],["What does Ali say when he doesn't understand?",["Please say it again","No problem"]],["Whose vehicle is it?",["Lin's brother's","Lin's","The hotel's"]]]},
+{title:"Booth 4017",cover:"🧮",cliff:"The market is six kilometres from the hotel. How did the cat get there?",pages:[
+ {pic:"🏬",lines:[["","义乌很大！","yiwu hen da","Yiwu is big!"],["lin","这里有一万个老板！","zheli you yi2 wan ge laoban","There are ten thousand bosses here!"],["ali","一万？！","yi2 wan","Ten thousand?!"],["lin","对！都想卖给你！","dui . dou xiang maii gei ni","Yes! And all of them want to sell to you!"]]},
+ {pic:"🏷️",lines:[["seller","你好！你要什么？","ni hao . ni yao shenme","Hello! What do you want?"],["ali","这个多少钱？","zhege duoshao qian","How much is this one?"],["seller","一百零五块。","yi4 bai ling wu kuai","105 yuan."],["ali","好……","hao","OK…"],["lin","阿里！慢一点！","ali . man yidian","Ali! Slow down!"]]},
+ {pic:"🧮",lines:[["lin","我们要一百个，一共多少钱？","women yao yi4 bai ge , yigong duoshao qian","We want a hundred. How much in total?"],["seller","一百个？一共九千块。","yi4 bai ge ? yigong jiu qian2 kuai","A hundred? 9,000 yuan in total."],["ali","九千块！太贵了！","jiu qian2 kuai . tai gui le","9,000 yuan! Too expensive!"],["lin","七千！","qi qian2","7,000!"],["seller","八千！","ba qian2","8,000!"]]},
+ {pic:"🤝",lines:[["lin","七千五百，可以吗？","qi qian2 wu bai , keyi ma","7,500, OK?"],["seller","可以，可以……","keyi , keyi","OK, OK…"],["seller","她是你的老师吗？","ta2 shi ni de laoshi ma","Is she your teacher?"],["ali","不是，她是我的朋友！","bu2 shi , ta2 shi wo de pengyou","No, she's my friend!"],["lin","我爸爸是老板，我妈妈是老师！","wo baba shi laoban , wo mama shi laoshi","My dad is a boss and my mom is a teacher!"]]},
+ {pic:"🐈‍⬛",lines:[["cat","喵！","miao","Meow!"],["ali","老板？！你怎么来这里？","laoban ? ni zenme lai zheli","Boss?! How did you get here?"],["seller","我？我在这里工作。","wo ? wo zai zheli gongzuo","Me? I work here."],["ali","不是你！那个老板！","bu2 shi ni . nage laoban","Not you! That boss!"],["","一百个老板都看阿里。","yi4 bai ge laoban dou kan ali","A hundred bosses all look at Ali."]]}],
+ q:[["What was the first total price?",["9,000","7,500","1,050"]],["What price did Lin get?",["7,500","8,000","9,000"]],["Why did all the bosses look at Ali?",["He called the cat \"Boss\"","He bought everything"]]]},
+{title:"The black e-bike",cover:"🛵",cliff:"So the cat belongs to the e-bike man. Then why does it sleep in Ali's hotel?",pages:[
+ {pic:"🛵",lines:[["","这里都是电动车。","zheli dou shi ddc","It's all e-bikes here."],["","黑色的，白色的，大的，小的。","heise de , baise de , da de , xiao de","Black ones, white ones, big ones, small ones."],["ali","林！你看那个黑色的！","lin . ni kan nage heise de","Lin! Look at that black one!"],["lin","慢一点，老板在看你。","man yidian , laoban zai kan ni","Slow down, the boss is watching you."]]},
+ {pic:"😐",lines:[["boss","你好！你喜欢这个吗？","ni hao . ni xihuan zhege ma","Hello! Do you like this one?"],["ali","一点。","yidian","A little."],["","阿里很喜欢，最喜欢！","ali hen xihuan , zui xihuan","Ali likes it a lot. He likes it the most!"],["lin","他不懂电动车。","ta bu dong ddc","He doesn't understand e-bikes."],["ali","我懂！","wo dong","I do!"]]},
+ {pic:"💨",lines:[["boss","你想试一下吗？","ni xiang shi3 yixia ma","Would you like to try it?"],["ali","可以吗？太好了！","keyi ma ? tai hao le","Can I? Great!"],["","阿里骑黑色的电动车。","ali qi2 heise de ddc","Ali rides the black e-bike."],["lin","慢一点！","man yidian","Slow down!"],["ali","太快了！我喜欢！","tai kuai2 le . wo xihuan","So fast! I love it!"]]},
+ {pic:"🔋",lines:[["ali","电池大吗？","dianchi da ma","Is the battery big?"],["boss","很大，也是新的。","hen da , ye shi xin de","Very big, and new too."],["ali","多少钱？","duoshao qian","How much?"],["boss","黑色的三千两百块。","heise de san qian2 liang bai kuai","The black one is 3,200 yuan."],["boss","白色的比黑色的便宜，两千八百块。","baise de bi heise de pianyi , liang qian2 ba bai kuai","The white one is cheaper than the black one: 2,800."]]},
+ {pic:"🐈‍⬛",lines:[["lin","阿里，你看！","ali , ni kan","Ali, look!"],["cat","喵！","miao","Meow!"],["ali","老板！你也想骑电动车吗？","laoban . ni ye xiang qi2 ddc ma","Boss! Do you want to ride an e-bike too?"],["boss","我？我不想，我有十个。","wo ? wo bu xiang , wo you shi2 ge","Me? No, I have ten."],["ali","不是你，是猫！","bu2 shi ni , shi mao","Not you, the cat!"],["boss","那是我的猫！","na shi wo de mao","That's my cat!"]]}],
+ q:[["How much does Ali show that he likes it?",["He says \"a little\"","He says \"I love it\" to the boss"]],["Which one is cheaper?",["The white one","The black one"]],["Whose cat is it?",["The e-bike boss's","The hotel's","Lin's"]]]},
+{title:"A cat called No Problem",cover:"🍵",cliff:"The battery is small. The boss turns white. The cat leaves the room.",pages:[
+ {pic:"🍵",lines:[["boss","请坐！喝茶！","qing zuo2 . he cha","Please sit! Have some tea!"],["ali","谢谢！这个茶很好。","xiexie . zhege cha hen hao","Thank you! This tea is very good."],["boss","对！我的茶比我的电动车好！","dui . wo de cha bi wo de ddc hao","Yes! My tea is better than my e-bikes!"],["lin","什么？","shenme","What?"]]},
+ {pic:"🐈‍⬛",lines:[["ali","老板，我有一个问题。","laoban , wo you yi2 ge wenti","Boss, I have a question."],["boss","什么问题？","shenme wenti","What question?"],["ali","你的猫叫什么名字？","ni de mao jiao shenme mingzi","What's your cat's name?"],["boss","他叫“没问题”！","ta jiao mei wenti","His name is \"No Problem\"!"],["cat","喵！","miao","Meow!"]]},
+ {pic:"🏅",lines:[["lin","老板，质量好吗？","laoban , zhiliang hao ma","Boss, is the quality good?"],["boss","没问题！","mei wenti","No problem!"],["","猫来了。","mao lai le","The cat comes."],["boss","不是你！是质量！","bu2 shi ni . shi zhiliang","Not you! The quality!"]]},
+ {pic:"💰",lines:[["ali","我想先买五个，价格呢？","wo xiang xian mai wu ge , jiage ne","I'd like to buy five first. What about the price?"],["boss","一个两千九百块。","yi2 ge liang qian2 jiu bai kuai","2,900 yuan each."],["lin","两千六百！","liang qian2 liu bai","2,600!"],["boss","两千七百，可以吗？","liang qian2 qi bai , keyi ma","2,700, OK?"],["ali","没问题！","mei wenti","No problem!"],["","猫再来一次。","mao zai2 lai yici","The cat comes one more time."]]},
+ {pic:"🔋",lines:[["boss","先给定金，然后发货。","xian gei dingjin , ranhou fahuo","First the deposit, then we ship."],["lin","阿里，先看一下电池。","ali , xian kan yixia dianchi","Ali, take a look at the battery first."],["","阿里看电池。电池很小！","ali kan dianchi . dianchi hen xiao","Ali looks at the battery. The battery is small!"],["ali","老板！这不是大电池！","laoban . zhe bu2 shi da dianchi","Boss! This isn't the big battery!"]]}],
+ q:[["What is the cat's real name?",["No Problem","Boss","Quality"]],["Why does the cat keep coming?",["People keep saying its name","It wants tea"]],["What was wrong with the e-bike?",["The battery was small","The colour was wrong","It was slow"]]]},
+{title:"Hotpot and the truth",cover:"🍲",cliff:"One last night in China. Ali packs his bag. The bag says: miāo.",pages:[
+ {pic:"🙇",lines:[["boss","对不起，对不起！我不知道！","duibuqi , duibuqi . wo bu zhidao","Sorry, sorry! I didn't know!"],["boss","我给你大电池，没问题！","wo gei ni da dianchi , mei wenti","I'll give you the big battery, no problem!"],["","猫来了。","mao lai le","The cat comes."],["boss","我们一起吃饭，我买单！","women yiqi chi fan , wo maidan","Let's eat together, it's on me!"],["lin","好！我饿了！","hao . wo e le","Good! I'm hungry!"]]},
+ {pic:"🌶️",lines:[["boss","阿里，吃这个！这个不辣！","ali , chi zhege . zhege bu2 la","Ali, eat this! This isn't spicy!"],["ali","好，谢谢。","hao , xiexie","OK, thank you."],["","阿里吃了一点。","ali chi le yidian","Ali ate a little."],["ali","水！水！给我水！","shui , shui , gei wo shui","Water! Water! Give me water!"],["lin","辣吗？","la ma","Spicy?"]]},
+ {pic:"😋",lines:[["ali","很辣，也很好吃！","hen la , ye hen haochi","Very spicy, and very delicious!"],["boss","你是我的好朋友！","ni shi wo de hao pengyou","You're my good friend!"],["boss","我给你最好的价格。","wo gei ni zui hao de jiage","I'll give you the best price."],["lin","多少？","duoshao","How much?"],["boss","两千五百块，大电池！","liang qian2 wu bai kuai , da dianchi","2,500 yuan, with the big battery!"]]},
+ {pic:"🥂",lines:[["ali","太好了！我和林都很高兴！","tai hao le . wo he2 lin dou hen gaoxing","Great! Lin and I are both happy!"],["lin","我没说！","wo mei shuo","I didn't say that!"],["lin","……对，我很高兴。","dui , wo hen gaoxing","…Yes, I'm happy."],["","今天阿里很累，也很高兴。","jintian ali hen lei , ye hen gaoxing","Today Ali is tired, and happy too."]]},
+ {pic:"🏨",lines:[["ali","老板，我有一个问题。","laoban , wo you yi2 ge wenti","Boss, I have a question."],["ali","你的猫怎么去我的酒店？","ni de mao zenme qu wo de jiudian","How does your cat get to my hotel?"],["boss","那个酒店是我妈妈的！","nage jiudian shi wo mama de","That hotel is my mom's!"],["ali","懂了！","dong le","Got it!"],["boss","妈妈的饭最好吃，猫也知道。","mama de fan zui haochi , mao ye zhidao","Mom's food is the most delicious. The cat knows it too."]]}],
+ q:[["Was the food spicy?",["Yes, very","No"]],["What is the final price?",["2,500","2,700","3,200"]],["Why does the cat go to the hotel?",["The boss's mom cooks there","It works there","It likes Ali's bag"]]]},
+{title:"Going home",cover:"✈️",cliff:"Five e-bikes are on their way to Baku. Now somebody has to sell them… (Week 4)",pages:[
+ {pic:"⏰",lines:[["lin","阿里，你几点的飞机？","ali , ni ji dian de feiji","Ali, what time is your flight?"],["ali","十点半。","shi2 dian ban","Half past ten."],["lin","现在九点！","xianzai jiu dian","It's nine now!"],["ali","快！快！去机场！","kuai2 , kuai2 , qu jichang","Quick! Quick! To the airport!"]]},
+ {pic:"🚕",lines:[["","阿里和林坐出租车去机场。","ali he2 lin zuo2 chuzuche qu jichang","Ali and Lin take a taxi to the airport."],["driver","慢一点吗？","man yidian ma","A bit slower?"],["ali","不！快一点！","bu . kuai2 yidian","No! Faster!"],["cat","喵！","miao","Meow!"],["ali","没问题？！你怎么在这里？","mei wenti ? ni zenme zai zheli","No Problem?! Why are you here?"]]},
+ {pic:"🧳",lines:[["lin","猫也想去巴库！","mao ye xiang qu baku","The cat wants to go to Baku too!"],["ali","不可以！你的老板想你！","bu keyi . ni de laoban xiang ni","You can't! Your boss misses you!"],["cat","喵……","miao","Meow…"],["ali","下次我再来看你。","xiaci wo zai2 lai kan ni","Next time I'll come to see you again."],["lin","我和猫一起回家。","wo he2 mao yiqi hui2 jia","The cat and I will go home together."]]},
+ {pic:"📱",lines:[["boss","阿里，我发货了！","ali , wo fahuo le","Ali, I've shipped the goods!"],["ali","都是大电池吗？","dou shi da dianchi ma","Are they all big batteries?"],["boss","都是！没问题！","dou shi . mei wenti","All of them! No problem!"],["cat","喵！","miao","Meow!"],["boss","下次来，我们一起喝茶！","xiaci lai , women yiqi he cha","Next time you come, let's drink tea together!"]]},
+ {pic:"🏠",lines:[["","阿里回家了。","ali hui2 jia le","Ali is back home."],["ali","妈妈，我到了！","mama , wo dao le","Mom, I'm here!"],["mama","你累吗？饿吗？","ni lei ma ? e ma","Are you tired? Hungry?"],["mama","你买什么了？","ni mai shenme le","What did you buy?"],["ali","电动车。","ddc","E-bikes."],["mama","一个？","yi2 ge","One?"],["ali","……五个。","wu ge","…Five."],["mama","五个？！","wu ge","Five?!"]]}],
+ q:[["What time is it when they leave?",["Nine o'clock","Half past ten","Eight o'clock"]],["Who goes back with the cat?",["Lin","Ali","The driver"]],["How many e-bikes did Ali buy?",["Five","One","Ten"]]]}
+];
+const W3_ST=[
+{id:"s7",title:"Fox and Bear buy an e-bike",cover:"🦊",after:19,pages:[
+ {pic:"🦊🐻",lines:[["","狐狸和熊是好朋友。","huli he2 xiong shi hao pengyou","Fox and Bear are good friends."],["","狐狸很小，熊很大。","huli hen xiao , xiong hen da","Fox is small, Bear is big."],["xiong","我饿了。","wo e le","I'm hungry."],["huli","你什么时候不饿？","ni shenme shihou bu2 e","When are you NOT hungry?"]]},
+ {pic:"💡",lines:[["huli","熊，我们买一个电动车！","xiong , women mai yi2 ge ddc","Bear, let's buy an e-bike!"],["xiong","电动车好吃吗？","ddc haochi ma","Are e-bikes tasty?"],["huli","不好吃！电动车很快！","bu haochi . ddc hen kuai2","Not tasty! E-bikes are fast!"],["xiong","好，我们先吃饭，然后买。","hao , women xian chi fan , ranhou mai","OK, first we eat, then we buy."]]},
+ {pic:"🏪",lines:[["boss","你好！你要什么颜色？","ni hao . ni yao shenme yanse","Hello! What colour do you want?"],["huli","我要白色的。","wo yao baise de","I want a white one."],["xiong","我要好吃的。","wo yao haochi de","I want a tasty one."],["boss","……先试一下！","xian shi3 yixia","…Try it first!"]]},
+ {pic:"🛵",lines:[["","狐狸骑，熊坐。","huli qi2 , xiong zuo2","Fox rides, Bear sits."],["huli","太慢了！电池有问题！","tai man le . dianchi you wenti","Too slow! There's a problem with the battery!"],["boss","电池没问题。熊有问题。","dianchi mei wenti . xiong you wenti","The battery is fine. The bear is the problem."],["xiong","对不起，我太大了。","duibuqi , wo tai da le","Sorry, I'm too big."]]},
+ {pic:"🎉",lines:[["huli","没关系！我们买大的！","meiguanxi . women mai da de","No worries! We'll buy a big one!"],["","现在电动车很大，很快。","xianzai ddc hen da , hen kuai2","Now the e-bike is big and fast."],["huli","我们去哪儿？","women qu nar","Where shall we go?"],["xiong","去吃饭！","qu chi fan","To eat!"]]}],
+ q:[["What does Bear want most?",["Food","A white e-bike","To go home"]],["Why was the first e-bike slow?",["Bear is too big","The battery was broken"]],["What do they buy in the end?",["A big e-bike","Nothing","Two small ones"]]]},
+{id:"s8",title:"The boss who says miāo",cover:"😼",after:20,pages:[
+ {pic:"🏢",lines:[["","这里有一个公司。","zheli you yi2 ge gongsi","There's a company here."],["","公司的老板是猫。","gongsi de laoban shi mao","The boss of the company is a cat."],["","他卖茶。他的茶很贵。","ta maii cha . ta de cha hen gui","He sells tea. His tea is very expensive."],["cat","喵。","miao","Meow."]]},
+ {pic:"🏷️",lines:[["ali","老板，这个多少钱？","laoban , zhege duoshao qian","Boss, how much is this?"],["cat","喵。","miao","Meow."],["ali","一百块？太贵了！","yi4 bai kuai ? tai gui le","100 yuan? Too expensive!"],["cat","喵！","miao","Meow!"]]},
+ {pic:"🤝",lines:[["ali","八十块，可以吗？","ba shi2 kuai , keyi ma","80 yuan, OK?"],["","老板不说。他看阿里。","laoban bu shuo . ta kan ali","The boss doesn't speak. He looks at Ali."],["ali","九十块？","jiu shi2 kuai","90 yuan?"],["","老板看阿里。","laoban kan ali","The boss looks at Ali."],["ali","好，好，一百块！","hao , hao , yi4 bai kuai","OK, OK, 100 yuan!"]]},
+ {pic:"❓",lines:[["ali","老板，质量好吗？","laoban , zhiliang hao ma","Boss, is the quality good?"],["cat","喵。","miao","Meow."],["ali","什么时候发货？","shenme shihou fahuo","When do you ship?"],["","老板回家了。","laoban hui2 jia le","The boss has gone home."],["ali","老板？老板？","laoban ? laoban","Boss? Boss?"]]},
+ {pic:"😹",lines:[["lin","阿里，你买茶了吗？","ali , ni mai cha le ma","Ali, did you buy the tea?"],["ali","买了，一百块。","mai le , yi4 bai kuai","I did, 100 yuan."],["lin","太贵了！老板说什么？","tai gui le . laoban shuo shenme","Too expensive! What did the boss say?"],["ali","他说：“喵。”","ta shuo miao","He said: \"Meow.\""],["lin","他是最好的老板。","ta shi zui hao de laoban","He's the best boss."]]}],
+ q:[["What does the boss sell?",["Tea","E-bikes","Cats"]],["How does he win the bargaining?",["He says nothing","He shouts"]],["How much does Ali pay?",["100 yuan","80 yuan","90 yuan"]]]}
+];
+Object.assign(WHO,{driver:"Driver",clerk:"Receptionist",seller:"Seller",waiter:"Waiter",mama:"Mom",huli:"Fox 🦊",xiong:"Bear 🐻"});
+const FACE={driver:"🧑‍✈️",clerk:"💁‍♀️",seller:"👩‍💼",boss:"👨‍💼",lin:"👩",gege:"👨",waiter:"🧑‍🍳"};
+/* numbers → words: 2500 → liǎng qiān wǔ bǎi */
+const DG=["ling","yi","er","san","si","wu","liu","qi","ba","jiu"];
+function numTok(n){
+  const out=[];const under=(m,lead)=>{ /* m < 10000 */
+    let zero=false,started=lead;
+    [[1000,"qian2"],[100,"bai"],[10,"shi2"]].forEach(([v,u])=>{const q=Math.floor(m/v);m%=v;
+      if(q){if(zero){out.push("ling");zero=false;}
+        if(v===10&&q===1&&!started)out.push("shi2");
+        else{out.push(v===10?(q===1?"yi":DG[q]):q===1?"yi4":q===2?"liang":DG[q]);out.push(u);}
+        started=true;}
+      else if(started&&m)zero=true;});
+    if(m){if(zero)out.push("ling");out.push(DG[m]);}
+  };
+  const w=Math.floor(n/10000);n%=10000;
+  if(w){if(w===1)out.push("yi2");else if(w===2)out.push("liang");else under(w,false);out.push("wan");
+    if(n)under(n,true);}
+  else if(n===0)out.push("ling");else under(n,false);
+  return out;
+}
+function withPrice(a,n){if(!a[0].includes("{P}"))return a;const t=numTok(n);
+  return[a[0].replace("{P}",t.map(k=>L[k][0]).join("")),a[1].replace("{P}",t.join(" ")),a[2].replace("{p}",n.toLocaleString("en-US"))];}
+/* a mission's perfect run doubles as that day's film/dialogue */
+RAW.forEach(r=>{if(!r.mission||r.dlg)return;let v=r.mission.meter[2];r.dlg=[];
+  r.mission.turns.forEach(t=>{r.dlg.push([t.who].concat(withPrice(t.s,v)));r.dlg.push(["ali"].concat(t.g));v+=r.mission.meter[3];});});
+/* ================== SENTENCE BANK — old words in new situations ================== */
+const BANK=[
+ ["我听你说。","wo ting ni shuo","I'm listening to you."],["你听！猫在说什么？","ni ting . mao zai shuo shenme","Listen! What is the cat saying?"],["妈妈，听我说！","mama , ting wo shuo","Mom, listen to me!"],
+ ["我想听你说中文。","wo xiang ting ni shuo zhongwen","I'd like to hear you speak Chinese."],["他不听老师说。","ta bu ting laoshi shuo","He doesn't listen to the teacher."],["我喝茶，听中文。","wo he cha , ting zhongwen","I drink tea and listen to Chinese."],["再听一次！","zai2 ting yici","Listen one more time!"],
+ ["今天我买单，下次你买单。","jintian wo maidan , xiaci ni maidan","Today I pay, next time you pay."],["妈妈先买单，然后回家。","mama xian maidan , ranhou hui2 jia","Mom pays the bill first, then goes home."],["猫不买单。","mao bu maidan","Cats don't pay the bill."],
+ ["我们都想买单！","women dou xiang maidan","We all want to pay the bill!"],["你买单吗？太好了！","ni maidan ma ? tai hao le","Are you paying? Great!"],
+ ["我有四个猫朋友。","wo you si ge mao pengyou","I have four cat friends."],["现在四点，猫饿了。","xianzai si dian , mao e le","It's four o'clock, the cats are hungry."],["四个电池，一共四百块。","si ge dianchi , yigong si bai kuai","Four batteries, 400 yuan in total."],["给我四个样品。","gei wo si ge yangpin","Give me four samples."],["四块钱的茶很好！","si kuai qian de cha hen hao","The four-yuan tea is good!"],
+ ["你在做什么？","ni zai zuo shenme","What are you doing?"],["妈妈做的饭最好吃。","mama zuo de fan zui haochi","The food mom makes is the tastiest."],["我不会做饭。","wo bu2 hui zuo fan","I can't cook."],["这个工厂做什么？","zhege gongchang zuo shenme","What does this factory make?"],["我想做老板。","wo xiang zuo laoban","I'd like to be a boss."],["我们一起做！","women yiqi zuo","Let's do it together!"],
+ ["我二十二点回家。","wo er shi2 er dian hui2 jia","I go home at 22:00."],["样品二十块，不贵。","yangpin er shi2 kuai , bu2 gui","The sample is 20 yuan, not expensive."],["老师有二十个学生。","laoshi you er shi2 ge xuesheng","The teacher has twenty students."],["现在十二点，吃饭！","xianzai shi2 er dian , chi fan","It's twelve, time to eat!"],
+ ["我六点去看猫。","wo liu dian qu kan mao","I go to see the cats at six."],["六个茶，一共六十块。","liu ge cha , yigong liu shi2 kuai","Six teas, 60 yuan in total."],["六百块太贵，五百可以吗？","liu bai kuai tai gui , wu bai keyi ma","600 is too expensive. Is 500 OK?"],["她有六个朋友在义乌。","ta2 you liu ge pengyou zai yiwu","She has six friends in Yiwu."],
+ ["猫想喝水。","mao xiang he shui","The cat wants to drink water."],["请给我水，谢谢。","qing gei wo shui , xiexie","Water, please. Thank you."],["太辣了，我要水！","tai la le , wo yao shui","Too spicy, I want water!"],["水比茶便宜。","shui bi cha pianyi","Water is cheaper than tea."],["这个水多少钱？","zhege shui duoshao qian","How much is this water?"],
+ ["没关系，明天再来。","meiguanxi , mingtian zai2 lai","No worries, come again tomorrow."],["没关系，我会等你。","meiguanxi , wo hui deng ni","It's OK, I'll wait for you."],["你不懂？没关系，再看一次。","ni bu dong ? meiguanxi , zai2 kan yici","Don't understand? No worries, look once more."],["对不起！没关系！","duibuqi , meiguanxi","Sorry! No worries!"],["慢一点，没关系。","man yidian , meiguanxi","Go slow, it's fine."],
+ ["一千零一块！","yi4 qian2 ling yi kuai","1,001 yuan!"],["样品零块？太好了！","yangpin ling kuai ? tai hao le","The sample is 0 yuan? Great!"],["两百零五块，可以吗？","liang bai ling wu kuai , keyi ma","205 yuan, OK?"],["我有零个问题。","wo you ling ge wenti","I have zero questions."],["三百零八块，不贵！","san bai ling ba kuai , bu2 gui","308 yuan, not expensive!"],
+ ["你先试一下这个电池。","ni xian shi3 yixia zhege dianchi","Try this battery first."],["妈妈，你也试一下！","mama , ni ye shi3 yixia","Mom, you try it too!"],["试一下没问题。","shi3 yixia mei wenti","Trying it is no problem."],["不辣，你试一下！","bu2 la , ni shi3 yixia","It's not spicy, try it!"],["我想再试一次。","wo xiang zai2 shi3 yici","I'd like to try once more."],
+ ["这个价格不好。","zhege jiage bu hao","This price isn't good."],["请给我最好的价格。","qing gei wo zui hao de jiage","Please give me the best price."],["你的价格比他的好。","ni de jiage bi ta de hao","Your price is better than his."],["质量好，价格也好！","zhiliang hao , jiage ye hao","Good quality, and a good price too!"],["价格没问题，我买！","jiage mei wenti , wo mai","The price is fine, I'll buy!"],
+ ["一个猫吃七块钱的饭。","yi2 ge mao chi qi kuai qian de fan","One cat eats 7 yuan of food."],["七点半，我去骑电动车。","qi dian ban , wo qu qi2 ddc","At 7:30 I go for an e-bike ride."],["七百块？便宜一点！","qi bai kuai ? pianyi yidian","700 yuan? A bit cheaper!"],["我有七个颜色。","wo you qi ge yanse","I have seven colours."],
+ ["请再看一次。","qing zai2 kan yici","Please look one more time."],["我一次买五个。","wo yici mai wu ge","I buy five at a time."],["他一次吃三个！","ta yici chi san ge","He eats three at once!"],["老板，再便宜一次！","laoban , zai2 pianyi yici","Boss, one more discount!"],
+ ["对不起，我没有钱。","duibuqi , wo meiyou qian","Sorry, I have no money."],["对不起，老板今天不在。","duibuqi , laoban jintian bu2 zai","Sorry, the boss isn't here today."],["对不起，这个是我的。","duibuqi , zhege shi wo de","Sorry, this one is mine."],["猫不说“对不起”。","mao bu shuo duibuqi","Cats don't say sorry."],
+ ["定金一千块，可以吗？","dingjin yi4 qian2 kuai , keyi ma","A 1,000 yuan deposit, OK?"],["我昨天给你定金了。","wo zuotian gei ni dingjin le","I gave you the deposit yesterday."],["没有定金，不发货。","meiyou dingjin , bu fahuo","No deposit, no shipping."],["你先给一点定金。","ni xian gei yidian dingjin","First pay a small deposit."],
+ ["再见，我的朋友！","zaijian , wo de pengyou","Goodbye, my friend!"],["猫说：“再见！”","mao shuo zaijian","The cat says: \"Goodbye!\""],["我不想说再见。","wo bu xiang shuo zaijian","I don't want to say goodbye."],
+ ["昨天我很累。","zuotian wo hen lei","Yesterday I was tired."],["昨天的茶比今天的好。","zuotian de cha bi jintian de hao","Yesterday's tea was better than today's."],["他昨天到巴库了。","ta zuotian dao baku le","He arrived in Baku yesterday."],["昨天你在哪儿？","zuotian ni zai nar","Where were you yesterday?"],
+ ["我朋友的狗很大。","wo pengyou de gou hen da","My friend's dog is big."],["狗在家，猫在哪儿？","gou zai jia , mao zai nar","The dog is at home. Where's the cat?"],["狗饿了，猫也饿了。","gou e le , mao ye e le","The dog is hungry, and the cat too."],["我的狗会坐！","wo de gou hui zuo2","My dog can sit!"],
+ ["黑色的猫最好看。","heise de mao zui haokan","The black cat is the prettiest."],["新颜色很好看。","xin yanse hen haokan","The new colour looks great."],["义乌好看吗？","yiwu haokan ma","Is Yiwu beautiful?"],["你的新家很好看。","ni de xin jia hen haokan","Your new home looks nice."],
+ ["我不喜欢这个颜色。","wo bu xihuan zhege yanse","I don't like this colour."],["这个颜色有几个？","zhege yanse you ji ge","How many do you have in this colour?"],["什么颜色最好看？","shenme yanse zui haokan","Which colour looks best?"],
+ ["看你来，我很高兴。","kan ni lai , wo hen gaoxing","I'm happy to see you come."],["猫吃了，很高兴。","mao chi le , hen gaoxing","The cat has eaten and is happy."],["老板今天不高兴。","laoban jintian bu gaoxing","The boss isn't happy today."],["我们都很高兴！","women dou hen gaoxing","We're all very happy!"],
+ ["机场很大，我不知道怎么去。","jichang hen da , wo bu zhidao zenme qu","The airport is big, I don't know how to go."],["他在机场等我。","ta zai jichang deng wo","He's waiting for me at the airport."],["机场的茶太贵了！","jichang de cha tai gui le","The tea at the airport is too expensive!"],["出租车到机场了。","chuzuche dao jichang le","The taxi has reached the airport."],
+ ["下次我买十个。","xiaci wo mai shi2 ge","Next time I'll buy ten."],["下次便宜一点！","xiaci pianyi yidian","Cheaper next time!"],["下次你来我家吃饭。","xiaci ni lai wo jia chi fan","Next time come eat at my home."],
+ ["爸爸，你累吗？","baba , ni lei ma","Dad, are you tired?"],["我爸爸喜欢喝茶。","wo baba xihuan he cha","My dad likes drinking tea."],["爸爸在看新的电动车。","baba zai kan xin de ddc","Dad is looking at the new e-bike."],
+ ["你看那里，那是我的猫！","ni kan nali , na shi wo de mao","Look over there, that's my cat!"],["那里的饭很便宜。","nali de fan hen pianyi","The food there is cheap."],["我们不去那里。","women bu2 qu nali","We're not going there."],
+ ["两万块！我不买。","liang wan kuai . wo bu mai","20,000 yuan! I'm not buying."],["一共三万块。","yigong san wan kuai","30,000 yuan in total."],["这个电动车一万块吗？","zhege ddc yi2 wan kuai ma","Is this e-bike 10,000 yuan?"],
+ ["我骑电动车去看猫。","wo qi2 ddc qu kan mao","I ride the e-bike to see the cats."],["你会骑吗？","ni hui qi2 ma","Can you ride?"],["骑慢一点！","qi2 man yidian","Ride slower!"],
+ ["白色的太大了。","baise de tai da le","The white one is too big."],["白色的多少钱？","baise de duoshao qian","How much is the white one?"],["我有一个白色的猫。","wo you yi2 ge baise de mao","I have a white cat."],
+ ["样品的质量很好。","yangpin de zhiliang hen hao","The sample's quality is good."],["我先看质量，然后看价格。","wo xian kan zhiliang , ranhou kan jiage","First I look at quality, then at the price."],["便宜的质量不好吗？","pianyi de zhiliang bu hao ma","Is the cheap one bad quality?"],
+ ["先喝茶，然后说价格。","xian he cha , ranhou shuo jiage","First tea, then we talk price."],["我先看猫，然后工作。","wo xian kan mao , ranhou gongzuo","First I see the cats, then I work."],
+ ["这里的饭最好吃！","zheli de fan zui haochi","The food here is the best!"],["不好吃，也不便宜。","bu haochi , ye bu pianyi","Not tasty, and not cheap."],["好吃！再给我一个！","haochi . zai2 gei wo yi2 ge","Delicious! Give me one more!"],
+ ["我今天太累了，不去。","wo jintian tai lei le , bu2 qu","I'm too tired today, I'm not going."],["工作很累，我想回家。","gongzuo hen lei , wo xiang hui2 jia","Work is tiring, I want to go home."],["你累了，请坐！","ni lei le , qing zuo2","You're tired, please sit!"],
+ ["茶和水，一共多少钱？","cha he2 shui , yigong duoshao qian","Tea and water, how much in total?"],["我和爸爸都喜欢狗。","wo he2 baba dou xihuan gou","Dad and I both like dogs."],["黑色和白色，你要什么？","heise he2 baise , ni yao shenme","Black and white: which do you want?"],
+ ["我想回中国。","wo xiang hui2 zhongguo","I'd like to go back to China."],["猫八点回家吃饭。","mao ba dian hui2 jia chi fan","The cat comes home at eight to eat."],["你回公司吗？","ni hui2 gongsi ma","Are you going back to the company?"],
+ ["飞机几点到？","feiji ji dian dao","What time does the plane arrive?"],["我不喜欢坐飞机。","wo bu xihuan zuo2 feiji","I don't like flying."],["飞机比出租车快。","feiji bi chuzuche kuai2","A plane is faster than a taxi."],
+ ["你的猫叫什么名字？","ni de mao jiao shenme mingzi","What's your cat's name?"],["我不知道老板的名字。","wo bu zhidao laoban de mingzi","I don't know the boss's name."],["这个名字很好！","zhege mingzi hen hao","This name is great!"],
+ ["我喜欢我的工作。","wo xihuan wo de gongzuo","I like my work."],["今天我不工作，我看猫。","jintian wo bu gongzuo , wo kan mao","Today I'm not working, I'm watching cats."],["你在哪儿工作？","ni zai nar gongzuo","Where do you work?"],
+ ["你卖什么？","ni maii shenme","What do you sell?"],["我在巴库卖电动车。","wo zai baku maii ddc","I sell e-bikes in Baku."],["便宜的好卖。","pianyi de hao maii","Cheap ones sell well."],["他买一个，卖一个。","ta mai yi2 ge , maii yi2 ge","He buys one and sells one."],
+ ["你怎么知道？","ni zenme zhidao","How do you know?"],["这个怎么吃？","zhege zenme chi","How do you eat this?"],["猫怎么不来？","mao zenme bu lai","How come the cat isn't coming?"],
+ ["我们一共五个人。","women yigong wu ge ren","There are five of us in total."],["猫一共吃了十块钱！","mao yigong chi le shi2 kuai qian","The cats ate ten yuan in total!"],
+ ["老板，请今天发货！","laoban , qing jintian fahuo","Boss, please ship today!"],["你发货了吗？","ni fahuo le ma","Have you shipped?"],
+ ["妈妈喜欢辣的，我不喜欢。","mama xihuan la de , wo bu xihuan","Mom likes spicy, I don't."],["这个一点也不辣！","zhege yidian ye bu2 la","This isn't spicy at all!"],
+ ["猫和狗一起吃饭。","mao he2 gou yiqi chi fan","The cat and the dog eat together."],["我们一起说中文！","women yiqi shuo zhongwen","Let's speak Chinese together!"],
+ ["我的新工作很好。","wo de xin gongzuo hen hao","My new job is good."],["新老板很好看。","xin laoban hen haokan","The new boss is good-looking."],["我比你饿！","wo bi ni e","I'm hungrier than you!"],["今天比昨天好。","jintian bi zuotian hao","Today is better than yesterday."],
+ ["猫在家等我。","mao zai jia deng wo","The cats are waiting for me at home."],["不要等，现在买！","bu2 yao deng , xianzai mai","Don't wait, buy now!"],["我知道你想我。","wo zhidao ni xiang wo","I know you miss me."],["你知道多少钱吗？","ni zhidao duoshao qian ma","Do you know how much it costs?"],
+ ["出租车太慢了！","chuzuche tai man le","The taxi is too slow!"],["不客气，下次再来！","buke , xiaci zai2 lai","You're welcome, come again!"],["不客气，我们是朋友。","buke , women shi pengyou","You're welcome, we're friends."],["谢谢你的茶！不客气！","xiexie ni de cha , buke","Thanks for your tea! You're welcome!"],
+ ["我是阿塞拜疆老板！","wo shi asbj laoban","I'm an Azerbaijani boss!"],["阿塞拜疆的茶最好！","asbj de cha zui hao","Azerbaijani tea is the best!"],["你几点到公司？","ni ji dian dao gongsi","What time do you get to the company?"],["猫饿了，再给一点！","mao e le , zai2 gei yidian","The cat's hungry, give a bit more!"]
+];
+Object.assign(HOOK,{
+ xiexie:"xièxie ≈ 'shyeh-shyeh' — whisper it twice: THANK YOU.",buke:"bú (don't) + kèqi (be a formal guest) → 'don't be a guest' = YOU'RE WELCOME.",
+ zhongguo:"Zhōng (middle) + guó (country) → the Middle Country = CHINA.",asbj:"Ā-sài-bài-jiāng — say 'Azerbaijan' slowly with four steps.",xiang:"xiǎng ≈ 'shyang' — a small, dreamy wish: I'D LIKE…",
+ zhege:"zhè (this) + ge (dənə) = THIS ONE.",nage:"nà (that) + ge (dənə) = THAT ONE.",qian:"qián goes UP ↗ — you always want your MONEY to go up.",le:"le = the 'click' at the end: DONE.",baku:"Bā-kù — even Chinese can say BAKU."
+});
+
+/* ================== LIN WRITES TO YOU ==================  d = the day whose words it needs */
+const LIN=[
+ {d:13,l:["阿里，你在做什么？","ali , ni zai zuo shenme","Ali, what are you doing?"],r:[[["我在看猫。","wo zai kan mao","I'm watching the cats."],["给我看！","gei wo kan","Show me!"]],[["我在喝茶。","wo zai he cha","I'm drinking tea."],["我也在喝茶！","wo ye zai he cha","I'm drinking tea too!"]]]},
+ {d:13,l:["你今天吃饭了吗？","ni jintian chi fan le ma","Have you eaten today?"],r:[[["吃了！你呢？","chi le . ni ne","I have! And you?"],["我也吃了。","wo ye chi le","Me too."]],[["没有。","meiyou","Not yet."],["现在去吃饭！","xianzai qu chi fan","Go eat right now!"]]]},
+ {d:13,l:["我哥哥想买狗。","wo gege xiang mai gou","My brother wants to buy a dog."],r:[[["狗很好！","gou hen hao","Dogs are great!"],["我知道！","wo zhidao","I know!"]],[["猫比狗好！","mao bi gou hao","Cats are better than dogs!"],["不！狗比猫好！","bu . gou bi mao hao","No! Dogs are better than cats!"]]]},
+ {d:13,l:["现在几点？中国现在十点。","xianzai ji dian ? zhongguo xianzai shi2 dian","What time is it? It's ten in China."],r:[[["巴库现在六点。","baku xianzai liu dian","It's six in Baku."],["六点？！你在做什么？","liu dian ? ni zai zuo shenme","Six?! What are you doing?"]],[["我不知道。","wo bu zhidao","I don't know."],["巴库现在六点！","baku xianzai liu dian","It's six in Baku!"]]]},
+ {d:13,l:["你看！我们的新狗！","ni kan . women de xin gou","Look! Our new dog!"],r:[[["太好看了！","tai haokan le","So cute!"],["谢谢！他很小！","xiexie . ta hen xiao","Thanks! He's tiny!"]],[["他叫什么名字？","ta jiao shenme mingzi","What's his name?"],["他叫“小茶”！","ta jiao xiao cha","He's called \"Little Tea\"!"]]]},
+ {d:13,l:["小茶吃了我哥哥的样品！","xiao cha chi le wo gege de yangpin","Little Tea ate my brother's sample!"],r:[[["什么？！","shenme","What?!"],["对！十个样品！","dui . shi2 ge yangpin","Yes! Ten samples!"]],[["你哥哥说什么？","ni gege shuo shenme","What does your brother say?"],["他说：“我不喜欢狗！”","ta shuo wo bu xihuan gou","He says: \"I don't like dogs!\""]]]},
+ {d:13,l:["你的中文很好！","ni de zhongwen hen hao","Your Chinese is good!"],r:[[["谢谢！你是好老师。","xiexie . ni shi hao laoshi","Thanks! You're a good teacher."],["我不是老师，我是你的朋友！","wo bu2 shi laoshi , wo shi ni de pengyou","I'm not a teacher, I'm your friend!"]],[["我会说一点。","wo hui shuo yidian","I can speak a little."],["一点？很好！","yidian ? hen hao","A little? It's good!"]]]},
+ {d:13,l:["小茶会说中文！","xiao cha hui shuo zhongwen","Little Tea can speak Chinese!"],r:[[["他说什么？","ta shuo shenme","What does he say?"],["他说：“给我饭！”","ta shuo gei wo fan","He says: \"Give me food!\""]],[["狗不会说中文。","gou bu2 hui shuo zhongwen","Dogs can't speak Chinese."],["我的狗会！","wo de gou hui","Mine can!"]]]},
+ {d:14,l:["阿里，你到义乌了吗？","ali , ni dao yiwu le ma","Ali, have you arrived in Yiwu?"],r:[[["到了！酒店很小。","dao le . jiudian hen xiao","I have! The hotel is small."],["没有猫吗？","meiyou mao ma","No cats there?"]],[["我在等出租车。","wo zai deng chuzuche","I'm waiting for a taxi."],["好，我等你！","hao , wo deng ni","OK, I'll wait for you!"]]]},
+ {d:14,l:["小茶坐出租车去公司了！","xiao cha zuo2 chuzuche qu gongsi le","Little Tea took a taxi to the company!"],r:[[["他有钱吗？","ta you qian ma","Does he have money?"],["他有我哥哥的钱！","ta you wo gege de qian","He has my brother's money!"]],[["太好了！","tai hao le","Great!"],["不好！他在老板那里！","bu hao . ta zai laoban nali","Not great! He's with the boss!"]]]},
+ {d:15,l:["你懂我哥哥说什么吗？","ni dong wo gege shuo shenme ma","Do you understand what my brother says?"],r:[[["不懂！请说慢一点！","bu dong . qing shuo man yidian","No! Please speak slower!"],["没关系，我也不懂！","meiguanxi , wo ye bu dong","No worries, I don't either!"]],[["懂一点。","dong yidian","A little."],["你比我好！","ni bi wo hao","You're better than me!"]]]},
+ {d:15,l:["“狗”，阿塞拜疆怎么说？","gou , asbj zenme shuo","How do you say \"dog\" in Azerbaijan?"],r:[[["我们说“it”。","women shuo","We say \"it\"."],["小茶喜欢！","xiao cha xihuan","Little Tea likes it!"]],[["请再说一次。","qing zai2 shuo yici","Please say it again."],["狗！狗！我的狗！","gou , gou , wo de gou","Dog! Dog! My dog!"]]]},
+ {d:16,l:["小茶吃了一千块钱！","xiao cha chi le yi4 qian2 kuai qian","Little Tea ate 1,000 yuan!"],r:[[["一千块？！","yi4 qian2 kuai","1,000 yuan?!"],["对！都是我哥哥的钱！","dui . dou shi wo gege de qian","Yes! All my brother's money!"]],[["狗也喜欢钱！","gou ye xihuan qian","Dogs like money too!"],["他现在是老板！","ta xianzai shi laoban","He's the boss now!"]]]},
+ {d:16,l:["一万块，你想买什么？","yi2 wan kuai , ni xiang mai shenme","You have 10,000 yuan. What would you buy?"],r:[[["我都给猫！","wo dou gei mao","I'd give it all to the cats!"],["猫会很大！","mao hui hen da","The cats will be huge!"]],[["我想买一百个样品。","wo xiang mai yi4 bai ge yangpin","A hundred samples."],["你是好老板！","ni shi hao laoban","You're a good boss!"]]]},
+ {d:17,l:["我哥哥有新电动车了！","wo gege you xin ddc le","My brother has a new e-bike!"],r:[[["什么颜色？","shenme yanse","What colour?"],["黑色的！很快！","heise de . hen kuai2","Black! Very fast!"]],[["我也想骑！","wo ye xiang qi2","I want to ride too!"],["你来，试一下！","ni lai , shi3 yixia","Come and try it!"]]]},
+ {d:17,l:["小茶会骑电动车！","xiao cha hui qi2 ddc","Little Tea can ride the e-bike!"],r:[[["给我看一下！","gei wo kan yixia","Let me have a look!"],["等一下，他很快！","deng yixia , ta hen kuai2","Wait, he's fast!"]],[["慢一点！","man yidian","Slow down!"],["我哥哥也说：“慢一点！”","wo gege ye shuo man yidian","My brother says that too!"]]]},
+ {d:18,l:["阿里，我有一个问题。","ali , wo you yi2 ge wenti","Ali, I have a problem."],r:[[["什么问题？","shenme wenti","What problem?"],["小茶不在家！","xiao cha bu2 zai jia","Little Tea isn't at home!"]],[["没问题！","mei wenti","No problem!"],["有问题！小茶在哪儿？","you wenti . xiao cha zai nar","There IS a problem! Where's Little Tea?"]]]},
+ {d:18,l:["小茶在工厂！他在看质量！","xiao cha zai gongchang . ta zai kan zhiliang","Little Tea is at the factory! He's checking the quality!"],r:[[["质量好吗？","zhiliang hao ma","Is the quality good?"],["他先吃，然后说。","ta xian chi , ranhou shuo","First he eats, then he tells us."]],[["他是好老板！","ta shi hao laoban","He's a good boss!"],["工厂的人都喜欢他。","gongchang de ren dou xihuan ta","Everyone at the factory likes him."]]]},
+ {d:19,l:["今天我们吃辣的，你来吗？","jintian women chi la de , ni lai ma","We're eating spicy today. Are you coming?"],r:[[["来！我饿了！","lai . wo e le","Coming! I'm hungry!"],["好，你喝水，我们吃！","hao , ni he shui , women chi","Good: you drink water, we eat!"]],[["我不要辣的！","wo bu2 yao la de","Nothing spicy for me!"],["没关系，有不辣的。","meiguanxi , you bu2 la de","No worries, there's non-spicy too."]]]},
+ {d:19,l:["你今天累吗？","ni jintian lei ma","Are you tired today?"],r:[[["很累，也很高兴。","hen lei , ye hen gaoxing","Tired, and happy."],],[["不累！","bu2 lei","Not tired!"],["我们一起骑电动车！","women yiqi qi2 ddc","Let's ride e-bikes together!"]]]},
+ {d:20,l:["你回家了吗？小茶想你！","ni hui2 jia le ma ? xiao cha xiang ni","Are you back home? Little Tea misses you!"],r:[[["我也想小茶！","wo ye xiang xiao cha","I miss Little Tea too!"],["下次你们一起骑电动车！","xiaci",""]],[["下次我再来！","xiaci wo zai2 lai","I'll come again!"],["好！我们都等你！","hao . women dou deng ni","Good! We're all waiting for you!"]]]},
+ {d:20,l:["我哥哥说：“我最喜欢小茶。”","wo gege shuo wo zui xihuan xiao cha","My brother says: \"I like Little Tea the most.\""],r:[[["我知道！","wo zhidao","I knew it!"],],[["样品呢？","yangpin ne","And the samples?"],["都在小茶那里！","dou zai xiao cha nali","Little Tea has all of them!"]]]}
+];
+LIN[19].r[0][1]=["好！现在喝茶！","hao . xianzai he cha","Good! Now have some tea!"];
+LIN[20].r[0][1]=["下次我们一起骑电动车！","xiaci women yiqi qi2 ddc","Next time let's ride e-bikes together!"];
+LIN[21].r[0][1]=["小茶也知道！","xiao cha ye zhidao","Little Tea knows it too!"];
+LIN[11].r[0][0]=["我们说“it”。","women shuo","We say \"it\"."];
+const LIN_NY={l:["新年快乐，阿里！","xnkl , ali","Happy New Year, Ali!"],r:[[["新年快乐，林！","xnkl , lin","Happy New Year, Lin!"],["谢谢！新年你想做什么？","xiexie",""]],[["谢谢！你在做什么？","xiexie . ni zai zuo shenme","Thanks! What are you doing?"],["我在吃饭！吃，吃，吃！","wo zai chi fan . chi , chi , chi","I'm eating! Eating, eating, eating!"]]]};
+LIN_NY.r[0][1]=["谢谢！今天我不工作！","xiexie . jintian wo bu gongzuo","Thanks! I'm not working today!"];
+
+/* ================== FACTS for the Scroll page: [emoji, title, text, characters to hear, pinyin] ================== */
+const FACTS=[
+ ["🎰","Why China loves 8","bā (8) sounds a bit like fā, from fācái: \"get rich\". People pay extra for phone numbers and plates full of 8s.","发财","fācái"],
+ ["🛗","The missing 4th floor","sì (4) sounds almost like sǐ (death). Many buildings simply skip floor 4.","四","sì"],
+ ["🤡","Never call it 'èrbǎiwǔ'","250 said as èrbǎiwǔ means \"idiot\". For a price of 250, say liǎng bǎi wǔ.","两百五","liǎng bǎi wǔ"],
+ ["💘","520","wǔ èr líng sounds a bit like wǒ ài nǐ, \"I love you\". May 20 (5/20) became an unofficial Valentine's Day.","五二零","wǔ èr líng"],
+ ["😎","666","In chats, 666 means \"awesome!\". liù liù liù: smooth, skilled, respect.","六六六","liù liù liù"],
+ ["👋","88 = bye","bā bā sounds like \"bye-bye\". If a supplier writes 88, the chat is over. Nothing bad happened.","八八","bā bā"],
+ ["🤙","Six with one hand","In China one hand counts to 10. Thumb and little finger out = 6. Very handy in a noisy market.","六","liù"],
+ ["⏰","The worst gift","\"Give a clock\" (sòng zhōng) sounds exactly like \"attend a funeral\". Never bring a supplier a clock.","送钟","sòng zhōng"],
+ ["🫖","The finger tap","In Guangzhou, when someone pours your tea, tap two fingers on the table. It's a silent thank you.","谢谢","xièxie"],
+ ["🍵","Why we say çay","Languages that got tea by land say chá: çay, chai. Those that got it by sea from Fujian say te: tea, thé.","茶","chá"],
+ ["🐼","Panda = bear cat","xióng (bear) + māo (cat) = xióngmāo. You already know half the word.","熊猫","xióngmāo"],
+ ["🐎","Horse horse tiger tiger","mǎmahūhū means \"so-so\". Someone asks how business is? Mǎmahūhū.","马马虎虎","mǎmahūhū"],
+ ["🧠","Electric brain","diàn = electric. diànnǎo (electric brain) = computer. diànyǐng (electric shadow) = movie. diàndòngchē = e-bike.","电脑","diànnǎo"],
+ ["🤏","Small heart!","xiǎoxīn = \"small heart\" = be careful! You'll see it on every wet floor in China.","小心","xiǎoxīn"],
+ ["🥟","Sleep or dumplings?","shuìjiào = sleep. shuǐjiǎo = boiled dumplings. Wrong tones and you tell a waiter you want to sleep with vinegar.","水饺","shuǐjiǎo"],
+ ["💋","Ask or kiss?","wèn (falling) = ask. wěn (dipping) = kiss. \"Can I wěn you something?\" Careful with teachers.","问","wèn"],
+ ["🏪","Compare three shops","huò bǐ sān jiā: \"compare goods at three shops\". An old rule of buying. You know bǐ, sān and jiā already!","货比三家","huò bǐ sān jiā"],
+ ["🪙","You get what you pay for","yì fēn qián, yì fēn huò: \"one cent of money, one cent of goods\". Sellers say it when you bargain too hard.","一分钱一分货","yì fēn qián yì fēn huò"],
+ ["🫶","Dear customer","Online sellers call you qīn, \"dear\". It's not love, it's customer service.","亲","qīn"],
+ ["💬","\"Are you there?\"","Many WeChat chats begin with zài ma? Just answer zài! It's the zài you learned on Day 8.","在吗？","zài ma?"],
+ ["🤝","guānxi","méi guānxi = no worries. But guānxi alone means connections. In business it can be worth more than the price.","关系","guānxi"],
+ ["📦","MOQ in Chinese","Minimum order = qǐdìngliàng. A useful question: Qǐdìngliàng shì duōshao?","起订量是多少？","qǐdìngliàng shì duōshao?"],
+ ["🐐","New Year stops the factories","Chinese New Year 2027 is on 6 February. Many factories close for weeks around it. Ask early: when do you ship?","什么时候发货？","shénme shíhou fāhuò?"],
+ ["🕐","One country, one clock","All of China uses one time zone. Baku is 4 hours behind. When you eat lunch at 13:00, your supplier is finishing at 17:00.","现在几点？","xiànzài jǐ diǎn?"],
+ ["👫","He = she","tā is he and she. That's why Chinese friends sometimes mix up \"he\" and \"she\" in English.","他，她","tā, tā"],
+ ["🪪","Family first","Family name comes first. In Yáo Míng, Yáo is the family name. Mr Yao, not Mr Ming.","姚明","Yáo Míng"],
+ ["🥢","Don't do this with rice","Never stand your chopsticks upright in a bowl of rice. It looks like incense for the dead.","筷子","kuàizi"],
+ ["🧧","The red envelope","hóngbāo: money in red paper, or in WeChat with one tap. Red = luck. White envelopes are for funerals.","红包","hóngbāo"],
+ ["🪨","Why 'kuài'?","kuài really means \"piece, lump\". People once paid with lumps of silver. The word stayed.","一块","yí kuài"],
+ ["🐱","Cats speak Chinese","A cat says miāo. A dog says wāng wāng. A Chinese duck says gā gā.","喵","miāo"],
+ ["🍚","\"Have you eaten?\"","Nǐ chī le ma? is often just \"hi\". You don't have to describe your breakfast.","你吃了吗？","nǐ chī le ma?"],
+ ["🔥","Trains run on fire","huǒchē = fire vehicle = train. fēijī = flying machine = plane. Chinese words are little Lego sets.","火车","huǒchē"],
+ ["😂","Laughing in Chinese","hāhā = haha. hēhē looks friendly, but in chats it can mean \"yeah, right…\". Use hāhā.","哈哈","hāhā"],
+ ["🦊","Old fox","lǎo húli, \"old fox\", is a sly, experienced person. Every market has a few.","老狐狸","lǎo húli"],
+ ["💪","jiāyóu!","\"Add oil!\" = you can do it! Shout it at friends, runners, and yourself.","加油！","jiāyóu!"],
+ ["🏷️","Discount maths","dǎ bā zhé, \"hit 8 tenths\", is NOT 80% off. You PAY 80%. So lower numbers are better.","打八折","dǎ bā zhé"]
+];
+
 /* ================== COMPILE COURSE ================== */
 const PUN={",":",",".":".","!":"!","?":"?"};
 const SENTS={};
@@ -604,6 +1097,15 @@ const VDAYS=[
 {t:"Comparing",v:[["learn","o509h9l1MGs","Comparing age","1:18",YO],["learn","tLuS5TxVRc8","yìdiǎn vs yǒudiǎn","1:18",YO],["learn","bbbNRa-6Scg","Phrase of the Day — Week 3 · Day 3","3:02",YO],["dialog","yET0swUJxVE","Touring an apartment — Part 1","3:11",YO],["story","-x7x5nIrli0","小张的故事 (2) · Xiao Zhang's story 2","4:08",MC]]},
 {t:"Review & 了 le",v:[["learn","NOpJEl8eqU4","了 le in 3 minutes","3:14",YO],["learn","BH3cxnd8TsQ","Phrase of the Day — Week 3 review","3:47",YO],["dialog","ZRvrz0ElWO8","Touring an apartment — Part 2","3:19",YO],["story","rSoye9CC1dc","快乐的生活 · A happy life","3:57",MC]]}
 ];
+VDAYS.push(
+{t:"Taxi & hotel",v:[["dialog","c_3CsTxNRQc","Checking in at a hotel — dialogue","2:14",YO],["learn","WDccFiNfSSU","Phrase of the Day — Week 4 · Day 1","2:59",YO],["story","KoWJ7YrCuf0","Again, now without looking: I love Sunday","2:41",MC]]},
+{t:"I don't understand!",v:[["learn","1zrQDcAbgFU","Phrase of the Day — Week 3 · Day 4","6:45",YO],["learn","FXPAzTSaXss","Phrase of the Day — Week 4 · Day 2","2:29",YO]]},
+{t:"Numbers in real life",v:[["learn","rtKWy5Y5D9c","Phrase of the Day — Week 4 · Day 3","6:09",YO],["story","ysSWaCguaQY","新工作 · New job","~4:00",MC]]},
+{t:"Work & people",v:[["learn","WWBFVEhHzo0","Phrase of the Day — Week 4 · Day 4","3:17",YO],["story","wzNw1VVtGBo","王医生 · Doctor Wang","~4:00",MC]]},
+{t:"A longer review",v:[["learn","DhwGapsqxv8","Phrase of the Day — Week 4 review","6:51",YO],["story","-aDCOpoEAx8","英语考试 · The English exam","~4:00",MC]]},
+{t:"Feelings & food",v:[["story","hnV-IKdCvoU","妻子的生日 · The wife's birthday","~4:00",MC],["story","keEpYPSLK-k","生病 · Getting ill","~4:00",MC]],note:"These stories are one level up (HSK 2). Follow the pictures. Half is enough."},
+{t:"Week 3 review",v:[["dialog","cHcpS1N04hA","Ordering food — Part 1, again","2:39",YO],["dialog","GC46lhPFBP8","Ordering food — Part 2, again","3:09",YO]],note:"You watched these before Week 3. Notice how much more you catch now."}
+);
 const VTYPE={learn:{i:"🎓",n:"Learn",how:"A teacher explains in English. Pause and say every phrase out loud."},dialog:{i:"💬",n:"Dialogue",how:"Real conversations. Watch twice: first to understand, then pause after each line and repeat it (shadowing)."},story:{i:"📖",n:"Story",how:"Watch twice: first with subtitles, then just listen — look at the pictures and guess."}};
 
 
@@ -745,6 +1247,7 @@ const CHAPTER_RAW=[
  {pic:"🌙",lines:[["ali","我不知道……","wo bu zhidao","I don't know…"],["ali","等我，林！","deng wo , lin","Wait for me, Lin!"],["lin","好！我等你。再见！","hao . wo deng ni . zaijian","OK! I'll wait for you. Bye!"]]}],
  q:[["When did the boss send the sample?",["Yesterday","Today","Tomorrow"]],["Who likes the tea?",["Ali's mom","Lin's brother"]]]}
 ];
+CHAPTER_RAW.push(...W3_CH);STORY_RAW.push(...W3_ST);
 const STORIES=CHAPTER_RAW.map((x,i)=>Object.assign({},x,{id:"c"+(i+1),ch:i+1,after:i})).concat(STORY_RAW).map(x=>Object.assign({},x,{pages:x.pages.map(pg=>({pic:pg.pic,lines:pg.lines.map(l=>({who:l[0],s:mk([l[1],l[2],l[3]])}))}))}));
 
 
@@ -933,7 +1436,7 @@ function distractTiles(s,d,n){const used=new Set(tiles(s).map(k=>L[k][1]));const
 /* ================== LESSON BUILDER ================== */
 function canTone(k){return goodWord(k)&&variants(L[k][1]).length>=3;}
 function stepFor(key,d){
-  if(key.startsWith("w:")){const k=key.slice(2);if(!L[k])return null;const o=["lc","ep"];if(canTone(k))o.push("tone");return{t:pick(o),k,rev:true};}
+  if(key.startsWith("w:")){const k=key.slice(2);if(!L[k])return null;return wordStep(k,{rev:true});}
   const s=SENTS[key.slice(2)];if(!s)return null;const o=["lc"];if(tiles(s).length>=2)o.push("build","build","fill");const t=pick(o);
   return t==="build"?{t,s,mode:pick(["en","audio"]),rev:true}:{t,s,rev:true};
 }
@@ -945,18 +1448,21 @@ function reviewSteps(n,d){
 function buildPart(d,p){
   const D=DAYS[d],st=[];
   if(p===0){
-    if(d>0||st.length)st.push({t:"info",title:"Day "+(d+1)+": "+D.title,text:D.goal});
-    else st.push({t:"info",title:"Day 1: "+D.title,text:D.goal+" Listen to every word and say it out loud."});
-    const W=D.W;
+    if(RAW[d].open)st.push({t:"open",d});
+    else st.push({t:"info",title:"Day "+(d+1)+": "+D.title,text:D.goal+(d?"":" Listen to every word and say it out loud.")});
+    const W=D.W,seen=[];
     for(let i=0;i<W.length;i+=3){
       const ch=W.slice(i,i+3);
       ch.forEach(k=>st.push({t:"word",k}));
-      shuffle(ch).forEach(k=>st.push({t:"lc",k}));
-      shuffle(ch).forEach(k=>st.push({t:"ep",k}));
+      shuffle(ch).forEach(k=>st.push({t:PIC[k]?"pic":"lc",k}));
+      shuffle(ch).slice(0,2).forEach(k=>st.push({t:"ep",k}));
       const tk=ch.filter(canTone);if(tk.length)st.push({t:"tone",k:pick(tk)});
+      if(seen.length)st.push({t:pick(["lc","ep"]),k:pick(seen)});ch.forEach(k=>seen.push(k));
     }
     const mw=shuffle(W.filter(goodWord));
     for(let i=0;i<mw.length;i+=5){const g=mw.slice(i,i+5);if(g.length>=3)st.push({t:"match",ks:g});else if(i>0)st.push({t:"match",ks:mw.slice(Math.max(0,i-3),i).concat(g)});}
+    shuffle(W.filter(k=>goodWord(k)&&sentsFor(k,d).length)).slice(0,5).forEach(k=>st.push({t:"cz",k,mode:"read"}));
+    if(mw.length>=4||d>0){const old=d?shuffle(knownWords(d-1).filter(goodWord)).slice(0,4):[];st.push({t:"speed",ks:mw.slice(0,7).concat(old)});}
   }
   if(p===1){
     D.G.forEach((g,gi)=>{
@@ -967,9 +1473,15 @@ function buildPart(d,p){
     const multi=D.S.filter(s=>tiles(s).length>=2);
     shuffle(multi).slice(0,2).forEach(s=>st.push({t:"fill",s}));
     shuffle(multi).slice(0,2).forEach(s=>st.push({t:"build",s,mode:"audio"}));
-    shuffle(D.S).slice(0,2).forEach(s=>st.push({t:"lc",s}));
+    shuffle(D.F.map(canon).filter((k,i,a)=>a.indexOf(k)===i&&goodWord(k)&&sentsFor(k,d).length)).slice(0,2).forEach(k=>st.push({t:"cz",k,mode:"ear"}));
+    if(D.W.includes("bai"))[350,2500,105].forEach(n=>st.push({t:"pr",n}));
     if(d>0){const old=shuffle(DAYS.slice(0,d).flatMap(x=>x.S).filter(s=>tiles(s).length>=3)).slice(0,2);
       if(old.length)st.push({t:"info",title:"Remember these? 🧠",text:"Two sentences from earlier days."});old.forEach(s=>st.push({t:"build",s,mode:pick(["en","audio"])}));}
+  }
+  if(p===2&&isMission(d)){
+    st.push({t:"mis",d},{t:"info",title:"The perfect run 🎬",text:"Now watch the whole scene the way a pro does it. Repeat every one of Ali's lines."},{t:"dlg",d});
+    const g=RAW[d].mission.turns.map(t=>SENTS[t.g[0]]).filter(s=>s&&tiles(s).length>=3);shuffle(g).slice(0,3).forEach(s=>st.push({t:"speak",s}));
+    return st;
   }
   if(p===2){
     st.push({t:"dlg",d});
@@ -1000,7 +1512,7 @@ function quitSession(){
   if(SS&&SS.kind==="part"&&SS.i<SS.steps.length&&SS.i>2&&!confirm("Leave this lesson? You'll need to start this part again."))return;
   closeSess();
 }
-function closeSess(){stopPlayer();stopMic();try{speechSynthesis.cancel();}catch(e){}hideSheet();$("session").classList.add("hidden");document.body.style.overflow="";SS=null;render();}
+function closeSess(){if(SS&&SS.pv)pvStop();stopPlayer();stopMic();try{speechSynthesis.cancel();}catch(e){}hideSheet();$("session").classList.add("hidden");document.body.style.overflow="";SS=null;render();}
 function bar(){$("sessBar").style.width=(SS.i/Math.max(SS.steps.length,1)*100)+"%";$("sessXp").textContent="⭐ "+SS.xp;}
 function next(){hideSheet();if(!SS)return;SS.i++;if(SS.i>=SS.steps.length)finish();else renderStep();}
 function hideSheet(){$("sheet").classList.add("hidden");}
@@ -1013,11 +1525,12 @@ function answer(ok,st,extra){
   if(SS.answered)return;SS.answered=true;beep(ok);
   const key=itemKey(st);if(S.cards[key])schedule(S.cards[key],ok?2:0);
   if(ok){SS.right++;SS.combo++;const x=10+(SS.combo>=3?5:0);SS.xp+=x;addXp(x);}
-  else{SS.wrong++;SS.combo=0;if((st.retry||0)<2)SS.steps.push(Object.assign({},st,{retry:(st.retry||0)+1}));}
+  else{SS.wrong++;SS.combo=0;if((st.retry||0)<2)SS.steps.push(Object.assign({},st,{retry:(st.retry||0)+1,show:undefined,s:st.t==="cz"?undefined:st.s}));}
+  if(ok&&st.cat!==undefined&&SS.fed)SS.fed.add(st.cat);
   logAct();save();bar();
-  const it=itemOf(st);R.length=R.length;const rr=r(it.hz);
+  const it=st.show||itemOf(st);const rr=r(it.hz);
   $("sheetIn").innerHTML=(ok?'<h3 class="ok">✅ Correct!'+(SS.combo>=3?'<span class="combo">🔥 '+SS.combo+' in a row!</span>':"")+'</h3>':'<h3 class="bad">❌ Correct answer:</h3>')+
-    '<div class="row" style="justify-content:space-between"><div><div class="p">'+cpy(it.py)+'</div>'+(S.settings.showHz?'<div class="mute">'+it.hz+'</div>':"")+'<div class="mute">'+it.en+'</div></div><button class="round" onclick="say('+rr+')">🔊</button></div>'+(!ok&&st.k&&HOOK[st.k]?'<div class="hook">🪝 '+HOOK[st.k]+'</div>':"")+(extra||"")+(!ok?'<div class="small mute" style="margin-top:6px">It will come back at the end.</div>':"");
+    '<div class="row" style="justify-content:space-between"><div><div class="p">'+cpy(it.py)+'</div>'+(S.settings.showHz?'<div class="mute">'+it.hz+'</div>':"")+'<div class="mute">'+it.en+'</div></div><button class="round" onclick="say('+rr+')">🔊</button></div>'+(st.show?'<div class="small" style="margin-top:4px"><b>'+L[st.k][1]+'</b> = '+L[st.k][2]+'</div>':"")+(!ok&&st.k&&HOOK[st.k]?'<div class="hook">🪝 '+HOOK[st.k]+'</div>':"")+(extra||"")+(!ok?'<div class="small mute" style="margin-top:6px">It will come back at the end'+(st.t==="cz"?", in another sentence":"")+'.</div>':"");
   const sh=$("sheet");sh.classList.remove("hidden","okk","badd");sh.classList.add(ok?"okk":"badd");
   setTimeout(()=>say(it.hz),ok?280:450);
 }
@@ -1025,7 +1538,8 @@ function answer(ok,st,extra){
 function renderStep(){
   stopMic();R=[];SS.answered=false;hideSheet();bar();
   const st=SS.steps[SS.i],b=$("sessBody");b.scrollTop=0;
-  ({info:rInfo,word:rWord,gram:rGram,sent:rSent,lc:rLc,ep:rEp,tone:rTone,build:rBuild,fill:rFill,match:rMatch,speak:rSpeak,dlg:rDlg,role:rRole,player:rPlayer,story:rStory,qf:rQf})[st.t](st,b);
+  ({info:rInfo,word:rWord,gram:rGram,sent:rSent,lc:rLc,ep:rEp,tone:rTone,build:rBuild,fill:rFill,match:rMatch,speak:rSpeak,dlg:rDlg,role:rRole,player:rPlayer,story:rStory,qf:rQf,cz:rCz,pic:rPic,open:rOpen,speed:rSpeed,mis:rMis,prev:rPrev,lin:rLin,pr:rPr,wpage:rWpage})[st.t](st,b);
+  if(SS.kind==="feed")b.insertAdjacentHTML("afterbegin",catStrip(st));
 }
 function rQf(st,b){const w=L[st.k],c=S.cards["w:"+st.k];SS.qfShown=false;
   b.innerHTML='<div class="flash">'+(st.mode==="listen"?'<span class="tag green">What does it mean?</span><button class="round huge" onclick="say('+r(w[0])+')">🔊</button><div class="py">'+cpy(w[1])+'</div>':'<span class="tag">Say it in Chinese</span><div class="py md">"'+w[2]+'"</div>')+'<div id="qfa"></div></div><div class="bottom" id="qfb"><button class="btn primary big" onclick="qfShow()">Show answer</button></div>';
@@ -1034,7 +1548,7 @@ function qfShow(){const st=SS.steps[SS.i],w=L[st.k],c=S.cards["w:"+st.k];
   $("qfa").innerHTML=(st.mode==="listen"?'':'<div class="py md">'+cpy(w[1])+'</div>')+'<div class="hz">'+w[0]+'</div><div class="en">'+w[2]+' '+bars(strength(c))+'</div>'+(HOOK[st.k]?'<div class="hook">🪝 '+HOOK[st.k]+'</div>':"");
   $("qfb").innerHTML='<div class="grid2"><button class="btn big" style="color:var(--red)" onclick="qfAns(0)">❌ Forgot</button><button class="btn big primary" onclick="qfAns(1)">✅ Knew it</button></div>';say(w[0]);}
 function qfAns(ok){const st=SS.steps[SS.i],c=S.cards["w:"+st.k];beep(!!ok);if(c)schedule(c,ok?2:0);
-  if(ok){SS.right++;SS.xp+=5;addXp(5);}else{SS.wrong++;if(!st.retry)SS.steps.push(Object.assign({},st,{retry:1,mode:st.mode==="listen"?"speak":"listen"}));}
+  if(ok){SS.right++;SS.xp+=5;addXp(5);if(st.cat!==undefined&&SS.fed)SS.fed.add(st.cat);}else{SS.wrong++;if(!st.retry)SS.steps.push(Object.assign({},st,{retry:1,mode:st.mode==="listen"?"speak":"listen"}));}
   logAct();save();next();}
 function rInfo(st,b){b.innerHTML='<div class="flash"><div style="font-size:54px">'+(st.title.includes("Warm")?"🔥":"🎯")+'</div><div class="py md">'+st.title+'</div><div class="en">'+st.text+'</div></div>'+cont("Let's go");}
 function rWord(st,b){const w=L[st.k];SS.xp+=2;addXp(2);const c=S.cards["w:"+st.k];
@@ -1054,7 +1568,7 @@ function optButtons(opts,cls){return'<div class="opts">'+opts.map((o,j)=>'<butto
 function pickOpt(j){if(SS.answered){const o=SS.opts[j];if(o.hz)say(o.hz);return;}const st=SS.steps[SS.i];SS.opts.forEach((o,i)=>{if(o.ok)$("o"+i).classList.add("right");});if(!SS.opts[j].ok)$("o"+j).classList.add("wrong");answer(SS.opts[j].ok,st);}
 function rLc(st,b){
   const it=itemOf(st);let opts;
-  if(st.k){opts=[{label:it.en,ok:true}].concat(distinct(st.k,wordPool(SS.d,st.k),k=>L[k][2],3).map(k=>({label:L[k][2],hz:L[k][0]})));}
+  if(st.k){opts=[{label:it.en,ok:true}].concat(distinct(st.k,wordPool(SS.d===undefined?maxDay():SS.d,st.k).filter(k=>L[k][1]!==L[st.k][1]),k=>L[k][2],3).map(k=>({label:L[k][2],hz:L[k][0]})));}
   else{const pool=shuffle(Object.values(SENTS).filter(x=>x.id!==st.s.id));opts=[{label:it.en,ok:true}].concat(distinct(st.s,pool,x=>x.en,3).map(x=>({label:x.en,hz:x.hz})));}
   SS.opts=shuffle(opts);
   b.innerHTML='<div style="flex:1;text-align:center"><div class="ask">What does this mean?</div><button class="round huge" onclick="say('+r(it.hz)+')">🔊</button><button class="btn sm ghost" onclick="say('+r(it.hz)+',true)">🐢 slower</button>'+optButtons(SS.opts)+'</div>';
@@ -1113,7 +1627,7 @@ function rDlg(st,b){SS.di=0;drawDlg(b);}
 function drawDlg(b){const DL=DAYS[SS.d].DL;b=b||$("sessBody");R=[];
   const html=DL.slice(0,SS.di+1).map(l=>bubble(l,true,l.who==="ali")).join("");
   const last=SS.di>=DL.length-1;
-  b.innerHTML='<div style="flex:1"><span class="tag green">Listen</span><h2 style="margin-top:8px">Conversation</h2><p class="small mute" style="margin-top:-6px">Tap any line to hear it again.</p><div class="dlg">'+html+'</div></div><div class="bottom">'+(last?'<button class="btn" onclick="replayDlg()">🔁 Play all again</button><button class="btn primary big" onclick="next()">Continue</button>':'<button class="btn primary big" onclick="SS.di++;drawDlg()">Next line ▶</button>')+'</div>';
+  b.innerHTML='<div style="flex:1"><span class="tag green">Listen</span><h2 style="margin-top:8px">'+(isMission(SS.d)?RAW[SS.d].mission.title:"Conversation")+'</h2><p class="small mute" style="margin-top:-6px">Tap any line to hear it again.</p><div class="dlg">'+html+'</div></div><div class="bottom">'+(last?'<button class="btn" onclick="replayDlg()">🔁 Play all again</button><button class="btn primary big" onclick="next()">Continue</button>':'<button class="btn primary big" onclick="SS.di++;drawDlg()">Next line ▶</button>')+'</div>';
   say(DL[SS.di].s.hz);b.scrollTop=b.scrollHeight;}
 function replayDlg(){const DL=DAYS[SS.d].DL;let i=0;const go=()=>{if(!SS||i>=DL.length)return;const u=DL[i++].s.hz;say(u);setTimeout(go,900+u.length*420/S.settings.rate);};go();}
 function rRole(st,b){SS.di=0;SS.rev=false;drawRole(b);}
@@ -1129,11 +1643,12 @@ function drawRole(b){const DL=DAYS[SS.d].DL;b=b||$("sessBody");R=[];
 
 function finish(){
   const sp=SS;let title="Practice done!",sub="";
+  if(sp.kind==="feed")return finishMeal();if(sp.kind==="recap")return finishRecap();if(sp.kind==="price")return finishPrice();if(sp.kind==="mission")return closeSess();
   if(sp.kind==="part"){
     S.done[sp.d+"-"+sp.p]=true;const D=DAYS[sp.d];
     if(sp.p===0)D.W.filter(goodWord).forEach(k=>addCard("w:"+k));
     T().parts++;
-    title=dayDone(sp.d)?"Day "+(sp.d+1)+" complete! 🏆":PART[sp.p].n+" done!";
+    title=dayDone(sp.d)?"Day "+(sp.d+1)+" complete! 🏆":partInfo(sp.d,sp.p).n+" done!";
     sub=dayDone(sp.d)?(sp.d===DAYS.length-1?"You finished every lesson so far! Week "+(weekOf(sp.d)+1)+" is coming.":sp.d%7===6?"Week "+weekOf(sp.d)+" complete! Next: Week "+(weekOf(sp.d)+1)+".":"Tomorrow: Day "+(sp.d+2)+" — "+DAYS[sp.d+1].title):"";
     if(dayDone(sp.d))sub+='<br><br>📺 Chapter '+(sp.d+1)+' of the story is now unlocked!';
   }
@@ -1142,7 +1657,7 @@ function finish(){
   const acc=sp.right+sp.wrong?Math.round(sp.right/(sp.right+sp.wrong)*100):100;const mins=Math.max(1,Math.round((Date.now()-sp.t0)/60000));
   const np=nextPart();const sameDay=np&&sp.kind==="part"&&np[0]===sp.d;
   $("sessBar").style.width="100%";
-  $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">🎉</div><div class="py md">'+title+'</div><div class="stats" style="width:100%"><div class="stat"><b>⭐ '+sp.xp+'</b><span>XP</span></div><div class="stat"><b>'+acc+'%</b><span>correct</span></div><div class="stat"><b>'+mins+'</b><span>minutes</span></div></div><div class="en">🔥 '+streak()+' day streak</div><p class="small mute">'+sub+'</p></div><div class="bottom">'+(sp.kind==="part"&&dayDone(sp.d)?'<button class="btn primary big" onclick="closeSess();openStory('+sp.d+')">📺 Read Chapter '+(sp.d+1)+'</button>':"")+(sameDay?'<button class="btn primary big" onclick="startPart('+np[0]+','+np[1]+')">Next: '+PART[np[1]].i+' '+PART[np[1]].n+'</button><button class="btn" onclick="closeSess()">Later</button>':'<button class="btn'+(sp.kind==="part"&&dayDone(sp.d)?"":" primary big")+'" onclick="closeSess()">Finish</button>')+'</div>';
+  $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">🎉</div><div class="py md">'+title+'</div><div class="stats" style="width:100%"><div class="stat"><b>⭐ '+sp.xp+'</b><span>XP</span></div><div class="stat"><b>'+acc+'%</b><span>correct</span></div><div class="stat"><b>'+mins+'</b><span>minutes</span></div></div><div class="en">🔥 '+streak()+' day streak</div><p class="small mute">'+sub+'</p></div><div class="bottom">'+(sp.kind==="part"&&dayDone(sp.d)?'<button class="btn primary big" onclick="closeSess();openStory('+sp.d+')">📺 Read Chapter '+(sp.d+1)+'</button>':"")+(sameDay?'<button class="btn primary big" onclick="startPart('+np[0]+','+np[1]+')">Next: '+partInfo(np[0],np[1]).i+' '+partInfo(np[0],np[1]).n+'</button><button class="btn" onclick="closeSess()">Later</button>':'<button class="btn'+(sp.kind==="part"&&dayDone(sp.d)?"":" primary big")+'" onclick="closeSess()">Finish</button>')+'</div>';
 }
 
 
@@ -1202,7 +1717,7 @@ function drawStoryQuiz(){const o=SS.sto,x=STORIES[o.i];R=[];
     const looked=[...o.looked];
     $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">'+x.cover+'</div><div class="py md">'+(x.ch?"Chapter "+x.ch+" finished!":"Story finished!")+'</div><div style="font-size:34px">'+"⭐".repeat(stars)+"☆".repeat(3-stars)+'</div><div class="en">'+ok+' / '+x.q.length+' questions right · +'+xp+' XP</div>'+
       (looked.length?'<div class="note" style="width:100%"><b>Words you looked up</b> — they\'ll come back in your review:<div class="chips2" style="justify-content:flex-start;margin-top:6px">'+looked.map(k=>'<div class="chip2" onclick="say('+r(L[k][0])+')"><b>'+cpy(L[k][1])+'</b><small>'+L[k][2]+'</small></div>').join("")+'</div></div>':'<p class="small mute">You didn\'t need to look up any words. 💪</p>')+(boost?'<p class="small mute">📈 '+boost+' words got a review boost from reading.</p>':"")+
-      '</div><div class="bottom"><button class="btn" onclick="SS.sto=stoNew('+o.i+',false);SS.sto.sayL=[];drawStory()">📖 Read again</button><button class="btn primary big" onclick="closeSess()">Finish</button></div>';return;}
+      (x.cliff?'<div class="cliff">🎬 '+x.cliff+'</div>':"")+'</div><div class="bottom"><button class="btn" onclick="SS.sto=stoNew('+o.i+',false);SS.sto.sayL=[];drawStory()">📖 Read again</button><button class="btn primary big" onclick="closeSess()">Finish</button></div>';return;}
   const q=x.q[o.qi],order=o.order&&o.order.q===o.qi?o.order.a:(o.order={q:o.qi,a:shuffle(q[1].map((_,i)=>i))}).a;
   $("sessBody").innerHTML='<div style="flex:1;text-align:center"><span class="tag gold">Question '+(o.qi+1)+' / '+x.q.length+'</span><div class="ask" style="margin-top:14px">'+q[0]+'</div><div class="opts">'+order.map(i=>'<button class="btn opt" id="sq'+i+'" onclick="stoAns('+i+')">'+q[1][i]+'</button>').join("")+'</div><div id="sqf"></div></div>';}
 function stoAns(i){const o=SS.sto,q=STORIES[o.i].q[o.qi];if(o.qa.length>o.qi)return;const ok=i===0;o.qa.push(ok);beep(ok);
@@ -1226,7 +1741,7 @@ function vMins(i){return Math.round(VDAYS[i].v.reduce((a,x)=>{const m=x[3].repla
 let openV={};
 function renderVideos(){
   const td=vToday(),all=VDAYS.every((_,i)=>vDayDone(i));R=[];
-  let h='<div class="card hero"><div class="small mute">🎬 VIDEO TIME · SEPARATE FROM YOUR LESSON</div><h2 style="margin:6px 0 4px">'+(all?"All video days done! 🏆":"Video Day "+(td+1)+": "+VDAYS[td].t)+'</h2><div class="small mute">'+(all?"Re-watch your favourites — new videos will come with Week 3.":VDAYS[td].v.length+" videos · about "+vMins(td)+" min (watching twice)")+'</div>'+(all?"":'<button class="btn primary big" style="margin-top:12px" onclick="playV('+td+','+VDAYS[td].v.findIndex(x=>!vWatched(x[1]))+')">▶ Continue</button>')+'</div>';
+  let h='<div class="card hero"><div class="small mute">🎬 VIDEO TIME · SEPARATE FROM YOUR LESSON</div><h2 style="margin:6px 0 4px">'+(all?"All video days done! 🏆":"Video Day "+(td+1)+": "+VDAYS[td].t)+'</h2><div class="small mute">'+(all?"Re-watch your favourites — new videos will come with Week 4.":VDAYS[td].v.length+" videos · about "+vMins(td)+" min (watching twice)")+'</div>'+(all?"":'<button class="btn primary big" style="margin-top:12px" onclick="playV('+td+','+VDAYS[td].v.findIndex(x=>!vWatched(x[1]))+')">▶ Continue</button>')+'</div>';
   h+='<div class="card"><div class="wkh" onclick="openV.how=!openV.how;renderVideos()"><h3 style="margin:0">How to watch (for a strong memory)</h3><span class="mute">'+(openV.how?"▲":"▼")+'</span></div>'+(openV.how?'<div class="small" style="line-height:1.6;margin-top:8px">'+Object.values(VTYPE).map(t=>'<b>'+t.i+' '+t.n+':</b> '+t.how).join("<br>")+'<br><br>🗣️ <b>Always speak out loud</b> — mouth memory is stronger than eye memory.<br>🔁 If a video felt hard, watch it again tomorrow before the new ones.</div>':"")+'</div>';
   VDAYS.forEach((D,i)=>{const done=vDayDone(i),n=D.v.filter(x=>vWatched(x[1])).length,isOpen=openV[i]!==undefined?openV[i]:i===td;
     h+='<div class="card"><div class="wkh" onclick="openV['+i+']='+(!isOpen)+';renderVideos()"><div><b>'+(done?"✅ ":"")+'Day '+(i+1)+' · '+D.t+'</b><div class="small mute">'+n+'/'+D.v.length+' watched · ~'+vMins(i)+' min</div></div><span class="mute">'+(isOpen?"▲":"▼")+'</span></div>';
@@ -1287,41 +1802,249 @@ function plToggle(){if(!PL)return;PL.on=!PL.on;PL.tok++;speechSynthesis.cancel()
 function plNext(){if(!PL)return;PL.tok++;speechSynthesis.cancel();PL.on=true;PL.phase="";if(PL.i<PL.items.length-1){PL.i++;playItem();}else plAdvance();}
 function stopPlayer(){if(PL){PL.on=false;PL.tok++;}try{speechSynthesis.cancel();}catch(e){}try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}}
 
-/* ================== VIEWS ================== */
-let cur="learn";
-function show(v){cur=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active",s.id==="v-"+v));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));render();window.scrollTo(0,0);}
-document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
-function render(){R=[];document.body.classList.toggle("nocolor",!S.settings.colors);$("streakChip").textContent="🔥 "+streak();$("xpChip").textContent="⭐ "+(S.xp[today()]||0);
-  ({learn:renderLearn,stories:renderStories,videos:renderVideos,practice:renderPractice,notes:renderNotes,me:renderMe})[cur]();}
+/* =====================================================================
+   WEEK 3 ENGINE — missions · words in new sentences · cat garden · recaps · scroll · Lin · price ear
+   ===================================================================== */
+BANK.forEach(a=>mk(a));
+const loose=a=>{const s={hz:a[0],t:a[1].split(" "),en:a[2]};s.id=s.hz;s.py=spy(s);return s;};
+const endP=s=>({"？":"?","！":"!","。":"."})[s.hz.slice(-1)]||"";
+const canon=k=>({bu2:"bu",yi2:"yi",yi4:"yi",mei:"meiyou"})[k]||k;
+const SIDX={};Object.values(SENTS).forEach(s=>{new Set(tiles(s).map(canon)).forEach(k=>{(SIDX[k]=SIDX[k]||[]).push(s);});});
+const isMission=d=>!!(RAW[d]&&RAW[d].mission);
+const partInfo=(d,p)=>p===2&&isMission(d)?{n:"Mission",i:"🎮"}:PART[p];
 
+/* ---------- a word always comes back in a different sentence ---------- */
+function knownSet(d){const o=new Set();for(let i=0;i<DAYS.length;i++)if(isDone(i,0)||i<=(d===undefined?-1:d))DAYS[i].W.forEach(k=>o.add(k));return o;}
+const allKnown=(s,K)=>tiles(s).every(k=>L[k][3]===2||K.has(canon(k)));
+function sentsFor(k,d){const K=knownSet(d);K.add(k);return(SIDX[k]||[]).filter(s=>tiles(s).length>=2&&tiles(s).length<=9&&allKnown(s,K));}
+function ctxSent(k,d){S.ctx=S.ctx||{};const c=shuffle(sentsFor(k,d)).sort((a,b)=>(S.ctx[a.id]||0)-(S.ctx[b.id]||0));if(!c.length)return null;S.ctx[c[0].id]=(S.ctx[c[0].id]||0)+1;return c[0];}
+
+/* the word is missing from a real sentence. mode: read | ear */
+function rCz(st,b){
+  const s=st.s||ctxSent(st.k,SS.d);if(!s){st.t="lc";return rLc(st,b);}
+  st.s=s;const w=L[st.k],ear=st.mode==="ear",i0=s.t.findIndex(k=>canon(k)===st.k),form=L[s.t[i0]][1];
+  let line="";s.t.forEach((k,i)=>{if(PUN[k])line=line.trimEnd()+PUN[k]+" ";else line+=(i===i0?'<span class="blank">&nbsp;</span>':'<span class="tapw" onclick="say('+r(L[k][0])+')">'+cpy(L[k][1])+'</span>')+" ";});
+  const inS=new Set(tiles(s).map(k=>L[k][1]));
+  const pool=wordPool(SS.d===undefined?maxDay():SS.d,st.k).filter(k=>!inS.has(L[k][1])&&!(ear&&L[k][1]===form));
+  SS.opts=shuffle([{label:cpy(form),ok:true,hz:w[0]}].concat(distinct(st.k,pool,k=>L[k][1],ear?3:3).map(k=>({label:cpy(L[k][1]),hz:L[k][0]}))));
+  st.show={hz:s.hz,py:s.py,en:s.en,k:st.k};
+  b.innerHTML='<div style="flex:1;text-align:center"><div class="ask">'+(ear?"Which word did you hear?":"Which word is missing?")+'</div>'+(ear?'<button class="round huge" onclick="say('+r(s.hz)+')">🔊</button><button class="btn sm ghost" onclick="say('+r(s.hz)+',true)">🐢 slower</button>':(PIC[st.k]&&!st.retry?"":""))+
+    '<div class="sent-line">'+line+'</div>'+(ear?"":'<div class="en">'+s.en+'</div>')+optButtons(SS.opts,"big")+'</div>';
+  if(ear)auto(s.hz);}
+/* hear a word → tap its picture */
+function rPic(st,b){const w=L[st.k];const pool=shuffle(knownWords(Math.max(SS.d,3)).filter(k=>PIC[k]&&k!==st.k&&PIC[k]!==PIC[st.k]));
+  SS.opts=shuffle([{label:PIC[st.k],ok:true}].concat(distinct(st.k,pool,k=>PIC[k],3).map(k=>({label:PIC[k],hz:L[k][0]}))));
+  b.innerHTML='<div style="flex:1;text-align:center"><div class="ask">Tap the picture</div><button class="round huge" onclick="say('+r(w[0])+')">🔊</button><div class="py md">'+cpy(w[1])+'</div><div class="picg">'+SS.opts.map((o,j)=>'<button class="btn opt pico" id="o'+j+'" onclick="pickOpt('+j+')">'+o.label+'</button>').join("")+'</div></div>';auto(w[0]);}
+/* the day starts inside a scene */
+function rOpen(st,b){const o=RAW[st.d].open,s=mk(o.line);
+  b.innerHTML='<div class="flash scene"><span class="tag gold">Day '+(st.d+1)+' · '+DAYS[st.d].title+'</span><div class="bigpic">'+o.pic+'</div><p class="story-t">'+o.txt+'</p><div class="bub" style="max-width:100%" onclick="say('+r(s.hz)+')"><div class="p" style="font-size:24px">'+cpy(s.py)+' 🔊</div><div class="small mute" id="opEn" onclick="event.stopPropagation();this.textContent='+r(s.en)+'">👀 tap to see what it means</div></div><p class="small mute">By the end of today you\'ll know exactly what to say.</p></div>'+cont("Let's go");auto(s.hz,700);}
+
+/* ---------- lightning round ---------- */
+function rSpeed(st,b){const ks=shuffle(st.ks).slice(0,10);const q=ks.map(k=>{const ok=Math.random()<0.5;const o=ok?k:(distinct(k,wordPool(SS.d===undefined?maxDay():SS.d,k).filter(x=>L[x][1]!==L[k][1]),x=>L[x][2],1)[0]||k);return{k,en:L[o][2],ok:L[o][2]===L[k][2]};});
+  SS.sp={q,i:0,right:0,miss:[],t0:0,len:q.length*4000,on:false};
+  b.innerHTML='<div class="flash"><div style="font-size:60px">⚡</div><div class="py md">Lightning round</div><div class="en">'+q.length+' words. True or false?<br>Don\'t think. Just feel it.</div></div><div class="bottom"><button class="btn primary big" onclick="spGo()">Go!</button><button class="btn ghost" onclick="next()">Skip</button></div>';}
+function spGo(){const p=SS.sp;p.on=true;p.t0=Date.now();const tick=()=>{if(!SS||SS.sp!==p||!p.on)return;const left=1-(Date.now()-p.t0)/p.len;const el=$("spBar");if(el)el.style.width=Math.max(0,left*100)+"%";if(left<=0)return spEnd();setTimeout(tick,120);};spDraw();tick();}
+function spDraw(){const p=SS.sp,x=p.q[p.i];if(!x)return spEnd();R=[];$("sessBody").innerHTML='<div class="prog"><i id="spBar" style="width:100%;background:var(--gold);transition:none"></i></div><div class="flash"><div class="small mute">'+(p.i+1)+' / '+p.q.length+'</div><div class="py">'+cpy(L[x.k][1])+'</div><div style="font-size:26px">=</div><div class="en" style="font-size:24px;color:var(--ink)">'+x.en+' ?</div></div><div class="bottom"><div class="grid2"><button class="btn big tf no" onclick="spAns(false)">✗ No</button><button class="btn big tf yes" onclick="spAns(true)">✓ Yes</button></div></div>';}
+function spAns(v){const p=SS.sp;if(!p||!p.on)return;const x=p.q[p.i],ok=v===x.ok;beep(ok);if(ok){p.right++;}else{p.miss.push(x.k);const c=S.cards["w:"+x.k];if(c)schedule(c,0);}p.i++;spDraw();}
+function spEnd(){const p=SS.sp;if(!p.on)return;p.on=false;R=[];const xp=p.right*3;SS.xp+=xp;addXp(xp);SS.right+=p.right;SS.wrong+=p.miss.length;logAct();save();bar();
+  $("sessBody").innerHTML='<div class="flash"><div style="font-size:60px">'+(p.right===p.q.length?"🏆":"⚡")+'</div><div class="py md">'+p.right+' / '+p.q.length+'</div><div class="en">'+(p.right===p.q.length?"Perfect. Your brain is on fire.":p.miss.length?"These escaped you:":"Time's up!")+'</div>'+wordChips(p.miss)+'</div>'+cont();}
+const wordChips=ks=>ks.length?'<div class="chips2">'+[...new Set(ks)].map(k=>'<div class="chip2" onclick="say('+r(L[k][0])+')"><b>'+cpy(L[k][1])+'</b><small>'+L[k][2]+'</small></div>').join("")+'</div>':"";
+
+/* ================== MISSIONS ================== */
+function mVal(m,v){const k=m.meter[5];return k==="yuan"?"¥"+v.toLocaleString("en-US"):k==="hearts"?("❤️".repeat(Math.max(0,v))||"👻"):k==="min"?v+" min":v+"%";}
+function rMis(st,b){const m=RAW[st.d].mission;SS.ms={d:st.d,i:-1,v:m.meter[2],miss:0,bad:[],done:false,en:false};drawMis();}
+function misLine(a,v){return loose(withPrice(a,v));}
+function drawMis(){const o=SS.ms,m=RAW[o.d].mission,n=m.turns.length;R=[];const b=$("sessBody");
+  if(o.i<0){b.innerHTML='<div class="flash scene"><span class="tag">🎮 Mission</span><div class="bigpic">'+RAW[o.d].open.pic+'</div><div class="py md">'+m.title+'</div><p class="story-t">'+m.stake+'</p><div class="meter big">'+m.meter[0]+' '+m.meter[1]+': <b>'+mVal(m,o.v)+'</b></div><p class="small mute">You choose what to say. Then you say it out loud.</p></div><div class="bottom"><button class="btn primary big" onclick="SS.ms.i=0;misTurn()">Start ▶</button></div>';return;}
+  if(o.i>=n){const st=o.miss===0?3:o.miss<=2?2:1;S.mis=S.mis||{};S.mis[o.d]=Math.max(S.mis[o.d]||0,st);const xp=20+st*15;SS.xp+=xp;addXp(xp);logAct();save();bar();beep(true);
+    b.innerHTML='<div class="flash scene"><div class="bigpic">'+(st===3?"🏆":st===2?"😎":"😅")+'</div><div class="py md">'+(st===3?"Perfect run!":st===2?"Mission complete!":"You made it… somehow!")+'</div><div style="font-size:34px">'+"⭐".repeat(st)+"☆".repeat(3-st)+'</div><div class="meter big">'+m.meter[0]+' '+m.meter[1]+': <b>'+mVal(m,o.v)+'</b></div><p class="small mute">'+(o.miss?o.miss+" funny moment"+(o.miss>1?"s":"")+". ":"Not one wrong word. ")+'+'+xp+' XP</p></div><div class="bottom">'+(st<3?'<button class="btn" onclick="rMis({d:'+o.d+'})">🔁 Try for 3 stars</button>':"")+'<button class="btn primary big" onclick="next()">Continue</button></div>';return;}
+  const t=m.turns[o.i],s=misLine(t.s,o.v0),sh=o.done;
+  const opts=o.order.map(j=>{const x=j<0?t.g:t.b[j][0],used=o.bad.includes(j);const q=loose(x);return'<button class="btn opt mopt'+(used?" wrong":"")+(sh&&j<0?" right":"")+'" '+(used||sh?"disabled":"")+' onclick="misPick('+j+')">'+cpy(q.py)+'</button>';}).join("");
+  const last=o.bad.length?t.b[o.bad[o.bad.length-1]]:null;const g=loose(t.g);
+  b.innerHTML='<div style="flex:1"><div class="row" style="justify-content:space-between"><span class="small mute">🎮 '+m.title+' · '+(o.i+1)+'/'+n+'</span><span class="meter'+(o.fx?" "+o.fx:"")+'">'+m.meter[0]+' '+mVal(m,o.v)+'</span></div>'+
+   '<div class="npc"><div class="face">'+(FACE[t.who]||"🧑")+'</div><div class="bub" onclick="misSay()"><div class="who">'+WHO[t.who]+(t.fast?' 💨 very fast':"")+'</div><div class="p'+(t.fast&&!o.en&&!sh?" blur":"")+'">'+cpy(s.py)+'</div>'+(o.en||sh?'<div class="e">'+s.en+'</div>':'<div class="small mute">🔊 tap to hear again</div>')+'</div></div>'+
+   (o.en||sh?"":'<div style="text-align:center"><button class="btn sm ghost" onclick="SS.ms.en=true;drawMis()">👀 What did they say?</button></div>')+
+   (t.h?'<div class="note" style="max-width:none">🎬 '+t.h+'</div>':"")+
+   (sh?'<div class="outc good"><b>✅ '+t.go+'</b><div class="bub me" style="margin:10px 0 0 auto" onclick="say('+r(g.hz)+')"><div class="who">You</div><div class="p">'+cpy(g.py)+'</div><div class="e">'+g.en+'</div></div></div>'+speakBox(g.hz,g.py):
+     (last?'<div class="outc bad"><div class="small">You said: “'+last[0][2]+'”</div><b>'+last[1]+'</b></div>':"")+'<div class="small mute" style="margin:10px 0 4px">What do you say?</div><div class="opts" style="margin-top:0">'+opts+'</div>')+
+   '</div>'+(sh?'<div class="bottom"><button class="btn primary big" onclick="SS.ms.i++;misTurn()">'+(o.i===n-1?"Finish":"Next ▶")+'</button></div>':"");
+  o.fx="";$("sessBar").style.width=((SS.i+(o.i+(sh?1:0))/n)/SS.steps.length*100)+"%";}
+function misTurn(){const o=SS.ms,m=RAW[o.d].mission;o.bad=[];o.done=false;o.en=false;o.v0=o.v;stopMic();const t=m.turns[o.i];if(t){o.order=shuffle([-1].concat(t.b.map((_,j)=>j)));drawMis();$("sessBody").scrollTop=0;setTimeout(()=>{if(SS&&SS.ms===o)misSay();},350);}else drawMis();}
+function misSay(){const o=SS.ms,t=RAW[o.d].mission.turns[o.i];if(!t)return;const s=misLine(t.s,o.v0);if(t.fast&&!o.done&&!o.en)speakIn(s.hz,"zh-CN",1.8);else say(s.hz,!!t.slow);}
+function misPick(j){const o=SS.ms,m=RAW[o.d].mission,t=m.turns[o.i];if(o.done)return;const ok=j<0;beep(ok);
+  if(ok){o.v+=m.meter[3];o.done=true;o.fx=m.meter[3]?"up":"";SS.right++;tiles(loose(t.g)).forEach(k=>{const c=S.cards["w:"+canon(k)];if(c&&c.due<=sod(Date.now())+DAY-1&&strength(c)>=2)schedule(c,2);});say(t.g[0]);}
+  else{o.v+=m.meter[4];if(["hearts","pct","min"].includes(m.meter[5]))o.v=Math.max(0,o.v);o.bad.push(j);o.miss++;o.fx="down";SS.wrong++;say(t.b[j][0][0]);}
+  save();drawMis();const b=$("sessBody");if(ok)b.scrollTop=b.scrollHeight;}
+function startMission(d){if(SS)closeSess();openSess({kind:"mission",d,steps:[{t:"mis",d}]});}
+
+/* ================== CAT GARDEN — review, one word per cat, three meals a day ================== */
+const CATS=[["老板","Lǎobǎn","the boss",["#2f3036","#45464e","#f4c542"]],["饭","Fàn","rice",["#f4f0e8","#fff","#5aa9d6"]],["茶","Chá","tea",["#e58e35","#f7c98d","#4c9a52"]],["快","Kuài","fast",["#8d95a3","#c9ced8","#e2b33c"]],["新","Xīn","new",["#b48657","#e8cfae","#5b8f3c"]]];
+const MEAL=[["🌅","Breakfast"],["☀️","Lunch"],["🌙","Dinner"]],MEALNEXT=["Lunch from 11:00","Dinner from 17:00","Breakfast tomorrow morning"];
+function slotNow(){const h=new Date().getHours();return h>=4&&h<11?0:h>=11&&h<17?1:2;}
+const slotKey=()=>dkey(new Date(Date.now()-4*36e5))+":"+slotNow();
+function CS(){if(!S.cats)S.cats={fed:{},n:0,h:[0,0,0,0,0]};return S.cats;}
+const mealDone=()=>!!CS().fed[slotKey()];
+const mealsToday=()=>{const d=slotKey().split(":")[0];return[0,1,2].map(i=>!!CS().fed[d+":"+i]);};
+const ITEMS=[[1,"a bowl","🥣"],[3,"a wooden shelter","🛖"],[6,"a plant","🪴"],[10,"a red lantern","🏮"],[15,"an e-bike","🛵"],[21,"a tree","🌳"],[28,"a fox visits","🦊"],[36,"a bear visits","🐻"],[45,"a tea table","🫖"]];
+const nextItem=()=>ITEMS.find(x=>x[0]>CS().n);
+function catG(i,mood){const[c,l,e]=CATS[i][3],ink=i===0?"#111":"#3a2d25";
+  const eyes=mood==="happy"?'<path d="M33 41q5-6 10 0M57 41q5-6 10 0" stroke="'+(i===0?"#f4c542":ink)+'" stroke-width="3" fill="none" stroke-linecap="round"/>':'<ellipse cx="38" cy="40" rx="6" ry="7" fill="'+e+'"/><ellipse cx="62" cy="40" rx="6" ry="7" fill="'+e+'"/><ellipse cx="38" cy="40" rx="2.4" ry="6" fill="#111"/><ellipse cx="62" cy="40" rx="2.4" ry="6" fill="#111"/>';
+  const stripes=i===4||i===2?'<path d="M44 16v9M50 14v11M56 16v9M24 78h9M67 78h9M23 87h8M69 87h8" stroke="'+(i===4?"#7d5632":"#b5651d")+'" stroke-width="3.4" stroke-linecap="round"/>':"";
+  return'<path class="tail" d="M74 98q24-2 18-26" stroke="'+c+'" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="82" rx="28" ry="25" fill="'+c+'"/><ellipse cx="50" cy="88" rx="14" ry="17" fill="'+l+'"/><path d="M24 26 L22 4 L42 16Z M76 26 L78 4 L58 16Z" fill="'+c+'"/><path d="M27 21 L26 10 L37 17Z M73 21 L74 10 L63 17Z" fill="#f2a6a0"/><circle cx="50" cy="38" r="28" fill="'+c+'"/>'+stripes+'<ellipse cx="50" cy="52" rx="13" ry="9" fill="'+l+'"/>'+eyes+'<path d="M46.5 48h7l-3.5 4z" fill="#e58a86"/>'+(mood==="hungry"?'<ellipse cx="50" cy="57" rx="4" ry="4.5" fill="#8c3b3b"/>':'<path d="M50 52q-4 6-8 2M50 52q4 6 8 2" stroke="'+(i===0?"#999":ink)+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>')+'<path d="M22 48l12 3M21 55l13-1M78 48l-12 3M79 55l-13-1" stroke="'+(i===0?"#aaa":"#6b5a4f")+'" stroke-width="1.2"/><ellipse cx="39" cy="106" rx="8" ry="5" fill="'+l+'"/><ellipse cx="61" cy="106" rx="8" ry="5" fill="'+l+'"/>';}
+const catSvg=(i,m,sz)=>'<svg viewBox="0 0 100 114" width="'+sz+'" height="'+Math.round(sz*1.14)+'" class="cat '+m+'">'+catG(i,m)+'</svg>';
+function garden(mood){const n=CS().n,sl=slotNow(),sky=[["#ffd9b0","#ffeede"],["#a9dcff","#e6f6ff"],["#16203f","#3b3f73"]][sl];const has=x=>n>=x;
+  const pos=[[18,132,62],[82,146,66],[150,138,64],[216,148,62],[276,134,62]];
+  return'<svg viewBox="0 0 350 230" class="gard"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs><rect width="350" height="230" fill="url(#sky)"/>'+
+  (sl===2?'<circle cx="296" cy="38" r="17" fill="#fbf3cf"/><circle cx="288" cy="33" r="15" fill="#1c2648"/>'+[[40,30],[90,52],[140,24],[200,46],[250,20],[330,80]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.6" fill="#fff"/>').join(""):'<circle cx="'+(sl?290:60)+'" cy="'+(sl?38:78)+'" r="20" fill="#ffd45e"/>')+
+  '<path d="M0 116q90-34 180-10t170-8v132H0z" fill="'+(sl===2?"#27503a":"#8cc46f")+'"/><path d="M0 150q120-20 350-6v90H0z" fill="'+(sl===2?"#1f4330":"#76b35b")+'"/>'+
+  Array.from({length:12},(_,i)=>'<rect x="'+(6+i*30)+'" y="92" width="8" height="34" rx="2" fill="'+(sl===2?"#5b4636":"#c79b6b")+'"/>').join("")+'<rect x="0" y="100" width="350" height="5" fill="'+(sl===2?"#4d3a2c":"#b58857")+'"/>'+
+  (has(3)?'<g transform="translate(120 66)"><rect x="6" y="26" width="98" height="46" rx="4" fill="#9a6b3f"/><rect x="16" y="36" width="78" height="36" fill="#5d3d22"/><rect x="16" y="36" width="78" height="36" fill="#dff3ff" opacity=".35"/><path d="M-4 30L55 2l59 28z" fill="#7a4f2b"/><path d="M-4 30L55 2l59 28" stroke="#cfe9f7" stroke-width="4" fill="none" opacity=".8"/></g>':"")+
+  [[6,8,122,28],[10,300,92,26],[15,238,122,40],[21,318,128,46],[28,44,120,30],[36,268,112,34],[45,96,124,30]].map(a=>{const it=ITEMS.find(x=>x[0]===a[0]);return has(a[0])?'<text x="'+a[1]+'" y="'+a[2]+'" font-size="'+a[3]+'">'+it[2]+'</text>':"";}).join("")+
+  pos.map((p,i)=>'<g transform="translate('+p[0]+' '+p[1]+') scale('+(p[2]/100)+')"><g class="catw '+mood+'" style="animation-delay:'+(i*.18)+'s">'+catG(i,mood)+'</g></g>').join("")+
+  (has(1)?'<text x="164" y="226" font-size="20">🥣</text>':"")+'</svg>';}
+function mealWords(n){const got=[];const add=ks=>ks.forEach(k=>{if(got.length<n&&!got.includes(k))got.push(k);});add(reviewKeys());if(got.length<n)add(weakKeys(40).filter(k=>S.cards[k].last!==today()));if(got.length<n)add(shuffle(weakKeys(60)));return got.map(k=>k.slice(2));}
+function wordStep(k,x){const c=S.cards["w:"+k],st=strength(c),has=sentsFor(k).length>0;const m=!has?"say":st<=1?"read":st===2?pick(["read","ear"]):pick(["ear","say","read"]);
+  return Object.assign(m==="say"?{t:"qf",k,mode:"speak"}:{t:"cz",k,mode:m},x||{});}
+function startMeal(extra){const ks=mealWords(5);if(ks.length<5){toast("Learn a few words first, then feed the cats 🐈");return;}const cs=shuffle([0,1,2,3,4]);if(SS)closeSess();
+  openSess({kind:"feed",extra:!!extra||mealDone(),d:maxDay(),fed:new Set(),ks,steps:ks.map((k,i)=>wordStep(k,{cat:cs[i]}))});}
+function catStrip(st){return'<div class="cstrip">'+CATS.map((c,i)=>'<div class="cs'+(SS.fed.has(i)?" fed":st.cat===i?" now":"")+'">'+catSvg(i,SS.fed.has(i)?"happy":"hungry",46)+'<small>'+(SS.fed.has(i)?"🐟":c[1])+'</small></div>').join("")+'</div>';}
+function finishMeal(){const sp=SS,c=CS();c.n++;CATS.forEach((_,i)=>c.h[i]=(c.h[i]||0)+1);if(!sp.extra){c.fed[slotKey()]=1;const ks=Object.keys(c.fed).sort();ks.slice(0,-30).forEach(k=>delete c.fed[k]);}
+  T().rev++;SS.xp+=10;addXp(10);logAct();save();$("sessBar").style.width="100%";R=[];const got=ITEMS.find(x=>x[0]===c.n),ni=nextItem(),lin=linReady();
+  $("sessBody").innerHTML='<div class="flash">'+garden("happy")+'<div class="py md">'+MEAL[slotNow()][1]+' is served! 🐟</div>'+(got?'<div class="hook" style="text-align:center"><b>New in your garden: '+got[1]+' '+got[2]+'</b></div>':ni?'<div class="small mute">'+(ni[0]-c.n)+' more meal'+(ni[0]-c.n>1?"s":"")+' until something new appears in the garden.</div>':"")+
+   '<div class="small mute">Today\'s bowl:</div>'+wordChips(sp.ks)+(sp.extra?"":'<p class="small mute">Next: '+MEALNEXT[slotNow()]+'. Words you missed will come back then, in a new sentence.</p>')+'</div><div class="bottom">'+(lin?'<button class="btn primary big" onclick="closeSess();openLin()">💬 Lin wrote to you</button>':"")+'<button class="btn'+(lin?"":" primary big")+'" onclick="closeSess()">Done</button></div>';}
+function renderCats(){const done=mealDone(),mt=mealsToday(),c=CS(),ni=nextItem();R=[];const ws=Object.keys(S.cards).filter(k=>k.startsWith("w:")&&L[k.slice(2)]);
+  const g=[0,0,0];ws.forEach(k=>{const s=strength(S.cards[k]);g[s<=1?0:s<=3?1:2]++;});
+  let h='<div class="card gcard">'+garden(done?"happy":"hungry")+'<div style="padding:14px 16px"><h2 style="margin:0 0 4px">'+(done?"Everybody is full 😸":MEAL[slotNow()][0]+" "+MEAL[slotNow()][1]+" time!")+'</h2><div class="small mute">'+(done?"Next: "+MEALNEXT[slotNow()]+".":"5 cats, 5 words, 1 minute. Every word comes in a new sentence.")+'</div><div class="meals">'+MEAL.map((m,i)=>'<span class="'+(mt[i]?"ok":i===slotNow()?"now":"")+'">'+(mt[i]?"✓":m[0])+' '+m[1]+'</span>').join("")+'</div><button class="btn '+(done?"":"primary big")+'" onclick="startMeal('+done+')">'+(done?"🍚 Second helping (5 more words)":"🐟 Feed the cats")+'</button></div></div>';
+  h+='<div class="card"><h3>The cats</h3><div class="catrow">'+CATS.map((x,i)=>'<div onclick="say(\''+x[0]+'\')">'+catSvg(i,done?"happy":"calm",54)+'<b>'+cpy(x[1])+'</b><small>'+x[2]+'</small><small>❤️ '+(c.h[i]||0)+'</small></div>').join("")+'</div>'+(ni?'<p class="small mute" style="margin:10px 0 0">'+ni[2]+' '+(ni[0]-c.n)+' more meal'+(ni[0]-c.n>1?"s":"")+' until: '+ni[1]+'</p>':"")+'</div>';
+  h+='<div class="card"><h3>🧠 Your memory</h3>'+(ws.length?'<div class="stack"><i style="flex:'+g[0]+';background:var(--red)"></i><i style="flex:'+g[1]+';background:var(--gold)"></i><i style="flex:'+g[2]+';background:var(--green)"></i></div><div class="small mute" style="display:flex;justify-content:space-between"><span>🔴 '+g[0]+' weak</span><span>🟡 '+g[1]+' growing</span><span>🟢 '+g[2]+' strong</span></div>':'<p class="mute small">Your words will grow here.</p>')+
+   weeksDone().map(w=>{const H=health(w),rc=(S.recaps||{})[w];return'<div class="plan"><div class="t"><b>Week '+w+'</b><div class="small mute">'+(rc?"Last recap: "+rc.s+"% right":"No recap yet")+'</div><div class="prog" style="margin-top:6px"><i style="width:'+H+'%;background:var(--'+(H<50?"red":H<75?"gold":"green")+')"></i></div></div><button class="btn sm'+(needRecap()===w?" primary":"")+'" onclick="startRecap('+w+')">🎬 Recap</button></div>';}).join("")+'</div>';
+  $("v-cats").innerHTML=h;}
+
+/* ================== WEEK RECAPS ================== */
+const weekDays=w=>DAYS.map((_,d)=>d).filter(d=>weekOf(d)===w);
+const weeksDone=()=>[...new Set(DAYS.map((_,d)=>weekOf(d)))].filter(w=>weekDays(w).every(dayDone));
+const weekWords=w=>weekDays(w).flatMap(d=>DAYS[d].W).filter(goodWord);
+/* estimate of how much of a week you still remember: fades with time since each word was last seen */
+function health(w){const ws=weekWords(w);let t=0;ws.forEach(k=>{const c=S.cards["w:"+k];if(!c)return;if(!c.reps){t+=.3;return;}const el=Math.max(0,(Date.now()-(c.due-c.ivl*DAY))/DAY-0.5);t+=Math.pow(2,-el/(Math.max(1,c.ivl)*1.8));});return Math.round(t/Math.max(1,ws.length)*100);}
+function needRecap(){if(T().recap)return 0;const R0=S.recaps||{};const ds=x=>(Date.now()-new Date(x+"T12:00").getTime())/DAY;for(const w of weeksDone()){if(!R0[w])return w;}for(const w of weeksDone()){if(health(w)<50&&ds(R0[w].t)>=5)return w;}return 0;}
+function startRecap(w){const ds=weekDays(w),last=ds[ds.length-1],K=knownSet();
+  const ws=weekWords(w).filter(k=>sentsFor(k).length).sort((a,b)=>strength(S.cards["w:"+a])-strength(S.cards["w:"+b])||Math.random()-.5);
+  const A=ws.slice(0,12),B=shuffle(ws.slice(12)).slice(0,4),pickd=shuffle(A.concat(B));
+  const lines=ds.map(d=>{const x=STORIES.find(s=>s.ch===d+1);const ls=x.pages.flatMap(p=>p.lines).filter(l=>tiles(l.s).length>=3&&tiles(l.s).length<=8);return{c:x.cover,t:x.title,l:pick(ls.length?ls:x.pages[0].lines)};});
+  const sp=shuffle(ds.flatMap(d=>DAYS[d].S).filter(s=>tiles(s).length>=3));
+  const st=[{t:"prev",w,lines},{t:"info",title:"Round 1 · Ears 👂",text:"Listen to real sentences. Which word is missing?"}];
+  pickd.slice(0,5).forEach(k=>st.push({t:"cz",k,mode:"ear"}));
+  st.push({t:"info",title:"Round 2 · New sentences 🧩",text:"Old words, new situations. This is where they stick."});pickd.slice(5).forEach(k=>st.push({t:"cz",k,mode:"read"}));
+  st.push({t:"speed",ks:weekWords(w)});
+  st.push({t:"info",title:"Round 3 · Your mouth 🗣️",text:"Build two, then say three out loud."});sp.slice(0,2).forEach(s=>st.push({t:"build",s,mode:"en"}));sp.slice(2,5).forEach(s=>st.push({t:"speak",s}));
+  if(SS)closeSess();openSess({kind:"recap",w,d:last,steps:st});}
+function rPrev(st,b){SS.pv={i:-1,on:false};
+  b.innerHTML='<div style="flex:1"><div style="text-align:center"><span class="tag gold">🎬 Week '+st.w+' recap</span><h2 style="margin:10px 0 2px">Previously, in Ali\'s adventure…</h2><p class="small mute" style="margin:0 0 10px">Play it like the start of a TV episode. Try to understand before you read the English.</p></div>'+st.lines.map((x,i)=>'<div class="pvl" id="pv'+i+'" onclick="pvStop();say('+r(x.l.s.hz)+');this.classList.add(\'open\')"><span class="pvc">'+x.c+'</span><div><div class="small mute">'+x.t+'</div><div class="p">'+cpy(x.l.s.py)+'</div><div class="e">'+x.l.s.en+'</div></div></div>').join("")+'</div><div class="bottom"><div class="grid2"><button class="btn big" id="pvB" onclick="pvPlay()">▶ Play</button><button class="btn primary big" onclick="pvStop();next()">Round 1 ▶</button></div></div>';}
+function pvStop(){if(SS&&SS.pv){SS.pv.on=false;SS.pv.tk=(SS.pv.tk||0)+1;}try{speechSynthesis.cancel();}catch(e){}const b=$("pvB");if(b)b.textContent="▶ Play";}
+function pvPlay(){const p=SS.pv;if(p.on)return pvStop();p.on=true;const tk=p.tk=(p.tk||0)+1,ls=SS.steps[SS.i].lines;$("pvB").textContent="⏸ Stop";let i=0;const go=()=>{if(!SS||SS.pv!==p||p.tk!==tk||!p.on)return;document.querySelectorAll(".pvl").forEach((e,n)=>e.classList.toggle("on",n===i));if(i>=ls.length)return pvStop();const el=$("pv"+i);if(el){el.classList.add("open");el.scrollIntoView({block:"center",behavior:"smooth"});}say(ls[i++].l.s.hz,false,()=>setTimeout(go,900));};go();}
+function finishRecap(){const sp=SS,acc=sp.right+sp.wrong?Math.round(sp.right/(sp.right+sp.wrong)*100):100;S.recaps=S.recaps||{};S.recaps[sp.w]={t:today(),s:acc,n:((S.recaps[sp.w]||{}).n||0)+1};T().recap=1;logAct();save();$("sessBar").style.width="100%";R=[];
+  const weak=weekWords(sp.w).filter(k=>S.cards["w:"+k]&&strength(S.cards["w:"+k])<=1).slice(0,10);
+  $("sessBody").innerHTML='<div class="flash"><div style="font-size:60px">'+(acc>=85?"🏆":acc>=65?"💪":"🌱")+'</div><div class="py md">Week '+sp.w+' recap: '+acc+'%</div><div class="en">'+(acc>=85?"This week is really yours now.":acc>=65?"Most of it is still there.":"Good that you came back. It was starting to fade.")+'</div>'+(weak.length?'<div class="small mute">The cats will bring these back to you:</div>'+wordChips(weak):"")+'</div><div class="bottom"><button class="btn primary big" onclick="closeSess()">Finish</button></div>';}
+
+/* ================== LIN ================== */
+function LS(){if(!S.lin)S.lin={i:0,log:[],slots:{}};return S.lin;}
+function nyNow(){const d=new Date(),m=d.getMonth()+1,x=d.getDate();return(m===12&&x===31)||(m===1&&x<=3);}
+function linNext(){const o=LS();if(nyNow()&&!o.ny&&Object.keys(S.cards).length)return{m:LIN_NY,ny:true};const m=LIN[o.i];return m&&dayDone(Math.min(m.d,13))&&(m.d<=13||isDone(m.d,0))?{m}:null;}
+const linReady=()=>!LS().slots[slotKey()]&&!!linNext();
+function openLin(){if(SS)closeSess();openSess({kind:"lin",steps:[{t:"lin"}]});}
+function linBub(s,me){return'<div class="bub'+(me?" me":"")+'"><div class="swords">'+s.t.map(k=>PUN[k]?'<span class="pu">'+PUN[k]+'</span>':stoWord(k)).join("")+'<span class="pu">'+endP(s)+'</span></div><div class="srow"><button class="btn sm ghost" onclick="say('+r(s.hz)+')">🔊</button><span class="small mute" onclick="this.textContent='+r(s.en)+'">👀 English</span></div></div>';}
+function rLin(st,b){const o=LS(),nx=linReady()?linNext():null;SS.sto={looked:new Set(),reading:false,pg:-1,i:0};SS.lin={nx,done:!nx};drawLin();if(nx)setTimeout(()=>say(nx.m.l[0]),500);}
+function drawLin(){const o=LS(),x=SS.lin,b=$("sessBody");R=[];const old=o.log.slice(x.picked?-3:-2);const M=i=>i===-1?LIN_NY:LIN[i];
+  let h='<div style="flex:1"><div class="lhead"><div class="face sm">👩</div><div><b>Lin</b><div class="small mute">'+(x.typing?"typing…":"online")+'</div></div></div><div class="dlg">';
+  old.filter(e=>M(e[0])).forEach((e,n)=>{const m=M(e[0]),cur=x.picked&&n===old.length-1;h+=linBub(loose(m.l))+linBub(loose(m.r[e[1]][0]),true)+(cur&&x.typing?'<div class="bub"><div class="p">• • •</div></div>':linBub(loose(m.r[e[1]][1])));});
+  if(x.nx&&!x.picked)h+=linBub(loose(x.nx.m.l));
+  h+='</div></div><div class="bottom">';
+  if(x.nx&&!x.picked)h+='<div class="small mute" style="text-align:center">Choose your answer:</div>'+x.nx.m.r.map((q,j)=>'<button class="btn" onclick="linPick('+j+')">'+cpy(loose(q[0]).py)+'</button>').join("");
+  else if(x.picked&&!x.typing){const s=loose(x.nx.m.r[x.j][0]);h+='<div class="small mute" style="text-align:center">Now say your answer out loud:</div>'+speakBox(s.hz,s.py)+'<button class="btn primary big" onclick="closeSess()">Done</button>';}
+  else if(!x.nx)h+='<p class="small mute" style="text-align:center">'+(o.i>=LIN.length?"That's the whole story for now. More with Week 4.":LS().slots[slotKey()]?"Lin writes again: "+["after 11:00","after 17:00","tomorrow morning"][slotNow()]+".":"Lin is waiting for your next lesson. Then she'll write again.")+'</p><button class="btn primary big" onclick="closeSess()">Close</button>';
+  b.innerHTML=h+'</div><div id="wpop" class="wpop hidden"></div>';b.scrollTop=b.scrollHeight;}
+function linPick(j){const o=LS(),x=SS.lin,m=x.nx.m;x.picked=true;x.j=j;x.typing=true;o.log.push([x.nx.ny?-1:o.i,j]);o.log=o.log.slice(-8);if(x.nx.ny)o.ny=1;else o.i++;o.slots={};o.slots[slotKey()]=1;SS.xp+=10;addXp(10);logAct();T().lin=1;save();bar();drawLin();
+  say(m.r[j][0][0],false,()=>setTimeout(()=>{if(!SS||SS.lin!==x)return;x.typing=false;drawLin();say(m.r[j][1][0]);},700));}
+
+/* ================== PRICE EAR ================== */
+function priceSent(n){const t=numTok(n).concat("kuai");const s={hz:t.map(k=>L[k][0]).join(""),t,en:n.toLocaleString("en-US")+" yuan"};s.py=t.map(k=>L[k][1]).join(" ");s.id="price"+n;return s;}
+function priceOpts(n){const o=new Set([n]);const ds=String(n).split("");let g=0;while(o.size<4&&g++<200){const c=ds.slice();const m=Math.random();if(m<.35&&c.length>1){const i=Math.floor(Math.random()*(c.length-1));[c[i],c[i+1]]=[c[i+1],c[i]];}else{const i=Math.floor(Math.random()*c.length);if(c[i]==="0"&&Math.random()<.7)continue;c[i]=String(1+Math.floor(Math.random()*9));}if(c[0]!=="0"){const v=+c.join("");if(v>0)o.add(v);}}return shuffle([...o]);}
+function randPrice(lv){const f=(a,b,s)=>Math.round((a+Math.random()*(b-a))/s)*s;return lv<=1?f(11,99,1):lv===2?f(101,999,Math.random()<.5?10:5):lv===3?f(1000,9900,Math.random()<.7?100:10):f(10000,99000,1000);}
+function rPr(st,b){const s=st.s=st.s||priceSent(st.n);SS.opts=priceOpts(st.n).map(v=>({label:"¥"+v.toLocaleString("en-US"),ok:v===st.n}));
+  b.innerHTML='<div style="flex:1;text-align:center"><div class="ask">How much did she say?</div><div class="face" style="margin:0 auto">👩‍💼</div><button class="round huge" onclick="say('+r(s.hz)+')">🔊</button><button class="btn sm ghost" onclick="say('+r(s.hz)+',true)">🐢 slower</button><div class="picg">'+SS.opts.map((o,j)=>'<button class="btn opt" style="text-align:center;font-size:22px" id="o'+j+'" onclick="pickOpt('+j+')">'+o.label+'</button>').join("")+'</div></div>';auto(s.hz);}
+const priceMax=()=>isDone(16,0)?4:1;
+function startPrice(){if(!isDone(4,0)){toast("Unlocks after the numbers on Day 5 🔢");return;}S.plv=Math.min(S.plv||1,priceMax());const lv=S.plv;if(SS)closeSess();openSess({kind:"price",lv,d:maxDay(),steps:Array.from({length:8},()=>({t:"pr",n:randPrice(lv)}))});}
+function finishPrice(){const sp=SS,ok=sp.wrong<=1,up=ok&&sp.lv<priceMax();if(up)S.plv=sp.lv+1;logAct();save();$("sessBar").style.width="100%";R=[];
+  $("sessBody").innerHTML='<div class="flash"><div style="font-size:60px">'+(ok?"👂🏆":"👂")+'</div><div class="py md">'+(ok?"Supplier ears!":"Good training!")+'</div><div class="en">Level '+sp.lv+': '+["","11–99","101–999","1,000–9,900","10,000–99,000"][sp.lv]+' yuan</div>'+(up?'<div class="hook"><b>Level '+S.plv+' unlocked:</b> bigger prices.</div>':sp.lv>=priceMax()&&priceMax()===1?'<div class="small mute">Hundreds and thousands unlock on Day 17.</div>':"")+'</div><div class="bottom"><button class="btn primary big" onclick="startPrice()">Again ▶</button><button class="btn" onclick="closeSess()">Finish</button></div>';}
+
+/* ================== WORD PAGE — every sentence you've met it in ================== */
+function openWord(k){if(SS)closeSess();openSess({kind:"word",steps:[{t:"wpage",k}]});}
+function rWpage(st,b){const k=st.k,w=L[k],c=S.cards["w:"+k],ss=sentsFor(k).sort((a,b)=>tiles(a).length-tiles(b).length).slice(0,14);
+  b.innerHTML='<div style="flex:1"><div style="text-align:center">'+(PIC[k]?'<div class="bigpic">'+PIC[k]+'</div>':"")+'<div class="py">'+cpy(w[1])+'</div><div class="hz">'+w[0]+'</div><div class="en">'+w[2]+(c?" "+bars(strength(c)):"")+'</div></div>'+(HOOK[k]?'<div class="hook" style="max-width:none">🪝 '+HOOK[k]+'</div>':"")+(TIP[k]?'<div class="note" style="max-width:none;margin-top:6px">💡 '+TIP[k]+'</div>':"")+speakBox(w[0],w[1],true)+'<h3 style="margin:14px 0 8px">In '+ss.length+' sentences</h3>'+ss.map(s=>exRow(s,true)).join("")+'</div><div class="bottom"><button class="btn primary big" onclick="closeSess()">Close</button></div>';auto(w[0]);}
+
+/* ================== SCROLL ================== */
+let FD=null;
+const GR=["#7b1226,#d23a4c","#0f3d5c,#2b86b5","#1d4d34,#3f9c67","#5a3a0a,#c98a1b","#3b2466,#7f55c7","#5c1f45,#b8478c","#22384a,#4f7c98"];
+function feedMute(){S.settings.fsnd=S.settings.fsnd===false;save();const b=$("fmute");if(b)b.textContent=S.settings.fsnd===false?"🔇":"🔊";if(S.settings.fsnd===false)try{speechSynthesis.cancel();}catch(e){}}
+function fPool(){const K=knownSet();return{K,ws:shuffle([...K].filter(k=>goodWord(k)&&S.cards["w:"+k])).sort((a,b)=>(FD.used[a]||0)-(FD.used[b]||0)||strength(S.cards["w:"+a])-strength(S.cards["w:"+b])+(Math.random()-.5)*3)};}
+function fCard(n){const i=FD.n++,g=GR[i%GR.length];const wrap=(inner,hz,k)=>'<div class="fc" data-hz="'+(hz||"")+'" data-n="'+i+'" style="background:linear-gradient(160deg,'+g+')"><div class="fin">'+inner+'</div></div>';
+  if(i>0&&i%20===0)return wrap('<div class="fe">🍵</div><div class="ft">'+i+' cards. Nice.</div><p>That\'s real learning, not just scrolling. This is a good place to stop and drink some chá.</p><p class="fs">…or keep swiping. Your choice.</p>');
+  const {ws}=fPool();const kind=i===0?"s":["s","s","f","g","s","j","s","f","p","h"][i%10];
+  const nextFact=()=>{S.facts=S.facts||[];let ids=FACTS.map((_,x)=>x).filter(x=>!S.facts.includes(x));if(!ids.length){S.facts=[];ids=FACTS.map((_,x)=>x);}const x=pick(ids);S.facts.push(x);return FACTS[x];};
+  if(kind==="p"&&isDone(4,0)){const n=randPrice(pick([1,2,3].filter(x=>x<=priceMax()))),s=priceSent(n);return wrap('<div class="fl">👂 Price check</div><div class="fe">👩‍💼</div><button class="fbig" onclick="event.stopPropagation();say(\''+s.hz+'\')">🔊 How much?</button><div class="fopts">'+priceOpts(n).slice(0,4).map(v=>'<button onclick="fQ(this,'+(v===n)+')">¥'+v.toLocaleString("en-US")+'</button>').join("")+'</div><div class="fans">'+cpy(s.py)+'</div>',s.hz);}
+  if(kind==="j"){const ds=DAYS.map((_,d)=>d).filter(d=>isMission(d)&&isDone(d,2));if(ds.length){const t=pick(RAW[pick(ds)].mission.turns),x=pick(t.b),s=loose(x[0]);return wrap('<div class="fl">😂 Don\'t say this</div><div class="fe">'+(FACE[t.who]||"🧑")+'</div><p class="fs">'+WHO[t.who]+' asks: “'+withPrice(t.s,2500)[2]+'”<br>You answer:</p><div class="fp">'+cpy(s.py)+'</div><div class="fr">“'+s.en+'”</div><p>'+x[1]+'</p>',s.hz);}}
+  if(kind==="g"){const k=ws.find(x=>PIC[x]);if(k){FD.used[k]=(FD.used[k]||0)+1;const o=shuffle([k].concat(distinct(k,ws,x=>L[x][1],2)));return wrap('<div class="fl">🤔 Quick guess</div><div class="fe">'+PIC[k]+'</div><div class="fr" style="opacity:.9">'+L[k][2]+'</div><div class="fopts">'+o.map(x=>'<button onclick="fQ(this,'+(x===k)+',\''+k+'\',\''+L[x][0]+'\')">'+L[x][1]+'</button>').join("")+'</div><div class="fans">'+(HOOK[k]?"🪝 "+HOOK[k]:"")+'</div>');}}
+  if(kind==="h"){const k=ws.find(x=>HOOK[x]);if(k){FD.used[k]=(FD.used[k]||0)+1;return wrap('<div class="fl">🪝 Memory hook</div><div class="fe">'+(PIC[k]||"🧠")+'</div><div class="fp">'+cpy(L[k][1])+'</div><div class="fr">'+L[k][2]+'</div><p>'+HOOK[k]+'</p>',L[k][0]);}}
+  if(kind==="f"||!ws.length){const f=nextFact();return wrap('<div class="fl">🇨🇳 Did you know?</div><div class="fe">'+f[0]+'</div><div class="ft">'+f[1]+'</div><p>'+f[2]+'</p><button class="fbig" onclick="event.stopPropagation();say(\''+f[3]+'\')">🔊 '+f[4]+'</button>',f[3]);}
+  let k=null,s=null;for(const x of ws.slice(0,25)){s=ctxSent(x);if(s&&!FD.sents.has(s.id)){k=x;break;}}if(!k){k=ws[0];s=ctxSent(k);}if(!s){const f=nextFact();return wrap('<div class="fl">🇨🇳 Did you know?</div><div class="fe">'+f[0]+'</div><div class="ft">'+f[1]+'</div><p>'+f[2]+'</p>',f[3]);}
+  FD.used[k]=(FD.used[k]||0)+1;FD.sents.add(s.id);let line="";s.t.forEach(x=>{if(PUN[x])line=line.trimEnd()+PUN[x]+" ";else line+='<span class="'+(canon(x)===k?"fhl":"")+'" onclick="event.stopPropagation();say(\''+L[x][0]+'\')">'+L[x][1]+'</span> ';});line=line.trimEnd()+endP(s);
+  return wrap('<div class="fl">✨ '+L[k][1]+' in a new sentence</div><div class="fe">'+(PIC[k]||"💬")+'</div><div class="fp">'+line+'</div><div class="fz">'+s.hz+'</div><button class="fbig frev" onclick="fRev(this)">👀 What does it mean?</button><div class="fans"><div class="fr">'+s.en+'</div><p class="fs"><b>'+L[k][1]+'</b> = '+L[k][2]+'</p><div class="fopts two"><button onclick="fSelf(this,0,\''+k+'\')">😬 Forgot</button><button onclick="fSelf(this,1,\''+k+'\')">😎 Knew it</button></div></div>',s.hz,k);}
+function fRev(b){b.style.display="none";b.parentNode.querySelector(".fans").classList.add("on");}
+function fSelf(b,ok,k){const c=S.cards["w:"+k];if(c){if(ok){if(c.due<=sod(Date.now())+DAY-1)schedule(c,2);}else schedule(c,0);}b.parentNode.innerHTML='<div class="fs">'+(ok?"💪 Swipe up":"🐈 The cats will bring it back. Swipe up")+'</div>';addXp(2);logAct();save();}
+function fQ(b,ok,k,hz){if(b.parentNode.dataset.d)return;b.parentNode.dataset.d=1;b.classList.add(ok?"r":"w");if(!ok)[...b.parentNode.children].forEach(x=>{if(/,true|\(this,true/.test(x.getAttribute("onclick")))x.classList.add("r");});b.parentNode.parentNode.querySelector(".fans").classList.add("on");beep(ok);if(hz)say(hz);if(k&&!ok){const c=S.cards["w:"+k];if(c)schedule(c,0);}addXp(ok?3:1);logAct();save();}
+function renderScroll(){if(!FD)FD={n:0,used:{},sents:new Set(),seen:0};FD.n=0;const v=$("v-scroll");v.innerHTML='<div class="feed" id="feed"></div><button class="fmute" id="fmute" onclick="feedMute()">'+(S.settings.fsnd===false?"🔇":"🔊")+'</button>';
+  const f=$("feed");for(let i=0;i<5;i++)f.insertAdjacentHTML("beforeend",fCard());save();if(!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||cur!=="scroll")return;const el=e.target,n=+el.dataset.n;if(!el.dataset.s){el.dataset.s=1;T().scroll=(T().scroll||0)+1;logAct();}
+    if(S.settings.fsnd!==false&&el.dataset.hz)setTimeout(()=>{if(cur==="scroll"&&el.dataset.on)say(el.dataset.hz);},260);document.querySelectorAll(".fc").forEach(x=>delete x.dataset.on);el.dataset.on=1;
+    if(n>=f.children.length-3)for(let i=0;i<4;i++){f.insertAdjacentHTML("beforeend",fCard());io.observe(f.lastElementChild);}save();}),{root:f,threshold:.7});
+  [...f.children].forEach(c=>io.observe(c));}
+
+/* ================== MORE + TODAY ================== */
+function renderMore(){const ms=DAYS.map((_,d)=>d).filter(isMission);R=[];const td=vToday();
+  $("v-more").innerHTML='<div class="card"><h2>More</h2><div class="mgrid">'+[["videos","🎬","Videos","Day "+(td+1)+": "+VDAYS[td].t],["practice","🎧","Practice","Listen mode, tones, shadowing"],["notes","📒","Notes","Grammar and all your words"],["me","⚙️","Me","Progress, settings, backup"]].map(x=>'<button onclick="show(\''+x[0]+'\')"><span>'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>').join("")+'</div></div>'+
+   '<div class="card"><h3>🎮 Missions</h3>'+ms.map(d=>{const o=isDone(d,2)||avail(d,2),st=(S.mis||{})[d];return'<div class="plan"><div style="font-size:26px">'+(o?RAW[d].open.pic.slice(0,2):"🔒")+'</div><div class="t"><b>'+RAW[d].mission.title+'</b><div class="small mute">'+(isDone(d,2)||st?"⭐".repeat(st||1)+"☆".repeat(3-(st||1)):"Day "+(d+1))+'</div></div>'+(isDone(d,2)?'<button class="btn sm" onclick="startMission('+d+')">Play again</button>':"")+'</div>';}).join("")+'</div>'+
+   '<div class="card" style="cursor:pointer" onclick="startPrice()"><div class="row" style="justify-content:space-between"><div><b>👂 Price ear</b><div class="small mute">Hear a price, tap the number. Level '+(S.plv||1)+'.</div></div><span class="mute">›</span></div></div>';}
 let openW={};
 function renderLearn(){
-  const np=nextPart(),due=dueKeys().length,t=T(),isRest=new Date().getDay()===S.settings.restDay,sto=nextStory();let h="";
-  const voiceWarn=(voicesChecked&&!zhVoice)?'<div class="card warn"><h3>🔈 Install the Chinese voice</h3><div class="small">Your device has no Chinese voice yet, so words may sound wrong.<br><br><b>Samsung:</b> Settings → General management → Text-to-speech → <b>Google</b> → ⚙️ → Install voice data → <b>Chinese (Mandarin)</b>. Then restart Chrome.</div></div>':"";
-  const rk=reviewKeys().length,warmCh=lastChapter(),todayCh=nextChapter();
+  const np=nextPart(),t=T(),isRest=new Date().getDay()===S.settings.restDay,has=Object.keys(S.cards).length>=5,rcW=needRecap(),ch=nextChapter(),lr=linReady(),h0=new Date().getHours();let h="";
   const steps=[];
-  if(warmCh&&!t.warm&&(!todayCh||todayCh!==warmCh))steps.push({k:"warm",title:"Warm-up 🔥",sub:"Re-listen: Ch. "+warmCh.ch+" · "+warmCh.title+" (~3 min)",go:"openStory("+STORIES.indexOf(warmCh)+",true)",btn:"🔥 Start warm-up",done:false});
-  else if(warmCh)steps.push({k:"warm",title:"Warm-up 🔥",sub:t.warm?"Done today":"Re-listen yesterday's chapter",go:"openStory("+STORIES.indexOf(warmCh)+",true)",btn:"",done:!!t.warm});
-  const lessonDone=!np||t.parts>=3;
-  steps.push({k:"lesson",title:"New lesson",sub:lessonDone?(np?"Done today ✓":"All lessons done"):"Day "+(np[0]+1)+" · "+PART[np[1]].i+" "+PART[np[1]].n,go:np?"startPart("+np[0]+","+np[1]+")":"",btn:np?"▶ "+PART[np[1]].i+" "+PART[np[1]].n:"",done:lessonDone});
-  steps.push({k:"ch",title:"Story chapter 📺",sub:todayCh?"Ch. "+todayCh.ch+" · "+todayCh.title:(t.story?"Read today ✓":"Unlocks when you finish a day"),go:todayCh?"openStory("+STORIES.indexOf(todayCh)+")":"",btn:todayCh?"📺 Read Chapter "+todayCh.ch:"",done:!todayCh});
-  steps.push({k:"rev",title:"Quick review ⚡",sub:rk?rk+" words · ~"+Math.max(2,Math.round(rk*0.25))+" min":"All caught up",go:"startReview()",btn:rk?"⚡ Quick review":"",done:!rk});
-  const cur=steps.find(x=>!x.done&&x.btn);
-  if(cur){const d=np?np[0]:DAYS.length-1;
-    h+='<div class="card hero"><div class="small mute">TODAY · STEP '+(steps.indexOf(cur)+1)+' OF '+steps.length+' · WEEK '+weekOf(d)+(isRest?" · REST DAY 😌":"")+'</div><h2 style="margin:6px 0 4px">'+cur.title+'</h2><div class="small mute" style="margin-bottom:14px">'+cur.sub+'</div><button class="btn primary big" onclick="'+cur.go+'">'+cur.btn+'</button>'+(isRest?'<div class="small mute" style="margin-top:8px">Your streak is safe today — study only if you want to.</div>':"")+'</div>';}
-  else h+='<div class="card hero"><h2>All done for today! 🎉</h2><div class="small mute">Great work. Extra: 🎧 Listen mode or re-read a chapter in Stories.</div></div>';
-  h+=voiceWarn;
-  h+='<div class="card"><h3>📋 Today\'s plan · ~30 min</h3>'+steps.map((x,i)=>'<div class="plan"><div class="n'+(x.done?" ok":"")+'">'+(x.done?"✓":i+1)+'</div><div class="t"><b>'+x.title+'</b><div class="small mute">'+x.sub+'</div></div>'+(!x.done&&x.go?'<button class="btn sm" onclick="'+x.go+'">Go</button>':"")+'</div>').join("")+'</div>';
-  {const vd=vToday(),vall=VDAYS.every((_,i)=>vDayDone(i));if(!vall)h+='<div class="card" style="cursor:pointer" onclick="show(\'videos\')"><div class="row" style="justify-content:space-between"><div><b>🎬 Video time (separate)</b><div class="small mute">Day '+(vd+1)+': '+VDAYS[vd].t+' · ~'+vMins(vd)+' min'+(t.video?' · '+t.video+' watched today':'')+'</div></div><span class="mute">›</span></div></div>';}
-  /* weeks */
-  const nW=weekOf(DAYS.length-1);
-  for(let w=1;w<=nW;w++){const ds=DAYS.map((_,d)=>d).filter(d=>weekOf(d)===w),done=ds.filter(dayDone).length,isOpen=openW[w]!==undefined?openW[w]:done<ds.length||(np&&weekOf(np[0])===w);
-    h+='<div class="card"><div class="wkh" onclick="openW['+w+']='+(!isOpen)+';renderLearn()"><h3 style="margin:0">Week '+w+'</h3><span class="small mute">'+done+'/'+ds.length+' days '+(isOpen?"▲":"▼")+'</span></div>';
-    if(isOpen)ds.forEach(d=>{const D=DAYS[d];h+='<div class="day"><div><div class="dn">Day '+(d+1)+' · '+D.title+'</div><div class="small mute">'+(dayDone(d)?'✓ Done · <a href="#" onclick="startListen(\'day\','+d+');return false">🎧 recap</a>':avail(d,0)?"Open":"🔒 Locked")+'</div></div><div class="pills">'+[0,1,2].map(p=>{const dn=isDone(d,p),av=avail(d,p),nx=np&&np[0]===d&&np[1]===p;return'<button class="pill'+(dn?" done":nx?" next":av?"":" lock")+'" title="'+PART[p].n+'" onclick="startPart('+d+','+p+')">'+(dn?"✓":av?PART[p].i:"🔒")+'</button>';}).join("")+'</div></div>';});
+  if(has)steps.push({ic:"🐈",title:MEAL[slotNow()][1]+" for the cats",sub:mealDone()?"Done. Next: "+MEALNEXT[slotNow()]:"5 cats, 5 words · 1 min",go:"startMeal()",btn:"🐟 Feed the cats",done:mealDone()});
+  if(rcW||t.recap)steps.push({ic:"🎬",title:rcW?"Week "+rcW+" recap":"Week recap",sub:rcW?((S.recaps||{})[rcW]?"It's starting to fade: "+health(rcW)+"% left · ~8 min":"Old words in new sentences · ~8 min"):"Done today",go:"startRecap("+rcW+")",btn:"🎬 Start the recap",done:!rcW});
+  const ld=!np||t.parts>=3;
+  steps.push({ic:np?partInfo(np[0],np[1]).i:"🏆",title:np?"Day "+(np[0]+1)+": "+DAYS[np[0]].title:"All lessons done",sub:ld?(np?"Today's lesson is done. Tomorrow: this one.":"Week "+(weekOf(DAYS.length-1)+1)+" is coming"):partInfo(np[0],np[1]).n+" · ~7 min",go:np?"startPart("+np[0]+","+np[1]+")":"",btn:np?"▶ "+partInfo(np[0],np[1]).i+" "+partInfo(np[0],np[1]).n:"",done:ld,open:np&&np[1]===0?RAW[np[0]].open:null});
+  steps.push({ic:"📺",title:ch?"Chapter "+ch.ch+": "+ch.title:"Story chapter",sub:ch?"Ali's China Adventure · ~6 min":t.story?"Read today":"Unlocks when you finish the day",go:ch?"openStory("+STORIES.indexOf(ch)+")":"",btn:"📺 Read chapter "+(ch?ch.ch:""),done:!ch,wait:!ch&&!t.story});
+  const c=steps.find(x=>!x.done&&x.go);const hi=h0<5?"Still up?":h0<12?"Good morning":h0<18?"Hello again":"Good evening";
+  if(c){h+='<div class="card hero"><div class="small mute">'+hi.toUpperCase()+(isRest?" · REST DAY, ALL OPTIONAL 😌":"")+'</div>'+(c.open?'<div class="hpic">'+c.open.pic+'</div>':"")+'<h2 style="margin:6px 0 4px">'+c.title+'</h2><div class="small mute" style="margin-bottom:14px">'+(c.open?c.open.txt:c.sub)+'</div><button class="btn primary big" onclick="'+c.go+'">'+c.btn+'</button></div>';}
+  else h+='<div class="card hero"><h2>Everything done 🎉</h2><div class="small mute">'+(has?"Next: "+MEALNEXT[slotNow()]+".":"")+' Below is only for fun.</div></div>';
+  if(voicesChecked&&!zhVoice)h+='<div class="card warn"><h3>🔈 Install the Chinese voice</h3><div class="small">Your device has no Chinese voice yet, so words may sound wrong.<br><br><b>Samsung:</b> Settings → General management → Text-to-speech → <b>Google</b> → ⚙️ → Install voice data → <b>Chinese (Mandarin)</b>. Then restart Chrome.</div></div>';
+  if(lr)h+='<div class="card lmsg" onclick="openLin()"><div class="face sm">👩</div><div style="flex:1;min-width:0"><b>Lin</b> <span class="small mute">now</span><div class="lprev">'+loose(linNext().m.l).py+'</div></div><span class="badge">1</span></div>';
+  h+='<div class="card"><h3>📋 Today · about '+(rcW?40:30)+' min</h3>'+steps.map(x=>'<div class="plan"><div class="n'+(x.done&&!x.wait?" ok":"")+'">'+(x.done&&!x.wait?"✓":x.ic)+'</div><div class="t"><b>'+x.title+'</b><div class="small mute">'+x.sub+'</div></div>'+(!x.done&&x.go?'<button class="btn sm" onclick="'+x.go+'">Go</button>':"")+'</div>').join("")+'</div>';
+  const vd=vToday(),lc=lastChapter();
+  h+='<div class="card"><h3>🍿 Free minutes?</h3><div class="mgrid">'+[["show('scroll')","📱","Scroll","Swipe: your words, new sentences"],["startPrice()","👂","Price ear","Hear it, tap it · level "+(S.plv||1)],["show('videos')","🎬","Videos","Day "+(vd+1)+": "+VDAYS[vd].t],lc?["openStory("+STORIES.indexOf(lc)+",true)","🍳","Eat & listen","Ch. "+lc.ch+" plays by itself"]:["show('stories')","📖","Stories","Read something"]].map(x=>'<button onclick="'+x[0]+'"><span>'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>').join("")+'</div></div>';
+  const nW=weekOf(DAYS.length-1),cw=np?weekOf(np[0]):nW,names={1:"First words",2:"Daily life & suppliers",3:"The Yiwu trip 🛵"};
+  for(let w=nW;w>=1;w--){const ds=weekDays(w),dn=ds.filter(dayDone).length,op=openW[w]!==undefined?openW[w]:w===cw;
+    h+='<div class="card"><div class="wkh" onclick="openW['+w+']='+(!op)+';renderLearn()"><h3 style="margin:0">Week '+w+' · '+names[w]+'</h3><span class="small mute">'+dn+'/'+ds.length+' '+(op?"▲":"▼")+'</span></div>';
+    if(op)ds.forEach(d=>{const D=DAYS[d];h+='<div class="day"><div><div class="dn">Day '+(d+1)+' · '+D.title+'</div><div class="small mute">'+(dayDone(d)?'✓ Done · <a href="#" onclick="startListen(\'day\','+d+');return false">🎧 recap</a>':avail(d,0)?"Open":"🔒 Locked")+'</div></div><div class="pills">'+[0,1,2].map(p=>{const x=isDone(d,p),av=avail(d,p),nx=np&&np[0]===d&&np[1]===p;return'<button class="pill'+(x?" done":nx?" next":av?"":" lock")+'" title="'+partInfo(d,p).n+'" onclick="startPart('+d+','+p+')">'+(x?"✓":av?partInfo(d,p).i:"🔒")+'</button>';}).join("")+'</div></div>';});
     h+='</div>';}
-  h+='<p class="small mute" style="text-align:center">🆕 New words · 📘 Grammar & sentences · 💬 Conversation · tap a ✓ to redo it</p>';
-  $("v-learn").innerHTML=h;
-}
+  $("v-learn").innerHTML=h;}
+
+/* ================== VIEWS ================== */
+let cur="learn";
+function show(v){if(cur==="scroll"&&v!=="scroll"){try{speechSynthesis.cancel();}catch(e){}$("v-scroll").innerHTML="";}cur=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active",s.id==="v-"+v));const tab=({videos:"more",practice:"more",notes:"more",me:"more"})[v]||v;document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));render();window.scrollTo(0,0);}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!SS&&(cur==="learn"||cur==="cats"))render();});
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+function render(){R=[];document.body.classList.toggle("nocolor",!S.settings.colors);$("streakChip").textContent="🔥 "+streak();$("xpChip").textContent="⭐ "+(S.xp[today()]||0);
+  ({learn:renderLearn,scroll:renderScroll,cats:renderCats,more:renderMore,stories:renderStories,videos:renderVideos,practice:renderPractice,notes:renderNotes,me:renderMe})[cur]();}
 
 /* ---- practice tab ---- */
 const TONESETS=[["ma","妈","麻","马","骂"],["ba","八","拔","把","爸"],["da","搭","达","打","大"],["shi","诗","十","使","是"],["tang","汤","糖","躺","烫"],["wen","温","文","稳","问"],["fei","飞","肥","匪","费"],["guo","锅","国","果","过"],["tu","突","图","土","兔"],["yi","一","姨","椅","意"],["xiang","香","详","想","向"]];
@@ -1329,7 +2052,7 @@ let P={mode:null,score:0,count:0};
 function renderPractice(){
   const due=dueKeys().length,shadowDays=DAYS.map((_,d)=>d).filter(d=>isDone(d,2));
   const doneDays=DAYS.map((_,d)=>d).filter(dayDone);
-  let h='<div class="card"><h2>🧠 Memory boosters</h2><p class="small mute" style="margin-top:-6px">Short extras for a stronger memory.</p><div class="grid2"><button class="btn primary" onclick="startReview()">⚡ Quick review'+(reviewKeys().length?" ("+reviewKeys().length+")":"")+'</button><button class="btn primary" onclick="startWeak()">💪 Fix weak words</button></div>'+
+  let h='<div class="card"><h2>🧠 Memory boosters</h2><p class="small mute" style="margin-top:-6px">Short extras for a stronger memory.</p><div class="grid2"><button class="btn primary" onclick="startMeal(true)">🐈 5 words for the cats</button><button class="btn primary" onclick="startWeak()">💪 Fix weak words</button></div>'+
     '<h3 style="margin:16px 0 8px">🎧 Listen mode (hands-free)</h3><p class="small mute" style="margin-top:-4px">Chinese → pause (you repeat) → English → Chinese. Good for walking or before sleep.</p><div class="grid2"><button class="btn" onclick="startListen(\'due\')">Today\'s words</button><button class="btn" onclick="startListen(\'weak\')">Weak words</button><button class="btn" onclick="startListen(\'mix\')">Mixed</button>'+
     '<select onchange="if(this.value!==\'\')startListen(\'day\',+this.value)"><option value="">Day recap…</option>'+doneDays.map(d=>'<option value="'+d+'">Day '+(d+1)+': '+DAYS[d].title+'</option>').join("")+'</select></div></div>'+
     '<div class="card"><h2>Ear training</h2><div class="grid2"><button class="btn" onclick="P={mode:\'tone\',score:0,count:0};nextTone();renderPractice()">🎵 Tone trainer</button><button class="btn" onclick="P={mode:\'listen\',score:0,count:0};nextListen();renderPractice()">👂 Listening quiz</button>'+
@@ -1365,7 +2088,7 @@ function renderNotes(){
   h+='</div>';
   const ws=Object.keys(S.cards).filter(k=>k.startsWith("w:")).map(k=>k.slice(2)).filter(k=>L[k]);
   ws.sort((a,b)=>strength(S.cards["w:"+a])-strength(S.cards["w:"+b]));
-  h+='<div class="card"><h2>My words <span class="small mute">('+ws.length+')</span></h2><p class="small mute" style="margin-top:-6px">Weakest first. Tap a word to hear it. '+bars(1)+' weak → '+bars(5)+' strong</p>'+(ws.length?ws.map(k=>'<div class="w" onclick="say('+r(L[k][0])+')"><div><span class="p">'+cpy(L[k][1])+'</span> <span class="small mute">'+L[k][0]+'</span>'+(HOOK[k]?'<div class="small mute">🪝 '+HOOK[k]+'</div>':"")+'</div><span class="e">'+L[k][2]+'<br>'+bars(strength(S.cards["w:"+k]))+'</span></div>').join(""):'<p class="mute">Words appear here after each 🆕 part.</p>')+'</div>';
+  h+='<div class="card"><h2>My words <span class="small mute">('+ws.length+')</span></h2><p class="small mute" style="margin-top:-6px">Weakest first. Tap a word to see all its sentences. '+bars(1)+' weak → '+bars(5)+' strong</p>'+(ws.length?ws.map(k=>'<div class="w" onclick="openWord(\''+k+'\')"><div><span class="p">'+cpy(L[k][1])+'</span> <span class="small mute">'+L[k][0]+'</span>'+(HOOK[k]?'<div class="small mute">🪝 '+HOOK[k]+'</div>':"")+'</div><span class="e">'+L[k][2]+'<br>'+bars(strength(S.cards["w:"+k]))+'</span></div>').join(""):'<p class="mute">Words appear here after each 🆕 part.</p>')+'</div>';
   $("v-notes").innerHTML=h;
 }
 
