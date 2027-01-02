@@ -284,6 +284,8 @@ select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);backgro
 .who-chip.driver,.who-chip.clerk,.who-chip.seller,.who-chip.mama{background:var(--gold2);color:var(--gold)}.who-chip.huli,.who-chip.xiong{background:var(--orange2)}
 .cliff{background:linear-gradient(135deg,#3b2466,#7b1226);color:#fff;border-radius:16px;padding:14px;font-size:16px;line-height:1.45;width:100%}
 .resb{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gold2);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:10px}.resb button{appearance:none;border:0;background:none;color:var(--mute);font:inherit;font-weight:500;text-decoration:underline;padding:6px;cursor:pointer}
+.plan+p a,.day a{color:inherit;text-decoration:underline}
+.cbd{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.cbd i{font-style:normal;font-weight:700;font-size:13px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--mute)}.cbd .ok{background:var(--green2);color:var(--green)}.cbd .now{background:var(--red);color:#fff}
 .combo{font-size:13px;font-weight:800;color:var(--gold);margin-left:6px}
 </style>
 </head>
@@ -1452,6 +1454,7 @@ function buildPart(d,p){
   if(p===0){
     if(RAW[d].open)st.push({t:"open",d});
     else st.push({t:"info",title:"Day "+(d+1)+": "+D.title,text:D.goal+(d?"":" Listen to every word and say it out loud.")});
+    const ow=oldWords(8,d);if(ow.length){st.push({t:"info",title:"Old friends first 🧠",text:ow.length+" words from earlier days. Say each one before you look."});ow.forEach((k,j)=>st.push(hdStep(k,j%2?"s":"w")));}
     const W=D.W,seen=[];
     for(let i=0;i<W.length;i+=3){
       const ch=W.slice(i,i+3);
@@ -1465,8 +1468,10 @@ function buildPart(d,p){
     for(let i=0;i<mw.length;i+=5){const g=mw.slice(i,i+5);if(g.length>=3)st.push({t:"match",ks:g});else if(i>0)st.push({t:"match",ks:mw.slice(Math.max(0,i-3),i).concat(g)});}
     shuffle(W.filter(k=>goodWord(k)&&sentsFor(k,d).length)).slice(0,5).forEach(k=>st.push({t:"cz",k,mode:"read"}));
     if(mw.length>=4||d>0){const old=d?shuffle(knownWords(d-1).filter(goodWord)).slice(0,4):[];st.push({t:"speed",ks:mw.slice(0,7).concat(old)});}
+    mw.slice(0,4).forEach(k=>st.push(hdStep(k,"w")));
   }
   if(p===1){
+    oldWords(6,d).forEach(k=>st.push(hdStep(k,"s")));
     D.G.forEach((g,gi)=>{
       st.push({t:"gram",d,gi});
       D.S.filter(s=>s.g===gi).forEach(s=>{st.push({t:"sent",s});if(tiles(s).length>=2)st.push({t:"build",s,mode:"en"});});
@@ -1500,7 +1505,7 @@ function buildPart(d,p){
 /* ================== SESSION ================== */
 let SS=null;
 /* ---------- never lose your place: every step is saved, and the same lesson/recap/chapter opens where you stopped ---------- */
-function resKey(o){const s=o.steps&&o.steps[0];return o.kind==="part"?"p"+o.d+"-"+o.p:o.kind==="recap"?"r"+o.w:o.kind==="mission"?"m"+o.d:o.kind==="feed"?"f"+slotKey()+(o.extra?"x":""):o.kind==="story"&&s&&!s.warm?"s"+s.i:null;}
+function resKey(o){const s=o.steps&&o.steps[0];return o.kind==="part"?"p"+o.d+"-"+o.p:o.kind==="recap"?"r"+o.w:o.kind==="cb"?"c"+o.cb:o.kind==="strong"?"g"+today():o.kind==="mission"?"m"+o.d:o.kind==="feed"?"f"+slotKey()+(o.extra?"x":""):o.kind==="story"&&s&&!s.warm?"s"+s.i:null;}
 const resGet=k=>{const x=(S.res||{})[k];return x&&Date.now()-x.at<7*DAY?x:null;};
 const resLeft=k=>{const x=resGet(k);return x?Math.max(1,Math.round((1-(x.f||x.i/x.n))*100)):0;};
 function resDel(k){if(k&&S.res){delete S.res[k];save();}}
@@ -1516,7 +1521,7 @@ function openSess(o){SS=Object.assign({i:0,xp:0,right:0,wrong:0,combo:0,t0:Date.
   if(q){const x=JSON.parse(JSON.stringify(q));SS.fresh=Object.assign({},o,{fed:o.fed?new Set():undefined});Object.assign(SS,{i:x.i,xp:x.xp,right:x.right,wrong:x.wrong,steps:x.steps,back:true});if(x.fed)SS.fed=new Set(x.fed);if(x.ks)SS.ks=x.ks;if(x.sto)SS.stoR=Object.assign(x.sto,{looked:new Set(x.sto.looked)});if(x.ms)SS.msR=x.ms;
     if(SS.i>=SS.steps.length){$("session").classList.remove("hidden");document.body.style.overflow="hidden";return finish();}}
   $("session").classList.remove("hidden");document.body.style.overflow="hidden";renderStep();}
-function startPart(d,p){if(!avail(d,p)){toast("Finish the earlier lessons first 🔒");return;}openSess({kind:"part",d,p,steps:buildPart(d,p)});}
+function startPart(d,p){if(d>=14&&!isDone(d,p)&&cbOn()){toast("First the Comeback week 🌱 Week 3 waits for you.");return;}if(!avail(d,p)){toast("Finish the earlier lessons first 🔒");return;}openSess({kind:"part",d,p,steps:buildPart(d,p)});}
 function startReview(){if(!Object.keys(S.cards).length){toast("Finish your first lesson part first");return;}
   let keys=reviewKeys(),extra=false;if(!keys.length){keys=weakKeys(10);extra=true;}
   const all=wordDue().length;
@@ -1556,7 +1561,7 @@ function answer(ok,st,extra){
 function renderStep(){
   stopMic();R=[];SS.answered=false;hideSheet();bar();
   const st=SS.steps[SS.i],b=$("sessBody");b.scrollTop=0;
-  ({info:rInfo,word:rWord,gram:rGram,sent:rSent,lc:rLc,ep:rEp,tone:rTone,build:rBuild,fill:rFill,match:rMatch,speak:rSpeak,dlg:rDlg,role:rRole,player:rPlayer,story:rStory,qf:rQf,cz:rCz,pic:rPic,open:rOpen,speed:rSpeed,mis:rMis,prev:rPrev,lin:rLin,pr:rPr,wpage:rWpage})[st.t](st,b);
+  ({info:rInfo,word:rWord,gram:rGram,sent:rSent,lc:rLc,ep:rEp,tone:rTone,build:rBuild,fill:rFill,match:rMatch,speak:rSpeak,dlg:rDlg,role:rRole,player:rPlayer,story:rStory,qf:rQf,cz:rCz,pic:rPic,open:rOpen,speed:rSpeed,mis:rMis,prev:rPrev,lin:rLin,pr:rPr,wpage:rWpage,hd:rHd})[st.t](st,b);
   if(SS.kind==="feed")b.insertAdjacentHTML("afterbegin",catStrip(st));
   if(SS.back){SS.back=false;b.insertAdjacentHTML("afterbegin",'<div class="resb">▶ Continuing where you stopped<button onclick="resRestart()">Start over</button></div>');}
   saveRes();
@@ -1663,7 +1668,7 @@ function drawRole(b){const DL=DAYS[SS.d].DL;b=b||$("sessBody");R=[];
 
 function finish(){
   const sp=SS;resDel(sp.rk);let title="Practice done!",sub="";
-  if(sp.kind==="feed")return finishMeal();if(sp.kind==="recap")return finishRecap();if(sp.kind==="price")return finishPrice();if(sp.kind==="mission")return closeSess();
+  if(sp.kind==="feed")return finishMeal();if(sp.kind==="recap")return finishRecap();if(sp.kind==="price")return finishPrice();if(sp.kind==="mission")return closeSess();if(sp.kind==="cb")return finishCb();if(sp.kind==="strong")return finishStrong();
   if(sp.kind==="part"){
     S.done[sp.d+"-"+sp.p]=true;const D=DAYS[sp.d];
     if(sp.p===0)D.W.filter(goodWord).forEach(k=>addCard("w:"+k));
@@ -1922,9 +1927,9 @@ function garden(mood){const n=CS().n,sl=slotNow(),sky=[["#ffd9b0","#ffeede"],["#
   [[6,8,122,28],[10,300,92,26],[15,238,122,40],[21,318,128,46],[28,44,120,30],[36,268,112,34],[45,96,124,30]].map(a=>{const it=ITEMS.find(x=>x[0]===a[0]);return has(a[0])?'<text x="'+a[1]+'" y="'+a[2]+'" font-size="'+a[3]+'">'+it[2]+'</text>':"";}).join("")+
   pos.map((p,i)=>'<g transform="translate('+p[0]+' '+p[1]+') scale('+(p[2]/100)+')"><g class="catw '+mood+'" style="animation-delay:'+(i*.18)+'s">'+catG(i,mood)+'</g></g>').join("")+
   (has(1)?'<text x="164" y="226" font-size="20">🥣</text>':"")+'</svg>';}
-function mealWords(n){const got=[];const add=ks=>ks.forEach(k=>{if(got.length<n&&!got.includes(k))got.push(k);});add(reviewKeys());if(got.length<n)add(weakKeys(40).filter(k=>S.cards[k].last!==today()));if(got.length<n)add(shuffle(weakKeys(60)));return got.map(k=>k.slice(2));}
+function mealWords(n){const got=[];const add=ks=>ks.forEach(k=>{if(got.length<n&&!got.includes(k))got.push(k);});add(redWords().map(k=>"w:"+k).filter(k=>S.cards[k].last!==today()||!S.cards[k].reps));add(wordDue().sort((a,b)=>keep(S.cards[a])-keep(S.cards[b])));if(got.length<n)add(weakKeys(40).filter(k=>S.cards[k].last!==today()));if(got.length<n)add(shuffle(weakKeys(60)));return got.map(k=>k.slice(2));}
 function wordStep(k,x){const c=S.cards["w:"+k],st=strength(c),has=sentsFor(k).length>0;const m=!has?"say":st<=1?"read":st===2?pick(["read","ear"]):pick(["ear","say","read"]);
-  return Object.assign(m==="say"?{t:"qf",k,mode:"speak"}:{t:"cz",k,mode:m},x||{});}
+  if(m==="say"||Math.random()<.65)return hdStep(k,has&&Math.random()<.6?"s":"w",x);return Object.assign({t:"cz",k,mode:m},x||{});}
 function startMeal(extra){const ks=mealWords(5);if(ks.length<5){toast("Learn a few words first, then feed the cats 🐈");return;}const cs=shuffle([0,1,2,3,4]);if(SS)closeSess();
   openSess({kind:"feed",extra:!!extra||mealDone(),d:maxDay(),fed:new Set(),ks,steps:ks.map((k,i)=>wordStep(k,{cat:cs[i]}))});}
 function catStrip(st){return'<div class="cstrip">'+CATS.map((c,i)=>'<div class="cs'+(SS.fed.has(i)?" fed":st.cat===i?" now":"")+'">'+catSvg(i,SS.fed.has(i)?"happy":"hungry",46)+'<small>'+(SS.fed.has(i)?"🐟":c[1])+'</small></div>').join("")+'</div>';}
@@ -1933,7 +1938,7 @@ function finishMeal(){const sp=SS,c=CS();c.n++;CATS.forEach((_,i)=>c.h[i]=(c.h[i
   $("sessBody").innerHTML='<div class="flash">'+garden("happy")+'<div class="py md">'+MEAL[slotNow()][1]+' is served! 🐟</div>'+(got?'<div class="hook" style="text-align:center"><b>New in your garden: '+got[1]+' '+got[2]+'</b></div>':ni?'<div class="small mute">'+(ni[0]-c.n)+' more meal'+(ni[0]-c.n>1?"s":"")+' until something new appears in the garden.</div>':"")+
    '<div class="small mute">Today\'s bowl:</div>'+wordChips(sp.ks)+(sp.extra?"":'<p class="small mute">Next: '+MEALNEXT[slotNow()]+'. Words you missed will come back then, in a new sentence.</p>')+'</div><div class="bottom">'+(lin?'<button class="btn primary big" onclick="closeSess();openLin()">💬 Lin wrote to you</button>':"")+'<button class="btn'+(lin?"":" primary big")+'" onclick="closeSess()">Done</button></div>';}
 function renderCats(){const done=mealDone(),mt=mealsToday(),c=CS(),ni=nextItem();R=[];const ws=Object.keys(S.cards).filter(k=>k.startsWith("w:")&&L[k.slice(2)]);
-  const g=[0,0,0];ws.forEach(k=>{const s=strength(S.cards[k]);g[s<=1?0:s<=3?1:2]++;});
+  const g=[0,0,0];ws.forEach(k=>{const s=strength(S.cards[k]);g[isRed(S.cards[k])?0:s<=3?1:2]++;});
   let h='<div class="card gcard">'+garden(done?"happy":"hungry")+'<div style="padding:14px 16px"><h2 style="margin:0 0 4px">'+(done?"Everybody is full 😸":MEAL[slotNow()][0]+" "+MEAL[slotNow()][1]+" time!")+'</h2><div class="small mute">'+(done?"Next: "+MEALNEXT[slotNow()]+".":"5 cats, 5 words, 1 minute. Every word comes in a new sentence.")+'</div><div class="meals">'+MEAL.map((m,i)=>'<span class="'+(mt[i]?"ok":i===slotNow()?"now":"")+'">'+(mt[i]?"✓":m[0])+' '+m[1]+'</span>').join("")+'</div><button class="btn '+(done?"":"primary big")+'" onclick="startMeal('+done+')">'+(done?"🍚 Second helping (5 more words)":"🐟 Feed the cats")+'</button></div></div>';
   h+='<div class="card"><h3>The cats</h3><div class="catrow">'+CATS.map((x,i)=>'<div onclick="say(\''+x[0]+'\')">'+catSvg(i,done?"happy":"calm",54)+'<b>'+cpy(x[1])+'</b><small>'+x[2]+'</small><small>❤️ '+(c.h[i]||0)+'</small></div>').join("")+'</div>'+(ni?'<p class="small mute" style="margin:10px 0 0">'+ni[2]+' '+(ni[0]-c.n)+' more meal'+(ni[0]-c.n>1?"s":"")+' until: '+ni[1]+'</p>':"")+'</div>';
   h+='<div class="card"><h3>🧠 Your memory</h3>'+(ws.length?'<div class="stack"><i style="flex:'+g[0]+';background:var(--red)"></i><i style="flex:'+g[1]+';background:var(--gold)"></i><i style="flex:'+g[2]+';background:var(--green)"></i></div><div class="small mute" style="display:flex;justify-content:space-between"><span>🔴 '+g[0]+' weak</span><span>🟡 '+g[1]+' growing</span><span>🟢 '+g[2]+' strong</span></div>':'<p class="mute small">Your words will grow here.</p>')+
@@ -1946,7 +1951,7 @@ const weeksDone=()=>[...new Set(DAYS.map((_,d)=>weekOf(d)))].filter(w=>weekDays(
 const weekWords=w=>weekDays(w).flatMap(d=>DAYS[d].W).filter(goodWord);
 /* estimate of how much of a week you still remember: fades with time since each word was last seen */
 function health(w){const ws=weekWords(w);let t=0;ws.forEach(k=>{const c=S.cards["w:"+k];if(!c)return;if(!c.reps){t+=.3;return;}const el=Math.max(0,(Date.now()-(c.due-c.ivl*DAY))/DAY-0.5);t+=Math.pow(2,-el/(Math.max(1,c.ivl)*1.8));});return Math.round(t/Math.max(1,ws.length)*100);}
-function needRecap(){if(T().recap)return 0;const R0=S.recaps||{};const ds=x=>(Date.now()-new Date(x+"T12:00").getTime())/DAY;for(const w of weeksDone()){if(!R0[w])return w;}for(const w of weeksDone()){if(health(w)<50&&ds(R0[w].t)>=5)return w;}return 0;}
+function needRecap(){if(T().recap||cbOn())return 0;const R0=S.recaps||{};const ds=x=>(Date.now()-new Date(x+"T12:00").getTime())/DAY;for(const w of weeksDone()){if(!R0[w])return w;}for(const w of weeksDone()){if(health(w)<50&&ds(R0[w].t)>=5)return w;}return 0;}
 function startRecap(w){const ds=weekDays(w),last=ds[ds.length-1],K=knownSet();
   const ws=weekWords(w).filter(k=>sentsFor(k).length).sort((a,b)=>strength(S.cards["w:"+a])-strength(S.cards["w:"+b])||Math.random()-.5);
   const A=ws.slice(0,12),B=shuffle(ws.slice(12)).slice(0,4),pickd=shuffle(A.concat(B));
@@ -2041,24 +2046,96 @@ function renderLearn(){
   const steps=[];
   if(has)steps.push({ic:"🐈",title:MEAL[slotNow()][1]+" for the cats",sub:mealDone()?"Done. Next: "+MEALNEXT[slotNow()]:"5 cats, 5 words · 1 min",go:"startMeal()",btn:"🐟 Feed the cats",done:mealDone()});
   if(rcW||t.recap)steps.push({ic:"🎬",title:rcW?"Week "+rcW+" recap":"Week recap",sub:rcW?((S.recaps||{})[rcW]?"It's starting to fade: "+health(rcW)+"% left · ~8 min":"Old words in new sentences · ~8 min"):"Done today",go:"startRecap("+rcW+")",btn:"🎬 Start the recap",done:!rcW,rk:"r"+rcW});
+  const cb=cbOn(),ci=cb?cbS().i-(cbToday()?1:0):0,brk=!cb&&braked(np);
+  if(cb)steps.push({ic:"🌱",title:"Comeback "+(ci+1)+": "+cbName(ci),sub:cbToday()?"Done today. Tomorrow: "+cbName(cbS().i):cbTest(ci)?"24 words, then Week 3 opens · ~6 min":"Old words, from your own head · ~10 min",go:"startCb()",btn:"🌱 Start",done:cbToday(),rk:"c"+ci});
   const ld=!np||t.parts>=3;
-  steps.push({ic:np?partInfo(np[0],np[1]).i:"🏆",title:np?"Day "+(np[0]+1)+": "+DAYS[np[0]].title:"All lessons done",sub:ld?(np?"Today's lesson is done. Tomorrow: this one.":"Week "+(weekOf(DAYS.length-1)+1)+" is coming"):partInfo(np[0],np[1]).n+" · ~7 min",go:np?"startPart("+np[0]+","+np[1]+")":"",btn:np?"▶ "+partInfo(np[0],np[1]).i+" "+partInfo(np[0],np[1]).n:"",done:ld,open:np&&np[1]===0?RAW[np[0]].open:null,rk:np?"p"+np[0]+"-"+np[1]:""});
-  steps.push({ic:"📺",title:ch?"Chapter "+ch.ch+": "+ch.title:"Story chapter",sub:ch?"Ali's China Adventure · ~6 min":t.story?"Read today":"Unlocks when you finish the day",go:ch?"openStory("+STORIES.indexOf(ch)+")":"",btn:"📺 Read chapter "+(ch?ch.ch:""),done:!ch,wait:!ch&&!t.story,rk:ch?"s"+STORIES.indexOf(ch):""});
+  if(brk||(t.strong&&!cb&&(!np||np[1]===0)&&!t.parts))steps.push({ic:"💪",title:"Strong day",sub:t.strong?"Done. No new words today.":redWords().length+" words are weak. Today we only make them strong · ~6 min",go:"startStrong()",btn:"💪 Make them strong",done:!!t.strong,rk:"g"+today()});
+  else if(!cb)steps.push({ic:np?partInfo(np[0],np[1]).i:"🏆",title:np?"Day "+(np[0]+1)+": "+DAYS[np[0]].title:"All lessons done",sub:ld?(np?"Today's lesson is done. Tomorrow: this one.":"Week "+(weekOf(DAYS.length-1)+1)+" is coming"):partInfo(np[0],np[1]).n+" · ~7 min",go:np?"startPart("+np[0]+","+np[1]+")":"",btn:np?"▶ "+partInfo(np[0],np[1]).i+" "+partInfo(np[0],np[1]).n:"",done:ld,open:np&&np[1]===0?RAW[np[0]].open:null,rk:np?"p"+np[0]+"-"+np[1]:""});
+  if(cb){const q=CB[ci]&&STORIES.find(x=>x.ch===CB[ci].ch),qi=q?STORIES.indexOf(q):STORIES.findIndex(x=>x.id==="s6");steps.push({ic:"📺",title:"Read again: "+STORIES[qi].title,sub:t.story?"Read today":"You know this story. Now feel how much you understand · ~5 min",go:"openStory("+qi+")",btn:"📺 Read it again",done:t.story>0,rk:"s"+qi});}
+  else steps.push({ic:"📺",title:ch?"Chapter "+ch.ch+": "+ch.title:"Story chapter",sub:ch?"Ali's China Adventure · ~6 min":t.story?"Read today":"Unlocks when you finish the day",go:ch?"openStory("+STORIES.indexOf(ch)+")":"",btn:"📺 Read chapter "+(ch?ch.ch:""),done:!ch,wait:!ch&&!t.story,rk:ch?"s"+STORIES.indexOf(ch):""});
   steps.forEach(x=>{const l=!x.done&&x.rk&&resLeft(x.rk);if(l){x.sub="You stopped in the middle · "+l+"% left";x.btn="▶ Continue";x.go2="Continue";x.open=null;}});
   const c=steps.find(x=>!x.done&&x.go);const hi=h0<5?"Still up?":h0<12?"Good morning":h0<18?"Hello again":"Good evening";
   if(c){h+='<div class="card hero"><div class="small mute">'+hi.toUpperCase()+(isRest?" · REST DAY, ALL OPTIONAL 😌":"")+'</div>'+(c.open?'<div class="hpic">'+c.open.pic+'</div>':"")+'<h2 style="margin:6px 0 4px">'+c.title+'</h2><div class="small mute" style="margin-bottom:14px">'+(c.open?c.open.txt:c.sub)+'</div><button class="btn primary big" onclick="'+c.go+'">'+c.btn+'</button></div>';}
   else h+='<div class="card hero"><h2>Everything done 🎉</h2><div class="small mute">'+(has?"Next: "+MEALNEXT[slotNow()]+".":"")+' Below is only for fun.</div></div>';
   if(voicesChecked&&!zhVoice)h+='<div class="card warn"><h3>🔈 Install the Chinese voice</h3><div class="small">Your device has no Chinese voice yet, so words may sound wrong.<br><br><b>Samsung:</b> Settings → General management → Text-to-speech → <b>Google</b> → ⚙️ → Install voice data → <b>Chinese (Mandarin)</b>. Then restart Chrome.</div></div>';
   if(lr)h+='<div class="card lmsg" onclick="openLin()"><div class="face sm">👩</div><div style="flex:1;min-width:0"><b>Lin</b> <span class="small mute">now</span><div class="lprev">'+loose(linNext().m.l).py+'</div></div><span class="badge">1</span></div>';
-  h+='<div class="card"><h3>📋 Today · about '+(rcW?40:30)+' min</h3>'+steps.map(x=>'<div class="plan"><div class="n'+(x.done&&!x.wait?" ok":"")+'">'+(x.done&&!x.wait?"✓":x.ic)+'</div><div class="t"><b>'+x.title+'</b><div class="small mute">'+x.sub+'</div></div>'+(!x.done&&x.go?'<button class="btn sm" onclick="'+x.go+'">'+(x.go2||"Go")+'</button>':"")+'</div>').join("")+'</div>';
+  h+='<div class="card"><h3>📋 Today · about '+(cb?20:rcW?40:30)+' min</h3>'+(cb?cbDots():"")+steps.map(x=>'<div class="plan"><div class="n'+(x.done&&!x.wait?" ok":"")+'">'+(x.done&&!x.wait?"✓":x.ic)+'</div><div class="t"><b>'+x.title+'</b><div class="small mute">'+x.sub+'</div></div>'+(!x.done&&x.go?'<button class="btn sm" onclick="'+x.go+'">'+(x.go2||"Go")+'</button>':"")+'</div>').join("")+(cb?'<p class="small mute" style="margin:10px 0 0">Week 3 opens after the big check. <a href="#" onclick="cbSkip();return false">Open it now</a></p>':brk&&np&&!t.strong?'<p class="small mute" style="margin:10px 0 0"><a href="#" onclick="startPart('+np[0]+',0);return false">Open the new lesson anyway</a></p>':"")+'</div>';
   const vd=vToday(),lc=lastChapter();
   h+='<div class="card"><h3>🍿 Free minutes?</h3><div class="mgrid">'+[["show('scroll')","📱","Scroll","Swipe: your words, new sentences"],["startPrice()","👂","Price ear","Hear it, tap it · level "+(S.plv||1)],["show('videos')","🎬","Videos","Day "+(vd+1)+": "+VDAYS[vd].t],lc?["openStory("+STORIES.indexOf(lc)+",true)","🍳","Eat & listen","Ch. "+lc.ch+" plays by itself"]:["show('stories')","📖","Stories","Read something"]].map(x=>'<button onclick="'+x[0]+'"><span>'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>').join("")+'</div></div>';
   const nW=weekOf(DAYS.length-1),cw=np?weekOf(np[0]):nW,names={1:"First words",2:"Daily life & suppliers",3:"The Yiwu trip 🛵"};
   for(let w=nW;w>=1;w--){const ds=weekDays(w),dn=ds.filter(dayDone).length,op=openW[w]!==undefined?openW[w]:w===cw;
     h+='<div class="card"><div class="wkh" onclick="openW['+w+']='+(!op)+';renderLearn()"><h3 style="margin:0">Week '+w+' · '+names[w]+'</h3><span class="small mute">'+dn+'/'+ds.length+' '+(op?"▲":"▼")+'</span></div>';
-    if(op)ds.forEach(d=>{const D=DAYS[d];h+='<div class="day"><div><div class="dn">Day '+(d+1)+' · '+D.title+'</div><div class="small mute">'+(dayDone(d)?'✓ Done · <a href="#" onclick="startListen(\'day\','+d+');return false">🎧 recap</a>':avail(d,0)?"Open":"🔒 Locked")+'</div></div><div class="pills">'+[0,1,2].map(p=>{const x=isDone(d,p),av=avail(d,p),nx=np&&np[0]===d&&np[1]===p;return'<button class="pill'+(x?" done":nx?" next":av?"":" lock")+'" title="'+partInfo(d,p).n+'" onclick="startPart('+d+','+p+')">'+(x?"✓":av?partInfo(d,p).i:"🔒")+'</button>';}).join("")+'</div></div>';});
+    if(op)ds.forEach(d=>{const D=DAYS[d];h+='<div class="day"><div><div class="dn">Day '+(d+1)+' · '+D.title+'</div><div class="small mute">'+(dayDone(d)?'✓ Done · <a href="#" onclick="startListen(\'day\','+d+');return false">🎧 recap</a>':cb&&d>=14?"🌱 After the Comeback week":avail(d,0)?"Open":"🔒 Locked")+'</div></div><div class="pills">'+[0,1,2].map(p=>{const x=isDone(d,p),av=avail(d,p)&&!(cb&&d>=14),nx=av&&np&&np[0]===d&&np[1]===p;return'<button class="pill'+(x?" done":nx?" next":av?"":" lock")+'" title="'+partInfo(d,p).n+'" onclick="startPart('+d+','+p+')">'+(x?"✓":av?partInfo(d,p).i:"🔒")+'</button>';}).join("")+'</div></div>';});
     h+='</div>';}
   $("v-learn").innerHTML=h;}
+
+/* =====================================================================
+   FROM YOUR OWN HEAD — say it first, then look. Comeback week. Brake. Old words inside every lesson.
+   ===================================================================== */
+const GW=new Set(["ma","de","ge","le","ne","bi","yixia","dui"]);
+/* memory that has probably faded counts as weak, also when it was strong before a break */
+function keep(c){if(!c||!c.reps)return 0;const el=Math.max(0,(Date.now()-(c.due-c.ivl*DAY))/DAY-0.5);return Math.pow(2,-el/(Math.max(1,c.ivl)*1.8));}
+const isRed=c=>strength(c)<=1||keep(c)<.45;
+const wKeys=()=>Object.keys(S.cards).filter(k=>k.startsWith("w:")&&L[k.slice(2)]).map(k=>k.slice(2));
+const redWords=()=>wKeys().filter(k=>isRed(S.cards["w:"+k])).sort((a,b)=>keep(S.cards["w:"+a])-keep(S.cards["w:"+b])||(S.cards["w:"+b].lapses||0)-(S.cards["w:"+a].lapses||0));
+/* n old words from before day d: faded ones first, never two times on the same day */
+function oldWords(n,d,not){const no=new Set(not||[]);const ks=shuffle(DAYS.slice(0,d).flatMap(x=>x.W).filter(k=>goodWord(k)&&S.cards["w:"+k]&&!no.has(k)));
+  return ks.sort((a,b)=>{const A=S.cards["w:"+a],B=S.cards["w:"+b];return(A.last===today()?1:0)-(B.last===today()?1:0)||(keep(A)-keep(B));}).slice(0,n);}
+
+/* one word, no answers to choose from. m: w = just the word, s = the missing word in a new sentence */
+function hdStep(k,m,x){if(GW.has(k)||(m==="s"&&!sentsFor(k).length))m=sentsFor(k).length?"s":"w";return Object.assign({t:"hd",k,m},x||{});}
+const hint=p=>p.split(/\s+/)[0].slice(0,/^[zcs]h/i.test(p)?2:1)+" …";
+function rHd(st,b){const w=L[st.k];let s=null,line="";
+  if(st.m==="s"){s=st.s||ctxSent(st.k,SS.d);if(!s)st.m="w";else{st.s=s;const i0=s.t.findIndex(k=>canon(k)===st.k);s.t.forEach((k,i)=>{if(PUN[k])line=line.trimEnd()+PUN[k]+" ";else line+=(i===i0?'<span class="blank">&nbsp;</span>':'<span class="tapw" onclick="say('+r(L[k][0])+')">'+cpy(L[k][1])+'</span>')+" ";});}}
+  b.innerHTML='<div class="flash"><span class="tag">🧠 From your own head</span>'+(s?'<div class="sent-line">'+line+'</div><div class="en">'+s.en+'</div><div class="small mute">Say the missing word out loud.</div>':(PIC[st.k]?'<div class="bigpic">'+PIC[st.k]+'</div>':"")+'<div class="py md">“'+w[2]+'”</div><div class="small mute">Say it in Chinese, out loud. Take your time.</div>')+'<div id="hda"><button class="btn sm ghost" id="hdh" onclick="this.outerHTML=\'<div class=&quot;py md&quot;>'+hint(w[1])+'</div>\'">💡 First letter</button></div></div><div class="bottom" id="hdb"><button class="btn primary big" onclick="hdShow()">Show</button></div>';}
+function hdShow(){const st=SS.steps[SS.i],w=L[st.k],s=st.m==="s"?st.s:null;
+  if(s){const e=document.querySelector("#sessBody .sent-line");if(e)e.innerHTML=cpy(s.py);}
+  $("hda").innerHTML='<div class="py'+(s?" md":"")+'">'+cpy(w[1])+'</div><div class="hz">'+w[0]+'</div>'+(s?'<div class="en">'+w[2]+'</div>':"")+(HOOK[st.k]?'<div class="hook">🪝 '+HOOK[st.k]+'</div>':"")+'<button class="btn sm ghost" onclick="say('+r(s?s.hz:w[0])+')">🔊 again</button>';
+  $("hdb").innerHTML='<div class="grid2"><button class="btn big" onclick="hdAns(0)">😬 Not yet</button><button class="btn big primary" onclick="hdAns(1)">😎 I said it</button></div>';say(s?s.hz:w[0]);}
+function hdAns(ok){const st=SS.steps[SS.i],c=S.cards["w:"+st.k],n=st.retry||0;beep(!!ok);if(st.got===undefined)st.got=ok;
+  if(c){if(!ok)schedule(c,0);else if(!n)schedule(c,2);}
+  if(ok){SS.right++;SS.xp+=8;addXp(8);if(st.cat!==undefined&&SS.fed)SS.fed.add(st.cat);}
+  else{SS.wrong++;const x={k:st.k,cat:st.cat,retry:n+1},at=Math.min(SS.steps.length,SS.i+4);
+    if(!n){SS.steps.splice(at,0,hdStep(st.k,st.m,x));if(SS.kind==="cb"||SS.kind==="strong")SS.steps.push(hdStep(st.k,"s",{k:st.k,retry:2}));}
+    else if(n===1)SS.steps.splice(at,0,sentsFor(st.k).length?Object.assign({t:"cz",mode:"read"},x):Object.assign({t:"lc"},x));
+    else if(st.cat!==undefined&&SS.fed)SS.fed.add(st.cat);}
+  logAct();save();next();}
+
+/* ---------- COMEBACK WEEK: weeks 1 and 2 again, before week 3 ---------- */
+const CB=[{t:"First words",d:[0,1,2],ch:3},{t:"Family & numbers",d:[3,4],ch:5},{t:"Shopping",d:[5,6],ch:7},{t:"Places & time",d:[7,8],ch:9},{t:"Eating, cats & work",d:[9,10],ch:11},{t:"Suppliers",d:[11,12,13],ch:14}];
+const CBN=7,CBPASS=75;
+const cbS=()=>S.cb||(S.cb={i:0});
+const cbOn=()=>dayDone(13)&&!(S.cb&&S.cb.end);
+const cbToday=()=>!!(S.cb&&S.cb.last===today());
+const cbTest=i=>i>=6&&i%2===0;
+const cbName=i=>i<6?CB[i].t:cbTest(i)?"The big check":"Your hardest words";
+function cbSteps(i){const st=[],two=DAYS.slice(0,14).flatMap(x=>x.W).filter(goodWord),sen=ds=>shuffle(ds.flatMap(d=>DAYS[d].S).filter(s=>tiles(s).length>=3));
+  if(cbTest(i)){const w1=shuffle(weekWords(1)).slice(0,10),w2=shuffle(weekWords(2)).slice(0,14);
+    st.push({t:"info",title:"The big check 🌱",text:"24 words from Weeks 1 and 2. No answers to choose from. Be honest: press “I said it” only if you said it before looking."});
+    shuffle(w1.concat(w2)).forEach(k=>st.push(hdStep(k,Math.random()<.5?"s":"w",{chk:1})));return st;}
+  const c=CB[i],W=c?c.d.flatMap(d=>DAYS[d].W).filter(goodWord):two.slice().sort((a,b)=>keep(S.cards["w:"+a])-keep(S.cards["w:"+b])||strength(S.cards["w:"+a])-strength(S.cards["w:"+b])).slice(0,18),ds=c?c.d:[7,8,9,10,11,12,13];
+  st.push({t:"info",title:"Comeback "+(i+1)+": "+cbName(i),text:"Say each word out loud BEFORE you look. Forgetting is fine, that is how it gets in. It comes back a few cards later."});
+  if(i>0){const pv=c?CB.slice(0,i).flatMap(x=>x.d).flatMap(d=>DAYS[d].W).filter(k=>goodWord(k)):[];oldWords(4,14,two.filter(k=>!pv.includes(k))).forEach(k=>st.push(hdStep(k,"w")));}
+  shuffle(W).forEach(k=>st.push(hdStep(k,"w",{chk:1})));
+  st.push({t:"info",title:"Now in new sentences 🧩",text:"The same words, in real life."});
+  W.slice().sort((a,b)=>(S.cards["w:"+b]?S.cards["w:"+b].lapses||0:0)-(S.cards["w:"+a]?S.cards["w:"+a].lapses||0:0)||Math.random()-.5).filter(k=>sentsFor(k).length).slice(0,8).forEach((k,j)=>st.push(j%3===2?{t:"cz",k,mode:"ear"}:hdStep(k,"s")));
+  if(i===1||i===2)[1,2,3].forEach(()=>st.push({t:"pr",n:randPrice(1)}));
+  const q=sen(ds);q.slice(0,2).forEach(s=>st.push({t:"build",s,mode:"en"}));q.slice(2,4).forEach(s=>st.push({t:"speak",s}));return st;}
+function startCb(){if(!cbOn())return;if(cbToday()){toast("Done for today. Sleep does the rest 😴");return;}const i=cbS().i;if(SS)closeSess();openSess({kind:"cb",cb:i,d:13,steps:cbSteps(i)});}
+const ownHead=()=>{const a=SS.steps.filter(s=>s.chk&&s.got!==undefined&&!s.retry);return{n:a.length,y:a.filter(s=>s.got).length,no:a.filter(s=>!s.got).map(s=>s.k)};};
+function finishCb(){const sp=SS,c=cbS(),i=sp.cb,o=ownHead(),pc=o.n?Math.round(o.y/o.n*100):100,test=cbTest(i),win=test&&pc>=CBPASS;c.last=today();c.i=i+1;
+  if(win){c.end=today();S.recaps=S.recaps||{};[1,2].forEach(w=>S.recaps[w]={t:today(),s:pc,n:((S.recaps[w]||{}).n||0)+1});}
+  SS.xp+=20;addXp(20);logAct();save();$("sessBar").style.width="100%";R=[];const ci=!test&&CB[i]?STORIES.findIndex(x=>x.ch===CB[i].ch):-1;
+  $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">'+(win?"🛵":test?"🌱":"💪")+'</div><div class="py md">'+o.y+' of '+o.n+' from your own head</div><div class="en">'+(win?"They are really yours now. Week 3 is open!":test?"Close! Two more short days, then we check again.":"Comeback "+(i+1)+" done. Now sleep makes it stronger.")+'</div>'+(o.no.length?'<div class="small mute">Not yet. The cats will keep bringing these:</div>'+wordChips(o.no.slice(0,12)):"")+'</div><div class="bottom">'+(ci>=0&&!T().story?'<button class="btn primary big" onclick="closeSess();openStory('+ci+')">📺 Read chapter '+CB[i].ch+' again</button><button class="btn" onclick="closeSess()">Later</button>':'<button class="btn primary big" onclick="closeSess()">Finish</button>')+'</div>';}
+function cbSkip(){if(confirm("Open Week 3 now? Your old words will still come back in every lesson and with the cats.")){cbS().end=today();save();render();}}
+const cbDots=()=>{const i=cbS().i,n=Math.max(CBN,i+(cbTest(i)?1:2));return'<div class="cbd">'+Array.from({length:n},(_,j)=>'<i class="'+(j<i?"ok":j===i&&!cbToday()?"now":"")+'">'+(j<i?"✓":j+1)+'</i>').join("")+'</div>';};
+
+/* ---------- BRAKE: new words wait while too many old ones are weak ---------- */
+const REDMAX=20;
+const braked=np=>(np?np[1]===0&&np[0]>=14&&!resGet("p"+np[0]+"-0"):dayDone(14))&&redWords().length>REDMAX;
+function startStrong(){const ks=redWords().slice(0,12);if(!ks.length)return;if(SS)closeSess();openSess({kind:"strong",d:maxDay(),steps:[{t:"info",title:"Strong day 💪",text:"No new words today. We make the weak ones strong. Say each one before you look."}].concat(ks.map(k=>hdStep(k,"w",{chk:1})),shuffle(ks).slice(0,7).map(k=>hdStep(k,"s")))});}
+function finishStrong(){const o=ownHead();T().strong=1;logAct();save();$("sessBar").style.width="100%";R=[];const n=redWords().length;
+  $("sessBody").innerHTML='<div class="flash"><div style="font-size:64px">💪</div><div class="py md">'+o.y+' of '+o.n+' from your own head</div><div class="en">'+(n>REDMAX?n+" words are still weak. Feed the cats today and tomorrow, and the next lesson opens by itself.":"The next lesson is open again.")+'</div>'+wordChips(o.no)+'</div><div class="bottom"><button class="btn primary big" onclick="closeSess()">Finish</button></div>';}
 
 /* ================== VIEWS ================== */
 let cur="learn";
